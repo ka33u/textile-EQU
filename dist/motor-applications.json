@@ -1,6 +1,6 @@
 {
   "title": "纺织设备电机应用与传动方案",
-  "checkedAt": "2026-11-20",
+  "checkedAt": "2026-11-25",
   "jobs": {
     "main": "整机主轴与同步",
     "process": "抓棉、梳理及工艺执行",
@@ -1475,6 +1475,737 @@
               "logistics"
             ]
           }
+        },
+        {
+          "modelAssetId": "marzoli_ft70d_192",
+          "routeId": "ft70d_flyer",
+          "maker": "马佐里 Marzoli",
+          "model": "FT70D",
+          "station": "机身分段，8个连续24锭区 · 锭翼分组旋转驱动",
+          "path": "电机外伸轴→输入带轮→转接齿形带→双排同步带→锭翼；类型有依据，带轮坐标、张紧及实际绕带为推定。锭翼颈进纱，经空心臂、压掌把粗纱送到筒管。",
+          "electric": "样本 p21：每24锭一台1.8 kW；所选192锭共8台。磁路型式、品牌和安装方向未披露。",
+          "work": "本组锭翼",
+          "refs": [
+            "rovM"
+          ],
+          "filters": [
+            "group"
+          ],
+          "jobs": [
+            "twist",
+            "process"
+          ],
+          "motorJobs": {
+            "group": [
+              "twist",
+              "process"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "marzoli_ft70d_192",
+          "routeId": "ft70d_bobbin",
+          "maker": "马佐里 Marzoli",
+          "model": "FT70D",
+          "station": "机身分段，8个连续24锭区 · 筒管分组旋转驱动",
+          "path": "电机外伸轴→输入带轮→转接齿形带→双排同步带→筒管；类型有依据，带轮坐标、张紧及实际绕带为推定。筒管与锭翼差速完成卷绕，不能把二者合成一个旋转节点。",
+          "electric": "样本 p21：每24锭一台3 kW；所选192锭共8台。磁路型式、品牌和安装方向未披露。",
+          "work": "本组筒管",
+          "refs": [
+            "rovM"
+          ],
+          "filters": [
+            "group"
+          ],
+          "jobs": [
+            "wind",
+            "process"
+          ],
+          "motorJobs": {
+            "group": [
+              "wind",
+              "process"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "marzoli_ft70d_192",
+          "routeId": "ft70d_draft",
+          "maker": "马佐里 Marzoli",
+          "model": "FT70D",
+          "station": "主机头和上部牵伸区 · 电子牵伸与三列下罗拉",
+          "path": "驱动三列下罗拉；上胶辊、双皮圈加压随动。未公开机头内部变速机构，不能将三个不同速度的下罗拉声称为刚性同轴直联。",
+          "electric": "样本 p10、21：电子牵伸档5.5 kW，未选双端 Twin Drive。",
+          "work": "192套前三列罗拉",
+          "refs": [
+            "rovM"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "draft",
+            "feed"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "draft",
+              "feed"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "marzoli_ft70d_192",
+          "routeId": "ft70d_rail",
+          "maker": "马佐里 Marzoli",
+          "model": "FT70D",
+          "station": "机头及双排筒管承载梁 · 龙筋升降成形",
+          "path": "驱动龙筋往复升降；筒管旋转与升降是两个独立自由度。传力连杆、减速比与控制曲线未核实。",
+          "electric": "p21列3.77 kW独立电机。",
+          "work": "两排龙筋和全部筒管的升降",
+          "refs": [
+            "rovM"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "position",
+            "wind"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "position",
+              "wind"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "marzoli_ft70d_192",
+          "routeId": "ft70d_outward",
+          "maker": "马佐里 Marzoli",
+          "model": "FT70D",
+          "station": "主机前方滑轨 · 自动落纱：龙筋外移",
+          "path": "停机、降低龙筋后，将满管移到锭翼之外的交换位置；并非纺纱期间持续往返。",
+          "electric": "p21列0.37 kW龙筋外移电机。",
+          "work": "龙筋外移滑台",
+          "refs": [
+            "rovM"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "logistics",
+            "position"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "logistics",
+              "position"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "marzoli_ft70d_192",
+          "routeId": "ft70d_doff",
+          "maker": "马佐里 Marzoli",
+          "model": "FT70D",
+          "station": "上部双排吊管梁 · 自动落纱：落纱梁升降与夹持",
+          "path": "梁下降→抓取满管→升起→将备用空管安装到锭位→梁回上位；模型显示各夹头及备用管，未制作完整生产时序或宣称夹头内部动力已验证。",
+          "electric": "p21列1.85 kW落纱梁驱动。",
+          "work": "192个夹持位及整条落纱梁",
+          "refs": [
+            "rovM"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "logistics",
+            "position"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "logistics",
+              "position"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "marzoli_ft70d_192",
+          "routeId": "ft70d_carrier",
+          "maker": "马佐里 Marzoli",
+          "model": "FT70D",
+          "station": "上方吊管轨 · 吊管输送与换位",
+          "path": "配合满空管交换；只有落纱阶段动作。未选厂房跨机输送选件。",
+          "electric": "p21列0.25 kW belt drive motor；与落纱输送换位功能对应，但内部带路、执行轴未公开。",
+          "work": "吊管轨及挂管载体",
+          "refs": [
+            "rovM"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "transport",
+            "logistics"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "transport",
+              "logistics"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "saurer_autospeed_24_260",
+          "routeId": "as24_flyer",
+          "maker": "卓郎 Saurer",
+          "model": "Autospeed",
+          "station": "机身分段，24锭工作段；节段数量未公开 · 锭翼分组旋转驱动",
+          "path": "电机外伸轴→输入带轮→转接齿形带→双排同步带→锭翼；类型有依据，带轮坐标、张紧及实际绕带为推定。锭翼颈进纱，经空心臂、压掌把粗纱送到筒管。",
+          "electric": "p12确认节段电机直接驱动齿形带，无附加齿轮箱。型号、功率和每节数量未披露；模型用1台作用于24锭展示该独立驱动功能，数量与分区是推定。",
+          "work": "24个独立锭翼旋转节点",
+          "refs": [
+            "machineRef_bfc414d9b21dca"
+          ],
+          "filters": [
+            "group"
+          ],
+          "jobs": [
+            "twist",
+            "process"
+          ],
+          "motorJobs": {
+            "group": [
+              "twist",
+              "process"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "saurer_autospeed_24_260",
+          "routeId": "as24_bobbin",
+          "maker": "卓郎 Saurer",
+          "model": "Autospeed",
+          "station": "机身分段，24锭工作段；节段数量未公开 · 筒管分组旋转驱动",
+          "path": "电机外伸轴→输入带轮→转接齿形带→双排同步带→筒管；类型有依据，带轮坐标、张紧及实际绕带为推定。筒管与锭翼差速完成卷绕，不能把二者合成一个旋转节点。",
+          "electric": "p12确认节段电机直接驱动齿形带，无附加齿轮箱。型号、功率和每节数量未披露；模型用1台作用于24锭展示该独立驱动功能，数量与分区是推定。",
+          "work": "24个独立筒管旋转节点",
+          "refs": [
+            "machineRef_bfc414d9b21dca"
+          ],
+          "filters": [
+            "group"
+          ],
+          "jobs": [
+            "wind",
+            "process"
+          ],
+          "motorJobs": {
+            "group": [
+              "wind",
+              "process"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "saurer_autospeed_24_260",
+          "routeId": "as24_draft",
+          "maker": "卓郎 Saurer",
+          "model": "Autospeed",
+          "station": "主机头和上部牵伸区 · 电子牵伸与三列下罗拉",
+          "path": "驱动三列下罗拉；上胶辊、双皮圈加压随动。未公开机头内部变速机构，不能将三个不同速度的下罗拉声称为刚性同轴直联。",
+          "electric": "p14明确牵伸独立驱动；模型1台主牵伸电机的数量及位置按功能推定。",
+          "work": "24套前三列罗拉",
+          "refs": [
+            "machineRef_bfc414d9b21dca"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "draft",
+            "feed"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "draft",
+              "feed"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "saurer_autospeed_24_260",
+          "routeId": "as24_rail",
+          "maker": "卓郎 Saurer",
+          "model": "Autospeed",
+          "station": "机头及双排筒管承载梁 · 龙筋升降成形",
+          "path": "驱动龙筋往复升降；筒管旋转与升降是两个独立自由度。传力连杆、减速比与控制曲线未核实。",
+          "electric": "p14确认龙筋独立驱动。电机数量、功率、减速机构未公开，模型1台按功能示意。",
+          "work": "两排龙筋和全部筒管的升降",
+          "refs": [
+            "machineRef_bfc414d9b21dca"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "position",
+            "wind"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "position",
+              "wind"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "saurer_autospeed_24_260",
+          "routeId": "as24_outward",
+          "maker": "卓郎 Saurer",
+          "model": "Autospeed",
+          "station": "主机前方滑轨 · 自动落纱：龙筋外移",
+          "path": "停机、降低龙筋后，将满管移到锭翼之外的交换位置；并非纺纱期间持续往返。",
+          "electric": "p16公开自动落纱外移动作；具体执行器未公开。此电动工位仅推定，不等于原厂气动或电动结论。",
+          "work": "龙筋外移滑台",
+          "refs": [
+            "machineRef_bfc414d9b21dca"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "logistics",
+            "position"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "logistics",
+              "position"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "saurer_autospeed_24_260",
+          "routeId": "as24_doff",
+          "maker": "卓郎 Saurer",
+          "model": "Autospeed",
+          "station": "上部双排吊管梁 · 自动落纱：落纱梁升降与夹持",
+          "path": "梁下降→抓取满管→升起→将备用空管安装到锭位→梁回上位；模型显示各夹头及备用管，未制作完整生产时序或宣称夹头内部动力已验证。",
+          "electric": "p16确认落纱梁下降、交换、升起；执行器类型、数量和安装图未公开。电机外形为功能推定。",
+          "work": "24个夹持位及整条落纱梁",
+          "refs": [
+            "machineRef_bfc414d9b21dca"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "logistics",
+            "position"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "logistics",
+              "position"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "saurer_autospeed_24_260",
+          "routeId": "as24_carrier",
+          "maker": "卓郎 Saurer",
+          "model": "Autospeed",
+          "station": "上方吊管轨 · 吊管输送与换位",
+          "path": "配合满空管交换；只有落纱阶段动作。未选厂房跨机输送选件。",
+          "electric": "输送和换位动作可见，现行资料未给独立动力源，保留负载待核。",
+          "work": "吊管轨及挂管载体",
+          "refs": [
+            "machineRef_bfc414d9b21dca"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "transport",
+            "logistics"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "transport",
+              "logistics"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        },
+        {
+          "modelAssetId": "jingwei_jwf1458a",
+          "routeId": "jrv_flyer",
+          "maker": "经纬纺机 · 天津宏大",
+          "model": "JWF1458A",
+          "station": "单端车头→纵向分配→10个示意带组→前后两排各60工位 · 锭翼加捻｜完整120工位",
+          "path": "锭翼使粗纱获得捻回；锭翼与筒管分别保留旋转锚点。原厂确认分组/同步带可选，12位一组的分配是此模型选定，不是公开厂家分组BOM。",
+          "electric": "原厂公开多电机同步/变频控制；此工位电机外形、安装位置、确切台数和电磁类型未公开",
+          "work": "锭翼加捻｜完整120工位",
+          "refs": [
+            "rovJ",
+            "machineRef_7d45e45c1ddd56",
+            "machineRef_b9de44df5cd3e2"
+          ],
+          "filters": [
+            "vfd",
+            "group",
+            "unspecified"
+          ],
+          "jobs": [
+            "process",
+            "main"
+          ],
+          "motorJobs": {
+            "vfd": [
+              "process",
+              "main"
+            ],
+            "group": [
+              "process",
+              "main"
+            ],
+            "unspecified": [
+              "process",
+              "main"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "jingwei_jwf1458a",
+          "routeId": "jrv_bobbin",
+          "maker": "经纬纺机 · 天津宏大",
+          "model": "JWF1458A",
+          "station": "单端车头→纵向分配→10个示意带组→前后两排各60工位 · 筒管卷绕｜完整120工位",
+          "path": "筒管与锭翼产生相对速度完成卷绕；筒管旋转不替代龙筋升降。原厂确认分组/同步带可选，12位一组的分配是此模型选定，不是公开厂家分组BOM。",
+          "electric": "原厂公开多电机同步/变频控制；此工位电机外形、安装位置、确切台数和电磁类型未公开",
+          "work": "筒管卷绕｜完整120工位",
+          "refs": [
+            "rovJ",
+            "machineRef_7d45e45c1ddd56",
+            "machineRef_b9de44df5cd3e2"
+          ],
+          "filters": [
+            "vfd",
+            "group",
+            "unspecified"
+          ],
+          "jobs": [
+            "process",
+            "tension"
+          ],
+          "motorJobs": {
+            "vfd": [
+              "process",
+              "tension"
+            ],
+            "group": [
+              "process",
+              "tension"
+            ],
+            "unspecified": [
+              "process",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "jingwei_jwf1458a",
+          "routeId": "jrv_rail",
+          "maker": "经纬纺机 · 天津宏大",
+          "model": "JWF1458A",
+          "station": "单端下部→公共升降机构→两排下龙筋 · 下龙筋升降｜120筒管共用",
+          "path": "下龙筋往复升降形成卷装层次；公共轴/支承连杆仅作功能与安装关系重建。",
+          "electric": "原厂公开多电机同步/变频控制；此工位电机外形、安装位置、确切台数和电磁类型未公开",
+          "work": "下龙筋升降｜120筒管共用",
+          "refs": [
+            "rovJ",
+            "machineRef_7d45e45c1ddd56",
+            "machineRef_b9de44df5cd3e2"
+          ],
+          "filters": [
+            "group",
+            "position",
+            "unspecified"
+          ],
+          "jobs": [
+            "position",
+            "process"
+          ],
+          "motorJobs": {
+            "group": [
+              "position",
+              "process"
+            ],
+            "position": [
+              "position",
+              "process"
+            ],
+            "unspecified": [
+              "position",
+              "process"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "jingwei_jwf1458a",
+          "routeId": "jrv_draft",
+          "maker": "经纬纺机 · 天津宏大",
+          "model": "JWF1458A",
+          "station": "车头牵伸传动箱→三罗拉整机纵向传动 · 机械牵伸｜三条下罗拉线",
+          "path": "本配置选择官网列出的机械牵伸选项；三罗拉按不同表面速度牵伸棉条。三个下罗拉长轴覆盖全部120牵伸工作点；未捏造电子牵伸独立伺服或1475后区双侧驱动。",
+          "electric": "原厂公开多电机同步/变频控制；此工位电机外形、安装位置、确切台数和电磁类型未公开",
+          "work": "机械牵伸｜三条下罗拉线",
+          "refs": [
+            "rovJ",
+            "machineRef_7d45e45c1ddd56",
+            "machineRef_b9de44df5cd3e2"
+          ],
+          "filters": [
+            "geared",
+            "group",
+            "unspecified"
+          ],
+          "jobs": [
+            "feed",
+            "process"
+          ],
+          "motorJobs": {
+            "geared": [
+              "feed",
+              "process"
+            ],
+            "group": [
+              "feed",
+              "process"
+            ],
+            "unspecified": [
+              "feed",
+              "process"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "jingwei_jwf1458a",
+          "routeId": "jrv_doff",
+          "maker": "经纬纺机 · 天津宏大",
+          "model": "JWF1458A",
+          "station": "前侧外置落纱架→共用升降轴→120托管座 · 外置自动落纱｜120托管位",
+          "path": "自动落纱功能及外置结构有原厂照片；升降驱动的具体电机台数、链/丝杠细节未公开，模型仅表达公共升降执行。",
+          "electric": "原厂公开多电机同步/变频控制；此工位电机外形、安装位置、确切台数和电磁类型未公开",
+          "work": "外置自动落纱｜120托管位",
+          "refs": [
+            "rovJ",
+            "machineRef_7d45e45c1ddd56",
+            "machineRef_b9de44df5cd3e2"
+          ],
+          "filters": [
+            "position",
+            "handling",
+            "unspecified"
+          ],
+          "jobs": [
+            "position",
+            "transport"
+          ],
+          "motorJobs": {
+            "position": [
+              "position",
+              "transport"
+            ],
+            "handling": [
+              "position",
+              "transport"
+            ],
+            "unspecified": [
+              "position",
+              "transport"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "jingwei_jwf1458a",
+          "routeId": "jrv_exchange",
+          "maker": "经纬纺机 · 天津宏大",
+          "model": "JWF1458A",
+          "station": "外置框架顶部→空满管吊挂轨道 · 空满管交换｜120吊挂位",
+          "path": "交换吊挂传送与落纱托架升降分开表示；未加入未选定的整厂JWF9562粗细联输送网络。",
+          "electric": "原厂公开多电机同步/变频控制；此工位电机外形、安装位置、确切台数和电磁类型未公开",
+          "work": "空满管交换｜120吊挂位",
+          "refs": [
+            "rovJ",
+            "machineRef_7d45e45c1ddd56",
+            "machineRef_b9de44df5cd3e2"
+          ],
+          "filters": [
+            "group",
+            "handling",
+            "unspecified"
+          ],
+          "jobs": [
+            "transport"
+          ],
+          "motorJobs": {
+            "group": [
+              "transport"
+            ],
+            "handling": [
+              "transport"
+            ],
+            "unspecified": [
+              "transport"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "jingwei_jwf1458a",
+          "routeId": "jrv_suction",
+          "maker": "经纬纺机 · 天津宏大",
+          "model": "JWF1458A",
+          "station": "机后风机→负压总管→牵伸清洁吸口 · 机后集中吸尘",
+          "path": "风机产生吸风；各吸口是气流工作端，不是独立电机。风机确切功率/数量及电磁类型尚无公开依据。",
+          "electric": "原厂公开多电机同步/变频控制；此工位电机外形、安装位置、确切台数和电磁类型未公开",
+          "work": "机后集中吸尘",
+          "refs": [
+            "rovJ",
+            "machineRef_7d45e45c1ddd56",
+            "machineRef_b9de44df5cd3e2"
+          ],
+          "filters": [
+            "fluid",
+            "unspecified"
+          ],
+          "jobs": [
+            "air"
+          ],
+          "motorJobs": {
+            "fluid": [
+              "air"
+            ],
+            "unspecified": [
+              "air"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "jingwei_jwf1458a",
+          "routeId": "jrv_cleaner_travel",
+          "maker": "经纬纺机 · 天津宏大",
+          "model": "JWF1458A",
+          "station": "上部清洁轨道→小车行走轮 · 巡回清洁器行走",
+          "path": "运行小车沿整机轨道巡回，与同车吹吸风机分别表现。电机与轮系布置为功能推定。",
+          "electric": "原厂公开多电机同步/变频控制；此工位电机外形、安装位置、确切台数和电磁类型未公开",
+          "work": "巡回清洁器行走",
+          "refs": [
+            "rovJ",
+            "machineRef_7d45e45c1ddd56",
+            "machineRef_b9de44df5cd3e2"
+          ],
+          "filters": [
+            "geared",
+            "position",
+            "unspecified"
+          ],
+          "jobs": [
+            "transport"
+          ],
+          "motorJobs": {
+            "geared": [
+              "transport"
+            ],
+            "position": [
+              "transport"
+            ],
+            "unspecified": [
+              "transport"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "jingwei_jwf1458a",
+          "routeId": "jrv_cleaner_air",
+          "maker": "经纬纺机 · 天津宏大",
+          "model": "JWF1458A",
+          "station": "清洁小车→风机→悬垂吹吸管 · 巡回吹吸清洁",
+          "path": "吹吸风机驱动气流，不驱动小车行走；软管和风嘴没有额外电机。",
+          "electric": "原厂公开多电机同步/变频控制；此工位电机外形、安装位置、确切台数和电磁类型未公开",
+          "work": "巡回吹吸清洁",
+          "refs": [
+            "rovJ",
+            "machineRef_7d45e45c1ddd56",
+            "machineRef_b9de44df5cd3e2"
+          ],
+          "filters": [
+            "fluid",
+            "unspecified"
+          ],
+          "jobs": [
+            "air"
+          ],
+          "motorJobs": {
+            "fluid": [
+              "air"
+            ],
+            "unspecified": [
+              "air"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "jingwei_jwf1458a",
+          "routeId": "jrv_felts",
+          "maker": "经纬纺机 · 天津宏大",
+          "model": "JWF1458A",
+          "station": "120牵伸工作点的上、下清洁工作面 · 上下间歇回转绒带｜驱动来源待核",
+          "path": "回转清洁绒带清除罗拉与胶辊表面的飞花；原厂未公开其机械取力或独立电机配置。",
+          "electric": "未单独建模或指定绒带驱动电机；不能把吸风电机误当绒带机械驱动",
+          "work": "上下清洁绒带工作组",
+          "refs": [
+            "rovJ",
+            "machineRef_7d45e45c1ddd56"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "process"
+            ]
+          },
+          "level": "动力归属或执行边界"
         }
       ]
     },
@@ -4955,6 +5686,1637 @@
               "position"
             ]
           }
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_entry_draw",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "入口大卷装及储布前 · 入口牵引",
+          "path": "进布电机带动全幅牵引辊，织物拉动入口卷装退绕。",
+          "electric": "牵引辊驱动位置按机织入口图重建；电机类型、减速形式和轴数未披露。",
+          "work": "入口牵引辊",
+          "refs": [
+            "machineRef_8b8a136e8baa16",
+            "machineRef_2f493848267d15"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "feed",
+            "tension"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "feed",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_unwind_passive",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "进布牵引前后 · 入口卷装与储布随动",
+          "path": "织物牵引大卷装及储布导辊转动；图示不代表这些辊均单独电驱。",
+          "electric": "未给入口卷装主动驱动或制动形式；不添加卷装电机。",
+          "work": "被动退绕与储布导辊",
+          "refs": [
+            "machineRef_8b8a136e8baa16",
+            "machineRef_2f493848267d15"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "feed",
+            "tension"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "feed",
+              "tension"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_padder",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "单槽机织轧液单元 · 轧液主辊",
+          "path": "主辊输送浸液织物，通过轧辊压力控制带液量。",
+          "electric": "主辊驱动按公开机构推定；上压辊随接触转动，具体齿轮/带传动不宣称已知。",
+          "work": "轧液辊组",
+          "refs": [
+            "machineRef_15227406daddf5"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "process",
+            "feed"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "process",
+              "feed"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_padder_pressure",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "轧液机两端 · 轧辊加压",
+          "path": "加压机构施力于上压辊。",
+          "electric": "厂家样本未给本选型加压介质和独立执行器规格，所示缸体不标作电机，也不擅自认定气动。",
+          "work": "加压机构",
+          "refs": [
+            "machineRef_15227406daddf5"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "pressure"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "pressure"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_straightener_skew",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "独立 OPTI-STRAIGHT · 斜纬校正",
+          "path": "斜纬校正动力改变辊系相对角度，校正纬斜。",
+          "electric": "校正功能明确；一处动力位置及三斜辊几何按照片/机织布局重建，独立轴数待核。",
+          "work": "斜纬校正辊",
+          "refs": [
+            "machineRef_74e83af380820d"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "position",
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "position",
+              "process"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_straightener_bow",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "独立 OPTI-STRAIGHT · 弓纬校正",
+          "path": "弓纬校正机构改变弯辊作用，修正纬弓。",
+          "electric": "两个弯辊轮廓有官方照片依据；模型显示一组校正动力，实际分轴/同步方式未知。",
+          "work": "弓纬校正弯辊",
+          "refs": [
+            "machineRef_74e83af380820d"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "position",
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "position",
+              "process"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_camera",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "整纬机上方相机导轨 · 横移检测",
+          "path": "检测驱动使相机横越布幅，检测纬密、纬斜、纬弓和幅宽。",
+          "electric": "厂家明确横移数字相机；电机安装、传动方式和类型未公开，模型按功能示意。",
+          "work": "横移相机",
+          "refs": [
+            "machineRef_74e83af380820d"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "position"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "position"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_fullwidth_feed",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "上针前进布辊 · 全幅进布",
+          "path": "全幅进布辊将整纬后的织物送至上针区。",
+          "electric": "公开进布图能定位进布辊，驱动细节和电磁型式未披露。",
+          "work": "全幅进布辊",
+          "refs": [
+            "machineRef_8b8a136e8baa16",
+            "machineRef_2f493848267d15"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "feed",
+            "tension"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "feed",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_overfeed_l",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "进针区左布边 · 左边超喂",
+          "path": "超喂轮将对应布边送向针板，影响纵向收缩余量。",
+          "electric": "超喂工位按进针布局重建；左右独立电机、与刷轮的分驱关系未公开，两个功能位置不等于原厂BOM轴数。",
+          "work": "布边超喂轮",
+          "refs": [
+            "machineRef_8b8a136e8baa16",
+            "machineRef_71ccf8550095ad"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "feed",
+            "tension"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "feed",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_pinning_l",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "进针区左链轨 · 左边上针刷",
+          "path": "刷轮将布边压到对应针板上。",
+          "electric": "刷轮位置按公开进针布局；驱动是否与超喂共用未公开，模型独立动力位置明确为示意。",
+          "work": "上针刷轮",
+          "refs": [
+            "machineRef_8b8a136e8baa16",
+            "machineRef_71ccf8550095ad"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "feed"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "feed"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_edge_l",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "入口左针轨 · 左边探边跟随",
+          "path": "跟随机构依据布边位置调整上针入口位置。",
+          "electric": "探边/入口轨迹跟随机构按功能重建；执行器类型与独立轴数待核。",
+          "work": "探边与入口跟随机构",
+          "refs": [
+            "machineRef_8b8a136e8baa16",
+            "machineRef_71ccf8550095ad"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "position"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "position"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_chain_l",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "出口链轮驱动及全长左链轨 · 左侧垂直输送链",
+          "path": "驱动经减速器和出口链轮带动对应侧工作链、回程链与入口回转轮。",
+          "electric": "所选为 SFP-4 VN 免润滑垂直链。模型左右各一动力位置，厂家未披露两侧是否独立电驱及联动方式；不把每个链节视为电机。",
+          "work": "工作链与完整回程链",
+          "refs": [
+            "machineRef_9ffd5decdab76d",
+            "machineRef_71ccf8550095ad",
+            "machineRef_ee8c3924057d85"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "main",
+            "transport",
+            "tension"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "main",
+              "transport",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_overfeed_r",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "进针区右布边 · 右边超喂",
+          "path": "超喂轮将对应布边送向针板，影响纵向收缩余量。",
+          "electric": "超喂工位按进针布局重建；左右独立电机、与刷轮的分驱关系未公开，两个功能位置不等于原厂BOM轴数。",
+          "work": "布边超喂轮",
+          "refs": [
+            "machineRef_8b8a136e8baa16",
+            "machineRef_71ccf8550095ad"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "feed",
+            "tension"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "feed",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_pinning_r",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "进针区右链轨 · 右边上针刷",
+          "path": "刷轮将布边压到对应针板上。",
+          "electric": "刷轮位置按公开进针布局；驱动是否与超喂共用未公开，模型独立动力位置明确为示意。",
+          "work": "上针刷轮",
+          "refs": [
+            "machineRef_8b8a136e8baa16",
+            "machineRef_71ccf8550095ad"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "feed"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "feed"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_edge_r",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "入口右针轨 · 右边探边跟随",
+          "path": "跟随机构依据布边位置调整上针入口位置。",
+          "electric": "探边/入口轨迹跟随机构按功能重建；执行器类型与独立轴数待核。",
+          "work": "探边与入口跟随机构",
+          "refs": [
+            "machineRef_8b8a136e8baa16",
+            "machineRef_71ccf8550095ad"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "position"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "position"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_chain_r",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "出口链轮驱动及全长右链轨 · 右侧垂直输送链",
+          "path": "驱动经减速器和出口链轮带动对应侧工作链、回程链与入口回转轮。",
+          "electric": "所选为 SFP-4 VN 免润滑垂直链。模型左右各一动力位置，厂家未披露两侧是否独立电驱及联动方式；不把每个链节视为电机。",
+          "work": "工作链与完整回程链",
+          "refs": [
+            "machineRef_9ffd5decdab76d",
+            "machineRef_71ccf8550095ad",
+            "machineRef_ee8c3924057d85"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "main",
+            "transport",
+            "tension"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "main",
+              "transport",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_circulation_c01",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "加热箱两侧交替半区 · 第 1 箱分流循环风",
+          "path": "第 1 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+          "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+          "work": "各自循环叶轮与喷嘴组",
+          "refs": [
+            "stentB",
+            "machineRef_9ffd5decdab76d",
+            "machineRef_23c3607a6d9651"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air",
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air",
+              "process"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_circulation_c02",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "加热箱两侧交替半区 · 第 2 箱分流循环风",
+          "path": "第 2 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+          "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+          "work": "各自循环叶轮与喷嘴组",
+          "refs": [
+            "stentB",
+            "machineRef_9ffd5decdab76d",
+            "machineRef_23c3607a6d9651"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air",
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air",
+              "process"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_circulation_c03",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "加热箱两侧交替半区 · 第 3 箱分流循环风",
+          "path": "第 3 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+          "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+          "work": "各自循环叶轮与喷嘴组",
+          "refs": [
+            "stentB",
+            "machineRef_9ffd5decdab76d",
+            "machineRef_23c3607a6d9651"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air",
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air",
+              "process"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_circulation_c04",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "加热箱两侧交替半区 · 第 4 箱分流循环风",
+          "path": "第 4 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+          "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+          "work": "各自循环叶轮与喷嘴组",
+          "refs": [
+            "stentB",
+            "machineRef_9ffd5decdab76d",
+            "machineRef_23c3607a6d9651"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air",
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air",
+              "process"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_circulation_c05",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "加热箱两侧交替半区 · 第 5 箱分流循环风",
+          "path": "第 5 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+          "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+          "work": "各自循环叶轮与喷嘴组",
+          "refs": [
+            "stentB",
+            "machineRef_9ffd5decdab76d",
+            "machineRef_23c3607a6d9651"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air",
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air",
+              "process"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_circulation_c06",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "加热箱两侧交替半区 · 第 6 箱分流循环风",
+          "path": "第 6 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+          "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+          "work": "各自循环叶轮与喷嘴组",
+          "refs": [
+            "stentB",
+            "machineRef_9ffd5decdab76d",
+            "machineRef_23c3607a6d9651"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air",
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air",
+              "process"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_circulation_c07",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "加热箱两侧交替半区 · 第 7 箱分流循环风",
+          "path": "第 7 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+          "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+          "work": "各自循环叶轮与喷嘴组",
+          "refs": [
+            "stentB",
+            "machineRef_9ffd5decdab76d",
+            "machineRef_23c3607a6d9651"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air",
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air",
+              "process"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_width",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "入口与各加热箱下方 · 进布及逐箱调幅",
+          "path": "调幅动力经减速功能位置、左右反向丝杆与螺母，改变左右链轨间距。",
+          "electric": "每个干燥箱的调幅丝杆为厂家明示；入口配置与每处单电机独立驱动为功能重建，分轴/同步拓扑和电磁类型未披露。",
+          "work": "左右螺母与链轨承座",
+          "refs": [
+            "machineRef_9ffd5decdab76d",
+            "machineRef_a039386ad11267"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "position"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "position"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_exit_width",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "出口链轨支承架 · 出口双丝杆调幅",
+          "path": "出口两根丝杆调整链轨宽度；加强支座和支承滚轮承受幅宽与纵向张力。",
+          "electric": "SFP-4 明确增加第二根出口调幅丝杆。模型选择一处动力经同步分配带动两丝杆；具体共驱或分驱未公开。",
+          "work": "两组出口链轨承座",
+          "refs": [
+            "stentB",
+            "machineRef_9ffd5decdab76d",
+            "machineRef_a039386ad11267"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "position",
+            "tension"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "position",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_heating",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "14 个交替半区 · 所选间接电加热",
+          "path": "电热元件加热循环空气，风机完成向上下喷嘴的送风。",
+          "electric": "SFP-4 公开提供间接电加热。电热管不是电机；本图按半区放置热模块，功率、真实加热回路及每组元件数未公开。",
+          "work": "电热模块",
+          "refs": [
+            "stentB",
+            "machineRef_9ffd5decdab76d"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "process"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_bypass",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "各半区循环风道 · 停车循环风旁通",
+          "path": "停车时改变循环空气路径，避免局部过烘。",
+          "electric": "原厂明确停车旁通功能；风门执行器是气动或电动未披露，不添加虚构电机。",
+          "work": "循环风旁通风门",
+          "refs": [
+            "machineRef_23c3607a6d9651"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_exhaust",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "加热箱屋顶排湿管网 · 排湿风机",
+          "path": "两台功能位置各驱动排湿叶轮，通过总管排出含湿空气。",
+          "electric": "官方整线图可见屋顶排湿驱动。本模型选两组，实际订单台数、排风量、分区阀及电磁类型未披露。",
+          "work": "独立排湿叶轮",
+          "refs": [
+            "machineRef_2f493848267d15",
+            "machineRef_1eed68ff51af1e"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_cooling",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "末箱后冷却区 · 出布下方冷却",
+          "path": "每台冷却电机带动一只叶轮，经独立支路向对应冷却喷嘴送风。",
+          "electric": "SFP-4 厂家明确循环风机置于布下并吸入外部新风；本选型按标准出布图选两组，精确规格及台数未与订单核对。",
+          "work": "冷却叶轮及喷嘴",
+          "refs": [
+            "machineRef_9ffd5decdab76d",
+            "machineRef_ee8c3924057d85"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air",
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air",
+              "process"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_exit_draw",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "链条出口后 · 脱针后牵出",
+          "path": "牵出辊输送脱针后的织物进入出口储布。",
+          "electric": "公开出口图支持牵出辊工位；本驱动轴数及机械传动细节为推定。",
+          "work": "出布牵引辊",
+          "refs": [
+            "machineRef_ee8c3924057d85",
+            "machineRef_1eed68ff51af1e"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "feed",
+            "tension"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "feed",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_exit_passive",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "脱针牵出与摆布之间 · 出口储布随动",
+          "path": "储布缓冲牵出与收布速度，导辊由布面摩擦带动。",
+          "electric": "公开整线图包含出口储布与导辊；不把随布面转动的每一根辊添加为独立电机。",
+          "work": "出口储布导辊",
+          "refs": [
+            "machineRef_1eed68ff51af1e"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "tension",
+            "transport"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "tension",
+              "transport"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_plait_draw",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "摆布门架顶部 · 摆布牵引",
+          "path": "牵引辊向摆布摆臂连续送布。",
+          "electric": "摆布前牵引辊有出布图依据；独立电机位置和传动细节为功能重建。",
+          "work": "摆布牵引辊",
+          "refs": [
+            "machineRef_ee8c3924057d85"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "feed"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "feed"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_plait",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "出口加强摆布摆臂 · 直驱摆布",
+          "path": "直驱电机带动加强摆臂往复摆动，将连续织物折叠到布车。",
+          "electric": "SFP-4 样本明确摆布摆臂采用直接驱动；未公开电机的永磁/异步/伺服类型、额定功率及外形尺寸。",
+          "work": "直接驱动摆布摆臂",
+          "refs": [
+            "machineRef_9ffd5decdab76d"
+          ],
+          "filters": [
+            "direct",
+            "unspecified"
+          ],
+          "jobs": [
+            "transport"
+          ],
+          "motorJobs": {
+            "direct": [
+              "transport"
+            ],
+            "unspecified": [
+              "transport"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_batcher",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "摆布前方大卷装工位 · 可选卷装出布",
+          "path": "卷装驱动在选择打卷时形成大卷；与摆布不是同时收同一条布。",
+          "electric": "选定的标准出口同时安装卷装与摆布，生产选择其中一条；卷装电机位置/减速器按功能重建，不能据模型判断真实电机型式。",
+          "work": "大卷装轴",
+          "refs": [
+            "machineRef_ee8c3924057d85"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "wind",
+            "tension"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "wind",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "brueckner_sfp4",
+          "routeId": "sfp4_filters",
+          "maker": "Brückner",
+          "model": "POWER-FRAME SFP-4",
+          "station": "各半区服务门后 · 可抽出绒毛过滤器",
+          "path": "人工抽出和清理层片式绒毛过滤器。",
+          "electric": "厂家明确可在运转中抽出滤网，且隔热把手方便人工操作；所选为人工抽出，无滤网清理电机。2025 自动清洁选件未选择。",
+          "work": "14 个选定过滤器功能位置",
+          "refs": [
+            "machineRef_9ffd5decdab76d",
+            "machineRef_422453354a54d2"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        },
+        {
+          "modelAssetId": "yoantion_y2088",
+          "routeId": "chain_drive",
+          "maker": "远信工业 Yoantion",
+          "model": "Y2088",
+          "station": "出布端主动链轮座 · 主链与左右布边",
+          "path": "左右输出分别经各自的减速端与主动链轮带动本侧针板链。选左侧或右侧电机可单看该侧链节运行。",
+          "electric": "样本第 20 页给出两台立式三相交流变频齿轮电机，左右各一台，采用电气同步。减速比、极数和铭牌功率待核。",
+          "work": "左右针板链、工作边和回程边",
+          "refs": [
+            "machineRef_ee8a4d51c49986"
+          ],
+          "filters": [
+            "ac",
+            "vfd",
+            "geared"
+          ],
+          "jobs": [
+            "transport",
+            "tension"
+          ],
+          "motorJobs": {
+            "ac": [
+              "transport",
+              "tension"
+            ],
+            "vfd": [
+              "transport",
+              "tension"
+            ],
+            "geared": [
+              "transport",
+              "tension"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "yoantion_y2088",
+          "routeId": "circulation",
+          "maker": "远信工业 Yoantion",
+          "model": "Y2088",
+          "station": "各加热箱的循环风机与喷嘴 · 上下循环风路",
+          "path": "所选电机驱动本箱叶轮。气流经静压风箱和横向喷嘴吹向对应布面。",
+          "electric": "厂家给出 ABB 循环风机电机和烘箱两侧对称布置。图中各箱上、下两路分别由一处叶轮送风。电机与风路的详细配对、安装尺寸和铭牌待核。",
+          "work": "本箱叶轮与对应喷嘴风道",
+          "refs": [
+            "machineRef_ad394e43101f85",
+            "machineRef_ee8a4d51c49986"
+          ],
+          "filters": [
+            "fluid"
+          ],
+          "jobs": [
+            "air"
+          ],
+          "motorJobs": {
+            "fluid": [
+              "air"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "yoantion_y2088",
+          "routeId": "width",
+          "maker": "远信工业 Yoantion",
+          "model": "Y2088",
+          "station": "各烘箱侧下方与横向导轨座 · 逐箱调幅",
+          "path": "横向丝杆传递转矩，通过轨座螺母调整两侧针轨间距。演示标出旋转丝杆，布面保持所选工作门幅。",
+          "electric": "原厂公开各段调幅及丝杆。所选八个箱段各放置一处减速驱动，实际分区、丝杆数量和电机型号待核。",
+          "work": "本箱调幅丝杆",
+          "refs": [
+            "machineRef_ad394e43101f85",
+            "machineRef_ee8a4d51c49986"
+          ],
+          "filters": [
+            "position",
+            "geared"
+          ],
+          "jobs": [
+            "position"
+          ],
+          "motorJobs": {
+            "position": [
+              "position"
+            ],
+            "geared": [
+              "position"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "yoantion_y2088",
+          "routeId": "pad_drive",
+          "maker": "远信工业 Yoantion",
+          "model": "Y2088",
+          "station": "进布段轧车操作侧 · 轧车牵引",
+          "path": "电机经减速输出带动下辊，布穿过两辊的轧点。动力归属与加载机构分别列示。",
+          "electric": "布置图给出前后两套轧车。按每套单独驱动下辊、接触带动上辊建模。电机类型、接触或齿轮传递方式和功率待核。",
+          "work": "上下工作轧辊",
+          "refs": [
+            "machineRef_ee8a4d51c49986"
+          ],
+          "filters": [
+            "geared",
+            "group"
+          ],
+          "jobs": [
+            "feed",
+            "pressure"
+          ],
+          "motorJobs": {
+            "geared": [
+              "feed",
+              "pressure"
+            ],
+            "group": [
+              "feed",
+              "pressure"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "yoantion_y2088",
+          "routeId": "pad_load",
+          "maker": "远信工业 Yoantion",
+          "model": "Y2088",
+          "station": "轧辊两端轴承座 · 轧车加载",
+          "path": "加载杆在轧辊两端施压，决定轧点载荷。",
+          "electric": "样本公开轧车执行部件。模型保留两端加载缸，控制阀与厂内气源设备的配置待核。",
+          "work": "轧辊加载机构",
+          "refs": [
+            "machineRef_ee8a4d51c49986"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "pressure"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "pressure"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        },
+        {
+          "modelAssetId": "yoantion_y2088",
+          "routeId": "overfeed",
+          "maker": "远信工业 Yoantion",
+          "model": "Y2088",
+          "station": "针轨前的喂入辊 · 超喂与进针",
+          "path": "主动辊调节布的喂入速度，针前导辊将布边交给针板。",
+          "electric": "原厂样本展示进布超喂与上针机构，模型按单台辊端减速驱动呈现。具体电机铭牌、传动级数待核。",
+          "work": "进针前超喂辊",
+          "refs": [
+            "machineRef_ee8a4d51c49986"
+          ],
+          "filters": [
+            "geared"
+          ],
+          "jobs": [
+            "feed",
+            "tension"
+          ],
+          "motorJobs": {
+            "geared": [
+              "feed",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "yoantion_y2088",
+          "routeId": "edge_feed",
+          "maker": "远信工业 Yoantion",
+          "model": "Y2088",
+          "station": "进针前左右两侧的喂边轮 · 左右独立喂边",
+          "path": "左、右喂边轮分别向对应布边供料，配合解卷边喷嘴和平幅超喂辊完成进针。",
+          "electric": "样本给出左右喂边速率可单独调整。按每侧一台电机表现，实机电机类型、台数与中间传动待核。",
+          "work": "本侧喂边轮",
+          "refs": [
+            "machineRef_ee8a4d51c49986"
+          ],
+          "filters": [
+            "single"
+          ],
+          "jobs": [
+            "feed",
+            "tension"
+          ],
+          "motorJobs": {
+            "single": [
+              "feed",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "yoantion_y2088",
+          "routeId": "exhaust",
+          "maker": "远信工业 Yoantion",
+          "model": "Y2088",
+          "station": "烘房排湿总管和新风换热模块 · 热回收排湿与补风",
+          "path": "排湿电机驱动排风叶轮抽出湿空气，另一台电机驱动补风叶轮将预热后的新风补入循环系统。两条路线各自定位。",
+          "electric": "所选热回收方案中，样本第 18 页明确排风机和补风机均为变频控制。风机容量、集管走向及安装坐标待核。",
+          "work": "排湿叶轮或补风叶轮",
+          "refs": [
+            "machineRef_ee8a4d51c49986"
+          ],
+          "filters": [
+            "fluid",
+            "vfd"
+          ],
+          "jobs": [
+            "air"
+          ],
+          "motorJobs": {
+            "fluid": [
+              "air"
+            ],
+            "vfd": [
+              "air"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "yoantion_y2088",
+          "routeId": "cooling",
+          "maker": "远信工业 Yoantion",
+          "model": "Y2088",
+          "station": "热箱后、脱针前的冷却风箱 · 出布冷却",
+          "path": "叶轮送风至横向冷却风箱，降低脱针时的布面温度。",
+          "electric": "原厂样本列有出布冷却。所选一处风机和下送风箱的布置为结构推定。",
+          "work": "冷却叶轮与冷却风箱",
+          "refs": [
+            "machineRef_ee8a4d51c49986"
+          ],
+          "filters": [
+            "fluid"
+          ],
+          "jobs": [
+            "air"
+          ],
+          "motorJobs": {
+            "fluid": [
+              "air"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "yoantion_y2088",
+          "routeId": "outfeed",
+          "maker": "远信工业 Yoantion",
+          "model": "Y2088",
+          "station": "脱针后牵引辊操作侧 · 出布牵引",
+          "path": "牵引辊从针链出口接布，维持出布张力并向高位导布辊送布。",
+          "electric": "模型按独立减速驱动表达牵引工作，实际电机型式、位置与调速方案待核。",
+          "work": "出布牵引辊",
+          "refs": [
+            "machineRef_ee8a4d51c49986"
+          ],
+          "filters": [
+            "geared"
+          ],
+          "jobs": [
+            "transport",
+            "tension"
+          ],
+          "motorJobs": {
+            "geared": [
+              "transport",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "yoantion_y2088",
+          "routeId": "plaiter",
+          "maker": "远信工业 Yoantion",
+          "model": "Y2088",
+          "station": "出布架顶部的摆布轴 · 摆布落车",
+          "path": "电机经减速机构带动摆布杆往复，使织物在布车中逐层折叠。",
+          "electric": "所选落布方式配置摆布架。电机及传动件按摆布功能重建，实际传动图待核。",
+          "work": "摆布连杆与摆布嘴",
+          "refs": [
+            "machineRef_ee8a4d51c49986"
+          ],
+          "filters": [
+            "geared",
+            "handling"
+          ],
+          "jobs": [
+            "transport",
+            "traverse"
+          ],
+          "motorJobs": {
+            "geared": [
+              "transport",
+              "traverse"
+            ],
+            "handling": [
+              "transport",
+              "traverse"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "yoantion_y2088",
+          "routeId": "heat",
+          "maker": "远信工业 Yoantion",
+          "model": "Y2088",
+          "station": "烘房各节侧部换热区 · 工艺供热",
+          "path": "空气经过换热部件后到达上下喷嘴。可逐箱定位所选热源。",
+          "electric": "本配置选间接燃气加热，热源和管道单列。燃烧机配套电气清单待核。",
+          "work": "各箱换热器",
+          "refs": [
+            "machineRef_ee8a4d51c49986"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "process"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        },
+        {
+          "modelAssetId": "monfongs_888_twinair",
+          "routeId": "chain_drive",
+          "maker": "立信门富士 Monfongs",
+          "model": "888 TwinAir",
+          "station": "出布端主动链轮座 · 主链与左右布边",
+          "path": "动力经过示意分配机构驱动两侧链轮，闭环针链夹持布边，依次经过四箱。",
+          "electric": "厂家资料确认针轨输布和脱针检测。示意模型用一处电机驱动左右链轮，实机电机数量、分配形式及安装面待核。",
+          "work": "左右针板链、工作边和回程边",
+          "refs": [
+            "machineRef_6c9e3f6784f926"
+          ],
+          "filters": [
+            "group"
+          ],
+          "jobs": [
+            "transport",
+            "tension"
+          ],
+          "motorJobs": {
+            "group": [
+              "transport",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "monfongs_888_twinair",
+          "routeId": "circulation",
+          "maker": "立信门富士 Monfongs",
+          "model": "888 TwinAir",
+          "station": "各加热箱的循环风机与喷嘴 · 上下循环风路",
+          "path": "选定电机对应本箱的一组叶轮和喷嘴。风机产生循环气流，喷嘴本体固定。",
+          "electric": "888 的原厂说明明确循环风机随脱针控制降速。逐箱把循环划为上下各一个驱动，台数、上下对应关系和安装面为工程推定。",
+          "work": "本箱叶轮与对应喷嘴风道",
+          "refs": [
+            "machineRef_6c9e3f6784f926",
+            "machineRef_4bd2fbde0217b3"
+          ],
+          "filters": [
+            "fluid"
+          ],
+          "jobs": [
+            "air"
+          ],
+          "motorJobs": {
+            "fluid": [
+              "air"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "monfongs_888_twinair",
+          "routeId": "width",
+          "maker": "立信门富士 Monfongs",
+          "model": "888 TwinAir",
+          "station": "各烘箱侧下方与横向导轨座 · 逐箱调幅",
+          "path": "横向丝杆传递转矩，通过轨座螺母调整两侧针轨间距。演示标出旋转丝杆，布面保持所选工作门幅。",
+          "electric": "门幅可调范围有原厂参数。模型按四箱各一处减速电机与调幅丝杆表达，实际轴数和机座位置待核。",
+          "work": "本箱调幅丝杆",
+          "refs": [
+            "machineRef_6c9e3f6784f926"
+          ],
+          "filters": [
+            "position",
+            "geared"
+          ],
+          "jobs": [
+            "position"
+          ],
+          "motorJobs": {
+            "position": [
+              "position"
+            ],
+            "geared": [
+              "position"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "monfongs_888_twinair",
+          "routeId": "pad_drive",
+          "maker": "立信门富士 Monfongs",
+          "model": "888 TwinAir",
+          "station": "进布段轧车操作侧 · 轧车牵引",
+          "path": "电机经减速输出带动下辊，布穿过两辊的轧点。动力归属与加载机构分别列示。",
+          "electric": "原厂确认低带液率高效轧车。模型按一套减速驱动下辊、上辊接触随动展示，详细传动图待核。",
+          "work": "上下工作轧辊",
+          "refs": [
+            "machineRef_6c9e3f6784f926"
+          ],
+          "filters": [
+            "geared",
+            "group"
+          ],
+          "jobs": [
+            "feed",
+            "pressure"
+          ],
+          "motorJobs": {
+            "geared": [
+              "feed",
+              "pressure"
+            ],
+            "group": [
+              "feed",
+              "pressure"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "monfongs_888_twinair",
+          "routeId": "pad_load",
+          "maker": "立信门富士 Monfongs",
+          "model": "888 TwinAir",
+          "station": "轧辊两端轴承座 · 轧车加载",
+          "path": "加载杆在轧辊两端施压，决定轧点载荷。",
+          "electric": "厂家未列 888 轧车加压执行器的动力规格。只定位加载位置。",
+          "work": "轧辊加载机构",
+          "refs": [
+            "machineRef_6c9e3f6784f926"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "pressure"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "pressure"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        },
+        {
+          "modelAssetId": "monfongs_888_twinair",
+          "routeId": "overfeed",
+          "maker": "立信门富士 Monfongs",
+          "model": "888 TwinAir",
+          "station": "针轨前的喂入辊 · 超喂与进针",
+          "path": "主动辊调节布的喂入速度，针前导辊将布边交给针板。",
+          "electric": "按针轨进布的工作过程设置超喂辊驱动，电机型式和实机数量待核。",
+          "work": "进针前超喂辊",
+          "refs": [
+            "machineRef_6c9e3f6784f926"
+          ],
+          "filters": [
+            "geared"
+          ],
+          "jobs": [
+            "feed",
+            "tension"
+          ],
+          "motorJobs": {
+            "geared": [
+              "feed",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "monfongs_888_twinair",
+          "routeId": "exhaust",
+          "maker": "立信门富士 Monfongs",
+          "model": "888 TwinAir",
+          "station": "烘房顶部排湿汇流管 · 排湿风机",
+          "path": "风机叶轮抽出过热湿空气，汇流管连接各箱抽风口。",
+          "electric": "Thermat 依据出口温度调节排风，持续无布时排风机与循环风机降速。图中集中排湿电机的位置、叶轮规格及本线台数待核。",
+          "work": "集中排湿叶轮",
+          "refs": [
+            "machineRef_4bd2fbde0217b3"
+          ],
+          "filters": [
+            "fluid"
+          ],
+          "jobs": [
+            "air"
+          ],
+          "motorJobs": {
+            "fluid": [
+              "air"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "monfongs_888_twinair",
+          "routeId": "cooling",
+          "maker": "立信门富士 Monfongs",
+          "model": "888 TwinAir",
+          "station": "热箱后、脱针前的冷却风箱 · 出布冷却",
+          "path": "叶轮送风至横向冷却风箱，降低脱针时的布面温度。",
+          "electric": "冷却段按已选工艺布置，电机数量、冷风来源及喷口位置待核。",
+          "work": "冷却叶轮与冷却风箱",
+          "refs": [
+            "machineRef_6c9e3f6784f926"
+          ],
+          "filters": [
+            "fluid"
+          ],
+          "jobs": [
+            "air"
+          ],
+          "motorJobs": {
+            "fluid": [
+              "air"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "monfongs_888_twinair",
+          "routeId": "outfeed",
+          "maker": "立信门富士 Monfongs",
+          "model": "888 TwinAir",
+          "station": "脱针后牵引辊操作侧 · 出布牵引",
+          "path": "牵引辊从针链出口接布，维持出布张力并向高位导布辊送布。",
+          "electric": "模型按独立减速驱动表达牵引工作，实际电机型式、位置与调速方案待核。",
+          "work": "出布牵引辊",
+          "refs": [
+            "machineRef_6c9e3f6784f926"
+          ],
+          "filters": [
+            "geared"
+          ],
+          "jobs": [
+            "transport",
+            "tension"
+          ],
+          "motorJobs": {
+            "geared": [
+              "transport",
+              "tension"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "monfongs_888_twinair",
+          "routeId": "plaiter",
+          "maker": "立信门富士 Monfongs",
+          "model": "888 TwinAir",
+          "station": "出布架顶部的摆布轴 · 摆布落车",
+          "path": "电机经减速机构带动摆布杆往复，使织物在布车中逐层折叠。",
+          "electric": "所选落布方式配置摆布架。电机及传动件按摆布功能重建，实际传动图待核。",
+          "work": "摆布连杆与摆布嘴",
+          "refs": [
+            "machineRef_6c9e3f6784f926"
+          ],
+          "filters": [
+            "geared",
+            "handling"
+          ],
+          "jobs": [
+            "transport",
+            "traverse"
+          ],
+          "motorJobs": {
+            "geared": [
+              "transport",
+              "traverse"
+            ],
+            "handling": [
+              "transport",
+              "traverse"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "monfongs_888_twinair",
+          "routeId": "heat",
+          "maker": "立信门富士 Monfongs",
+          "model": "888 TwinAir",
+          "station": "烘房各节侧部换热区 · 工艺供热",
+          "path": "空气经过换热部件后到达上下喷嘴。可逐箱定位所选热源。",
+          "electric": "本配置选导热油。盘管及翅片向循环空气放热，热油站泵及其电机属于厂务配置，设备页未给出。",
+          "work": "各箱换热器",
+          "refs": [
+            "machineRef_6c9e3f6784f926"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "process"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        },
+        {
+          "modelAssetId": "monfongs_888_twinair",
+          "routeId": "monitoring",
+          "maker": "立信门富士 Monfongs",
+          "model": "888 TwinAir",
+          "station": "进针导轨、烘房出口 · 进针检测与出口测温",
+          "path": "持续检测不到布时循环风机与排风机降速，出口测温另用于调排风。控制逻辑来自厂家说明，三维演示不模拟温控闭环。",
+          "electric": "进针保护为光电检测。Thermat 出口测温信号用于自动调排风。这两处是传感器，电机可分别在循环风和排湿路线定位。",
+          "work": "光电监测点和 Thermat 温度探头",
+          "refs": [
+            "machineRef_4bd2fbde0217b3"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air",
+            "process"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air",
+              "process"
+            ]
+          },
+          "level": "动力归属或执行边界"
         }
       ]
     },
@@ -10380,6 +12742,21 @@
       "url": "https://saurer.com/uploads/media/1920x700/01/7061-Zinser51_full%20view%20lr.jpg?v=1-0",
       "locator": "白色双层检修门、黑底架、蓝色双锭加压臂、粗纱架、Cowemat连杆及巡回吹吸清洁附件。"
     },
+    "machineRef_bfc414d9b21dca": {
+      "title": "Saurer · Autospeed / Autospeed M 当前下载册（文件名2026EN）",
+      "url": "https://saurer.com/media/4564/download/20%20Autospeed_2026EN.pdf?v=3",
+      "locator": "已实看p9、11整机与两排结构，p12节段电机带传动，p14四类驱动，p16落纱步骤，p17选件，p18尺寸，p19允许配置；版权页仍2019。"
+    },
+    "machineRef_7d45e45c1ddd56": {
+      "title": "JWF1458A自动落纱粗纱机原厂宣传册｜未标版次，PDF第3–6页/印刷03–10页",
+      "url": "https://www.jwgf.com/cpfw/mfjx/csj/jwzn/202608/P020260805510993786178.pdf",
+      "locator": "已下载并逐页实看：印刷03页外置落纱/三四罗拉与标准摇架；04页下龙筋圆弧齿形带分组实图；05–06页清洁、交换、多电机同步；08页参数；09页120锭e=13211、L=15315、f=1495毫米；10页φ400条筒参考横向W=4125毫米及截面。整本同时含其他型号，未混用1468A中间双头或1457锭距。"
+    },
+    "machineRef_b9de44df5cd3e2": {
+      "title": "JWF1458A 当前官网整机照片",
+      "url": "https://www.jwgf.com/cpfw/mfjx/csj/jwzn/202608/W020260805510993625451.jpg",
+      "locator": "已实际查看：白灰机壳、绿色标识、单端机头、悬锭双排工位、独立外置落纱高架与顶部空管吊挂、下龙筋与加压摇架外形。"
+    },
     "machineRef_a5b071f44b3576": {
       "title": "Autocoro 11 10/2026 原厂册",
       "url": "https://saurer.com/media/7270/download/2026_10_Autocoro11_screen_EN.pdf?v=1",
@@ -10399,6 +12776,81 @@
       "title": "Autoairo 09/2026 原厂册",
       "url": "https://saurer.com/media/7276/download/2026_09_Autoairo-screen_EN.pdf?v=1",
       "locator": "基本配置/选件表、工位与机节数、机型照片、尺寸图及传动功能说明。"
+    },
+    "machineRef_8b8a136e8baa16": {
+      "title": "POWER-FRAME 官方总样本，第 11 页：进布组合",
+      "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page11.html",
+      "locator": "机织物入口图含卷装、牵引、储布、高位导辊、轧液、整纬、进针。选择模块位置依此图，附属尺寸和独立轴数未给。"
+    },
+    "machineRef_2f493848267d15": {
+      "title": "POWER-FRAME 官方总样本，第 24–25 页：机织整线布局",
+      "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page24.html",
+      "locator": "机织标准整理整线示意；储布、轧液、整纬、干燥、冷却及出口储布与卷装/摆布；箱数按另一个 SFP-4 7 箱实机来源选定。"
+    },
+    "machineRef_15227406daddf5": {
+      "title": "POWER-FRAME 官方总样本，第 13 页：轧液",
+      "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page13.html",
+      "locator": "轧液主/压辊、可排空液槽、出布张力补偿辊；机织布可配弯辊。"
+    },
+    "machineRef_74e83af380820d": {
+      "title": "POWER-FRAME 官方总样本，第 15 页：独立 OPTI-STRAIGHT",
+      "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page15.html",
+      "locator": "独立整纬机外形照片、弯辊与斜辊、横移数字相机与幅宽/纬密检测；未提供校正轴数或电机铭牌。"
+    },
+    "machineRef_71ccf8550095ad": {
+      "title": "POWER-FRAME 官方总样本，第 17 页：垂直链",
+      "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page17.html",
+      "locator": "垂直免润滑链结构、针板承载件、防脱针片以及可换滑动件。与 SFP-4 样本 VN 链共同作为所选链制式依据。"
+    },
+    "machineRef_9ffd5decdab76d": {
+      "title": "SFP-4 创新样本 01EN3，第 1–2 页",
+      "url": "https://www.brueckner-textile.com/files/produkte/Spannrahmen/Flyer%20SFP-4%20EN.pdf",
+      "locator": "实机照片；可拆双循环风机单元；VN 免润滑链、可抽滤网；电加热；冷却风机位于布下；出口双调幅丝杆；加强摆布摆臂直接驱动。"
+    },
+    "machineRef_ee8c3924057d85": {
+      "title": "POWER-FRAME 官方总样本，第 19 页：出布配置",
+      "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page19.html",
+      "locator": "标准出口有大卷装与摆布器，图示脱针/牵出辊和两处布下冷却风机位置；卷装与摆布为可选择的出布方式。"
+    },
+    "machineRef_23c3607a6d9651": {
+      "title": "POWER-FRAME 官方总样本，第 8 页：split-flow",
+      "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page8.html",
+      "locator": "每半区两台循环风机分别控制上下喷嘴；每 1.5 m 交替热区；有停车旁通。7 箱按两半区/箱得到 14 半区、28 台循环风机。"
+    },
+    "machineRef_a039386ad11267": {
+      "title": "POWER-FRAME 官方总样本，第 18 页：调幅丝杆",
+      "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page18.html",
+      "locator": "每个干燥箱均有免润滑调幅丝杆，螺母具有可换 Torlon 嵌件；未列明每处电机数量和同步方案。"
+    },
+    "machineRef_1eed68ff51af1e": {
+      "title": "POWER-FRAME 官方总样本，第 25 页：出布及屋顶排湿",
+      "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page25.html",
+      "locator": "相接布局的后半段，可见屋顶排湿风机/总管、冷却、出口储布与卷装/摆布。模型采用两组排湿功能位置，具体订单风量和数量仍未披露。"
+    },
+    "machineRef_422453354a54d2": {
+      "title": "ITMA ASIA 公告，2025-10-16",
+      "url": "https://www.brueckner-textile.com/de/aktuelles/details/brueckner-zeigt-auf-der-itma-asia-wie-moderne-textilveredlung-heute-aussieht.html",
+      "locator": "2025 年仍展示高端 SFP-4；新 SFP-2 为较低投资的另一产品档次，不能把 SFP-4 误称为 2025/2026 首发机型。全自动清洁为新选项，本配置未选择。"
+    },
+    "machineRef_ee8a4d51c49986": {
+      "title": "远信工业 · Y2088 整机样本与布置图",
+      "url": "https://www.yoantion-inc.com/uploads/42851/files/Y2088-Yoantion-stenter.pdf",
+      "locator": "印刷第 3–4 页为八箱针织双轧车等四种布置。第 5–12 页为进布、轧车、超喂和进针，第 13–18 页为链轨、调幅、循环及排湿，第 19–22 页为出布端主链驱动和出布设备。"
+    },
+    "machineRef_ad394e43101f85": {
+      "title": "远信工业 · Y2088 产品页",
+      "url": "https://www.yoantion-inc.com/stenter-machine/energy-saving-environmental-friendly/y2088-energy-saving-environmental-friendly.html",
+      "locator": "确认 Y2088 的进布、循环、幅宽控制、工艺范围与加热选项。"
+    },
+    "machineRef_6c9e3f6784f926": {
+      "title": "立信门富士 · 888 TwinAir 产品页",
+      "url": "https://www.fongs.com/en/content/details238_5563.html",
+      "locator": "整机照片、2–12 箱、名义及有效门幅、三种速度范围、五种供热选项、220 °C 上限和高效轧车。"
+    },
+    "machineRef_4bd2fbde0217b3": {
+      "title": "立信集团 · 888 TwinAir 控制与出布监测",
+      "url": "https://www.fongs.com/en/content/details388_6675.html",
+      "locator": "Thermat 出口温度探头调节排风，进针轨道持续检测不到布时循环风机和排风机自动降速。文中亦说明轧辊和喷嘴。"
     }
   }
 }

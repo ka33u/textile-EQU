@@ -1,7 +1,7 @@
 {
   "classes": 27,
-  "models": 43,
-  "manufacturers": 18,
+  "models": 49,
+  "manufacturers": 20,
   "variants": [
     {
       "id": "jingwei_jwf1366pro",
@@ -219,6 +219,63 @@
       "sha256": "86232efad22b22b2cfcf4f0174bb68a563f22def276d30dc76361637106f3bc9"
     },
     {
+      "id": "marzoli_ft70d_192",
+      "stage": "roving",
+      "model": "FT70D",
+      "scope": "machine",
+      "routes": 7,
+      "motors": 21,
+      "spindles": 192,
+      "flyers": 192,
+      "bobbins": 192,
+      "meshes": 5488,
+      "bytes": 13210056,
+      "boundsMetres": [
+        27.165,
+        3.45,
+        4.725
+      ],
+      "sha256": "f29bc3952926ed290d888e464d71aa57ad7b4a77574ba6701567d440c3ab8428"
+    },
+    {
+      "id": "saurer_autospeed_24_260",
+      "stage": "roving",
+      "model": "Autospeed",
+      "scope": "machine",
+      "routes": 7,
+      "motors": 6,
+      "spindles": 24,
+      "flyers": 24,
+      "bobbins": 24,
+      "meshes": 832,
+      "bytes": 3144836,
+      "boundsMetres": [
+        5.245,
+        3.408,
+        5.007
+      ],
+      "sha256": "c55048eccc2a3575af3c07e3336ba7d78e847acf039694df838bfb730c0b1189"
+    },
+    {
+      "id": "jingwei_jwf1458a",
+      "stage": "roving",
+      "model": "JWF1458A",
+      "scope": "machine",
+      "routes": 10,
+      "motors": 9,
+      "spindles": 120,
+      "flyers": 120,
+      "bobbins": 120,
+      "meshes": 5828,
+      "bytes": 4510636,
+      "boundsMetres": [
+        15.345,
+        2.58,
+        4.034
+      ],
+      "sha256": "cf50f868e54886a59ae9361ee7e89e97b9514a7aedf849e5853f43e021111288"
+    },
+    {
       "id": "saurer_autocoro_11",
       "stage": "rotor_spinning",
       "model": "Autocoro 11",
@@ -281,9 +338,66 @@
         2.484
       ],
       "sha256": "1bcf831a1f64f4125ae6fe0aa4baff1591b9a95c69df4467ed657728fa643f0d"
+    },
+    {
+      "id": "brueckner_sfp4",
+      "stage": "stenter",
+      "model": "POWER-FRAME SFP-4",
+      "scope": "machine",
+      "routes": 35,
+      "motors": 59,
+      "heatedChambers": 7,
+      "circulationImpellers": 28,
+      "closedPinChains": 2,
+      "meshes": 9351,
+      "bytes": 5917976,
+      "boundsMetres": [
+        44.838,
+        4.05,
+        4.971
+      ],
+      "sha256": "58b8b9bb37877f3f7dea2edbc23e7d0f8092bd41128b56a0efefe9e4ee9355ab"
+    },
+    {
+      "id": "yoantion_y2088",
+      "stage": "stenter",
+      "model": "Y2088",
+      "scope": "machine",
+      "routes": 12,
+      "motors": 36,
+      "heatedChambers": 8,
+      "circulationImpellers": 16,
+      "closedPinChains": 2,
+      "meshes": 2495,
+      "bytes": 3531036,
+      "boundsMetres": [
+        37.02,
+        3.005,
+        4.123
+      ],
+      "sha256": "7ab0e49f96f140b6d32f231ebf8fa4997520ff32077b139243fe8addc962c7ed"
+    },
+    {
+      "id": "monfongs_888_twinair",
+      "stage": "stenter",
+      "model": "888 TwinAir",
+      "scope": "machine",
+      "routes": 12,
+      "motors": 19,
+      "heatedChambers": 4,
+      "circulationImpellers": 8,
+      "closedPinChains": 2,
+      "meshes": 1387,
+      "bytes": 2588816,
+      "boundsMetres": [
+        22.94,
+        3.005,
+        3.923
+      ],
+      "sha256": "f0aefa348b2d3e67a9dcebec07bad655286a77b074b114d1dcf58c413687fb64"
     }
   ],
-  "projectionCases": 672,
-  "motorAssociations": 1878,
+  "projectionCases": 924,
+  "motorAssociations": 2028,
   "status": "pass"
 }

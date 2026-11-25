@@ -37,6 +37,11 @@ assert(filterModels(catalog.models,'','drawing','立达 RSB-D27').some(m => m.id
 assert(filterModels(catalog.models,'saurer','rotor_spinning').length >= 2);
 const ringMachines = filterModels(catalog.models,'','spinning');
 for (const key of ['rieter','jingwei','saurer','marzoli','toyota']) assert(ringMachines.some(model=>model.makerKey===key),key);
+for(const [stage,brands] of Object.entries({
+  roving:['rieter','jingwei','marzoli','saurer'],stenter:['monforts','brueckner','yoantion','monfongs']
+})){
+  for(const brand of brands)assert(filterModels(catalog.models,brand,stage).length,stage+' '+brand);
+}
 const configuredLengths={jingwei_jwf1590a:60.125,marzoli_mds2_384:19.988,toyota_rx300e:41.035,saurer_zinser_51_ring:18.460};
 assert.equal(filterModels(catalog.models,'titan','drawing').length,0);
 assert.deepEqual(parseMachineHash('#drawing/motor',stages),{current:'drawing',mode:'drive',variant:null});
@@ -97,6 +102,7 @@ for (const machine of added) {
   motion.setRoutes(routes);
   const mapped = new Set();
   const spindleDrives = new Map();
+  const workingDrives=new Map();
   const studyRows=study.stages.find(s=>s.id===machine.stageId).rows.filter(row=>row.modelAssetId===key);
   assert.equal(studyRows.length,routes.length);
   assert(studyHTML.includes('./index.html'+machineHash(machine.stageId,key,'drive')),key+' missing study link');
@@ -120,6 +126,10 @@ for (const machine of added) {
         assert.deepEqual(new Set(scopes.steps[i].objects.map(n=>n.userData.driveAnchorId)),new Set(expected),key+' '+id);
       }
       const working=scopes.steps.at(-1).objects;assert.equal(working.length===0,Boolean(route.loadUnassigned));
+      for(const step of scopes.steps.slice(2))for(const node of step.objects){
+        if(!workingDrives.has(node))workingDrives.set(node,new Set());
+        workingDrives.get(node).add(id);
+      }
       if (machine.stageId==='spinning') {
         for (const spindle of working.filter(n=>n.userData.spindleIndex!==undefined)) {
           const number=spindle.userData.spindleIndex;
@@ -138,10 +148,10 @@ for (const machine of added) {
       }
       report.motorAssociations++;
     }
-    if (route.operation==='doffing') {
+    if (route.operation==='doffing'||route.operation==='alternate_output') {
       for (const motor of route.motors) {
         const shaft=anchors.get(motor.userData.driveAnchorId+'_out');
-        assert(!motion.production.some(entry=>entry.node===shaft),key+' doffing motor runs during spinning');
+        assert(!motion.production.some(entry=>entry.node===shaft),key+' inactive motor runs during regular production');
       }
     }
     if (route.evidence.status==='not_modeled'&&!route.loadUnassigned) {assert.equal(route.motors.length,0);motion.select([route]);assert.equal(motion.active.length,0);}
@@ -149,6 +159,59 @@ for (const machine of added) {
   assert.deepEqual(mapped,new Set([...anchors].filter(([,n])=>n.userData.driveRole==='motor').map(([id])=>id)));
   assert.equal(mapped.size,machine.motors);assert.equal(identity.modeledMotorCount,mapped.size);
   assert.equal(routes.length,machine.routes);
+  let frameFacts;
+  if(machine.stageId==='roving'){
+    const count=identity.spindleCount;
+    assert(Number.isInteger(count)&&count>0,key+' configured spindle count');
+    const rovingMotors=[];
+    for(const field of ['rovingFlyerIndex','rovingBobbinIndex']){
+      const rotating=nodes.filter(node=>Number.isInteger(node.userData[field]));
+      assert.deepEqual(rotating.map(node=>node.userData[field]).sort((a,b)=>a-b),
+        Array.from({length:count},(_,i)=>i+1),key+' complete '+field);
+      const assignments=new Map();
+      for(const node of rotating){
+        assert(node.userData.stationMotion?.startsWith('rotate:')&&node.userData.driveAnchorId,key+' indexed rotor');
+        assert.equal(workingDrives.get(node)?.size,1,key+' individual drive scope for '+node.userData.driveAnchorId);
+        const [motorId]=workingDrives.get(node);
+        assignments.set(motorId,(assignments.get(motorId)||0)+1);
+      }
+      if(key==='marzoli_ft70d_192')assert.deepEqual([...assignments.values()],Array(8).fill(24),key+' groups of 24 '+field);
+      rovingMotors.push(new Set(assignments.keys()));
+    }
+    if(['marzoli_ft70d_192','saurer_autospeed_24_260','jingwei_jwf1458a'].includes(key))
+      assert([...rovingMotors[0]].every(id=>!rovingMotors[1].has(id)),key+' independently driven flyers and bobbins');
+    frameFacts={spindles:count,flyers:count,bobbins:count};
+  }
+  if(machine.stageId==='stenter'){
+    const count=identity.heatedChamberCount;
+    const chamberList=Array.from({length:count},(_,i)=>i+1);
+    const chambers=nodes.filter(node=>Number.isInteger(node.userData.heatedChamberIndex));
+    assert.deepEqual(chambers.map(node=>node.userData.heatedChamberIndex).sort((a,b)=>a-b),chamberList,key+' all hot chambers');
+    const fans=nodes.filter(node=>Number.isInteger(node.userData.stenterFanChamberIndex));
+    assert.deepEqual([...new Set(fans.map(node=>node.userData.stenterFanChamberIndex))].sort((a,b)=>a-b),chamberList,key+' circulation in each chamber');
+    for(const fan of fans){
+      assert(fan.userData.stationMotion?.startsWith('rotate:'),key+' functional impeller');
+      assert.equal(workingDrives.get(fan)?.size,1,key+' individual fan power source');
+    }
+    const fansPerChamber={brueckner_sfp4:4,monfongs_888_twinair:2,yoantion_y2088:2}[key];
+    if(fansPerChamber)assert(chamberList.every(i=>fans.filter(node=>node.userData.stenterFanChamberIndex===i).length===fansPerChamber),key+' complete selected air groups');
+    const rails=nodes.filter(node=>node.userData.stenterChainSide);
+    assert.deepEqual(rails.map(node=>node.userData.stenterChainSide).sort(),['left','right'],key+' both working chains');
+    for(const rail of rails)assert(workingDrives.get(rail)?.size,key+' driven working chain '+rail.userData.stenterChainSide);
+    for(const entry of motion.entries.filter(e=>e.kind==='travel')){
+      motion.select(null);
+      const start=entry.node.position.clone(), phase=entry.phase;
+      motion.update(1/entry.speed);
+      assert(entry.node.position.distanceTo(start)<1e-4,key+' closed chain cycle');
+      motion.update(.1);
+      assert(entry.node.position.distanceTo(start)>1e-5&&entry.phase!==phase,key+' moving pin plate');
+    }
+    if(key==='yoantion_y2088'){
+      const sides=rails.map(rail=>[...workingDrives.get(rail)]);
+      assert(sides.every(ids=>ids.length===1)&&sides[0][0]!==sides[1][0],key+' independent left and right drive');
+    }
+    frameFacts={heatedChambers:count,circulationImpellers:fans.length,closedPinChains:rails.length};
+  }
   let ringFacts;
   if (machine.stageId==='spinning') {
     if(key in configuredLengths){
@@ -215,7 +278,7 @@ for (const machine of added) {
   }
   motion.dispose();container.clear();
   report.variants.push({id:key,stage:machine.stageId,model:title,scope:machine.scope,
-    routes:routes.length,motors:mapped.size,...ringFacts,meshes:nodes.filter(n=>n.isMesh).length,bytes:bytes.length,
+    routes:routes.length,motors:mapped.size,...ringFacts,...frameFacts,meshes:nodes.filter(n=>n.isMesh).length,bytes:bytes.length,
     boundsMetres:rawBounds.getSize(new THREE.Vector3()).toArray().map(n=>Number(n.toFixed(3))),sha256:machine.sha256});
   console.log(key,mapped.size+' motor locations',routes.length+' routes');
 }

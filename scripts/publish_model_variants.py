@@ -16,7 +16,8 @@ MAKERS={'jingwei':'经纬纺机','titan':'浙江泰坦','yuejian':'越剑智能'
         'toyota':'丰田自动织机 Toyota','picanol':'必佳乐 Picanol',
         'karl_mayer':'卡尔迈耶 KARL MAYER','staubli':'史陶比尔 Stäubli','benninger':'贝宁格 Benninger',
         'monforts':'门富士 Monforts','andritz':'安德里茨 ANDRITZ','uster':'乌斯特 Uster',
-        'ssm':'SSM','swastik':'SWASTIK Textile Engineers','brueckner':'布鲁克纳 Brückner'}
+        'ssm':'SSM','swastik':'SWASTIK Textile Engineers','brueckner':'布鲁克纳 Brückner',
+        'yoantion':'远信工业 Yoantion','monfongs':'立信门富士 Monfongs'}
 DEFAULT_MAKERS={'Rieter':'rieter','KARL MAYER':'karl_mayer','Stäubli':'staubli','Stäubli 史陶比尔':'staubli',
                 'Picanol':'picanol','Benninger':'benninger','Monforts':'monforts','ANDRITZ':'andritz','Uster':'uster',
                 'Saurer / Volkmann':'saurer','Barmag':'barmag','SSM':'ssm','SWASTIK Textile Engineers':'swastik','Brückner':'brueckner'}

@@ -1,0 +1,1500 @@
+[
+  {
+    "id": "brueckner_sfp4",
+    "stageId": "stenter",
+    "makerKey": "brueckner",
+    "maker": "Brückner",
+    "model": "POWER-FRAME SFP-4",
+    "equipment": "POWER-FRAME SFP-4 拉幅热定型整理线",
+    "configuration": "选择 7 × 3 m 加热箱、14 个交替半区、28 台分流循环风机、VN 垂直免润滑针链、间接电加热。机织标准入口含卷装/储布/轧液/独立 OPTI-STRAIGHT/上针；出口含冷却、双丝杆调幅、储布、大卷装与直驱摆布。7 箱取自 DRECHSEL 的 SFP-4 原厂案例，其他模块按现行公开样本组合；不是该客户定制涂层整线复刻。2.0 m 展示布幅和附属几何尺寸为选定重建值。",
+    "summary": "完整展示从机织物进布到热处理、冷却、收布的 SFP-4 模块组合。上下循环风、左右输送链、逐箱调幅、超喂、探边、整纬、排湿及摆布分别建立动力归属；公开结构、所选配置和未公开轴系清楚区分。",
+    "input": "待整理的开幅机织物卷装与整理液",
+    "output": "经浸轧、整纬、拉幅热处理及冷却的织物；按工艺选择打卷或摆布",
+    "process": [
+      "卷装退绕、牵引与储布缓冲",
+      "单槽浸轧并补偿出布张力",
+      "OPTI-STRAIGHT 检测与弓纬/斜纬校正",
+      "全幅进布、布边超喂、探边上针",
+      "左右 VN 链携布通过 7 箱 / 14 半区，独立上下分流送风",
+      "布下送风冷却，出口双丝杆支承调幅",
+      "脱针牵出与出口储布",
+      "选择卷装或直驱摆布收布"
+    ],
+    "quality": [
+      "控制幅宽、纬斜/纬弓及纵向张力与超喂配合。",
+      "各半区分别调节上下空气循环，避免温度及风量横向不均。",
+      "冷却及出口支承保持整理后的尺寸；收布方式按织物选择。"
+    ],
+    "verified": [
+      "SFP-4 当前官方产品仍在列；2023 年首次展出，2025 年公告仍作为高端产品介绍。",
+      "原厂 2023-06-27 DRECHSEL 案例明确 7 箱 SFP-4；未将同厂涂层机、轧光机或面密度检测配置混入本标准整理选型。",
+      "官方总样本 p8 明确每半区两循环风机，上下喷嘴独立，热区每 1.5 m 交替；本 7 个双半区箱体保留 28 台循环电机与叶轮。",
+      "SFP-4 样本说明 VN 免润滑链、可拆循环单元、层片绒毛筛和可抽滤网。",
+      "每干燥箱调幅丝杆由总样本明示，SFP-4 出口增加第二丝杆。",
+      "SFP-4 冷却风机在布下并吸入外部新风；加强摆布摆臂采用直接驱动。"
+    ],
+    "inferred": [
+      "所选是有来源的模块组合，不是任一客户订单完整 BOM；整体长宽高、2.0 m 展示布幅、门板尺寸、喷嘴个数/缝距、链节节距与叶轮叶片数按公开外观重建。",
+      "每处独立循环电机/叶轮的功能与总数有结构证据；电机形状尺寸、安装法兰和蜗壳尺度为外形重建。",
+      "左右链各一电机、各箱一调幅电机、入口超喂/上针刷/探边分驱和出口两丝杆共驱是教学用功能分组，厂商未公布真实轴数及同步拓扑。",
+      "整纬弯辊/斜辊外形来自公开图片，校正驱动数量、相机驱动型式和辊组尺寸未披露。",
+      "冷却两组、屋顶排湿两组以及各进出布电机位置采用公开整线布局功能示意，不能等同于 DRECHSEL 订单配置。",
+      "模型显示 59 个动力位置：28 个循环风机与 1 个直驱摆布归属有厂家支持，另 30 个位置为明确标注的功能推定。"
+    ],
+    "missing": [
+      "缺少原厂装配 CAD、所选订单总图及完整电机/BOM，不能核证所有内部轴承、密封、机械防护和紧固件。",
+      "电机额定功率、品牌、机座号、电磁型式、驱动器型号及真实轴系分配未公开；不以外壳判断伺服/异步/永磁。",
+      "未公开旁通风门执行器及轧辊加压介质，不伪造这些工位的电机。",
+      "本选型不选择 ECO-HEAT/ECO-AIR、涂层/轧光、VNB 网带和 2025 自动清洁选件；不是省略已选模块。",
+      "电机仅展示外部壳体、散热筋、接线盒、风罩、法兰和输出轴，不展示电机内部。"
+    ],
+    "counts": {
+      "选定加热箱": 7,
+      "每箱热区": 2,
+      "总半区": 14,
+      "每半区循环风机": 2,
+      "独立循环风机": 28,
+      "工作输送链": 2,
+      "下部回程链": 2,
+      "箱内调幅丝杆": 7,
+      "入口调幅丝杆_示意": 1,
+      "出口调幅丝杆": 2,
+      "冷却风机_选定示意": 2,
+      "排湿风机_选定示意": 2,
+      "直驱摆布机构": 1,
+      "轧液单元": 1,
+      "独立整纬单元": 1,
+      "展示电机位置_含推定": 59,
+      "有厂家工位归属的电机位置": 29,
+      "功能推定电机位置": 30
+    },
+    "sources": [
+      {
+        "title": "POWER-FRAME SFP-4 当前官方产品页",
+        "url": "https://www.brueckner-textile.com/en/products/details/power-frame-stenter.html",
+        "supports": "当前 SFP-4 在列；split-flow、交替热区、可选间接电加热、出口第二调幅丝杆及应用范围。"
+      },
+      {
+        "title": "SFP-4 创新样本 01EN3，第 1–2 页",
+        "url": "https://www.brueckner-textile.com/files/produkte/Spannrahmen/Flyer%20SFP-4%20EN.pdf",
+        "supports": "实机照片；可拆双循环风机单元；VN 免润滑链、可抽滤网；电加热；冷却风机位于布下；出口双调幅丝杆；加强摆布摆臂直接驱动。"
+      },
+      {
+        "title": "DRECHSEL 的 7 箱 SFP-4 实机，2023-06-27",
+        "url": "https://www.brueckner-textile.com/en/news/details/oldest-bruckner-customer-invests-in-state-of-the-art-coating-line.html",
+        "supports": "明确 7 compartment POWER-FRAME SFP-4，首次在 ITMA 2023 展示。仅采用该箱数依据，不将本模型称为该厂涂层、轧光与检测定制整线的复刻。"
+      },
+      {
+        "title": "POWER-FRAME 官方总样本，第 8 页：split-flow",
+        "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page8.html",
+        "supports": "每半区两台循环风机分别控制上下喷嘴；每 1.5 m 交替热区；有停车旁通。7 箱按两半区/箱得到 14 半区、28 台循环风机。"
+      },
+      {
+        "title": "POWER-FRAME 官方总样本，第 11 页：进布组合",
+        "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page11.html",
+        "supports": "机织物入口图含卷装、牵引、储布、高位导辊、轧液、整纬、进针。选择模块位置依此图，附属尺寸和独立轴数未给。"
+      },
+      {
+        "title": "POWER-FRAME 官方总样本，第 13 页：轧液",
+        "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page13.html",
+        "supports": "轧液主/压辊、可排空液槽、出布张力补偿辊；机织布可配弯辊。"
+      },
+      {
+        "title": "POWER-FRAME 官方总样本，第 15 页：独立 OPTI-STRAIGHT",
+        "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page15.html",
+        "supports": "独立整纬机外形照片、弯辊与斜辊、横移数字相机与幅宽/纬密检测；未提供校正轴数或电机铭牌。"
+      },
+      {
+        "title": "POWER-FRAME 官方总样本，第 17 页：垂直链",
+        "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page17.html",
+        "supports": "垂直免润滑链结构、针板承载件、防脱针片以及可换滑动件。与 SFP-4 样本 VN 链共同作为所选链制式依据。"
+      },
+      {
+        "title": "POWER-FRAME 官方总样本，第 18 页：调幅丝杆",
+        "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page18.html",
+        "supports": "每个干燥箱均有免润滑调幅丝杆，螺母具有可换 Torlon 嵌件；未列明每处电机数量和同步方案。"
+      },
+      {
+        "title": "POWER-FRAME 官方总样本，第 19 页：出布配置",
+        "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page19.html",
+        "supports": "标准出口有大卷装与摆布器，图示脱针/牵出辊和两处布下冷却风机位置；卷装与摆布为可选择的出布方式。"
+      },
+      {
+        "title": "POWER-FRAME 官方总样本，第 24–25 页：机织整线布局",
+        "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page24.html",
+        "supports": "机织标准整理整线示意；储布、轧液、整纬、干燥、冷却及出口储布与卷装/摆布；箱数按另一个 SFP-4 7 箱实机来源选定。"
+      },
+      {
+        "title": "POWER-FRAME 官方总样本，第 25 页：出布及屋顶排湿",
+        "url": "https://www.brueckner-textile.com/files/Flipbooks_Prospekte/Power-Frame_en-de/files/basic-html/page25.html",
+        "supports": "相接布局的后半段，可见屋顶排湿风机/总管、冷却、出口储布与卷装/摆布。模型采用两组排湿功能位置，具体订单风量和数量仍未披露。"
+      },
+      {
+        "title": "ITMA 2023 公告，2023-05-08",
+        "url": "https://www.brueckner-textile.com/en/news/details/bruckner-at-itma-2023-sustainable-digital-and-on-the-way-to-climate-neutral-finishing.html",
+        "supports": "SFP-4 代际首次展出时间和电、氢及组合加热选项。"
+      },
+      {
+        "title": "ITMA ASIA 公告，2025-10-16",
+        "url": "https://www.brueckner-textile.com/de/aktuelles/details/brueckner-zeigt-auf-der-itma-asia-wie-moderne-textilveredlung-heute-aussieht.html",
+        "supports": "2025 年仍展示高端 SFP-4；新 SFP-2 为较低投资的另一产品档次，不能把 SFP-4 误称为 2025/2026 首发机型。全自动清洁为新选项，本配置未选择。"
+      }
+    ],
+    "dating": "2023-05-08 公告预告 SFP-4，2023-06-27 原厂案例称首次 ITMA 展示；2025-10-16 公告继续展示高端 SFP-4，并另推 SFP-2。2026-11-25 核查当前产品页与样本，未发现应称为 2026 首发的证据。",
+    "checkedAt": "2026-11-25",
+    "routes": [
+      {
+        "id": "sfp4_entry_draw",
+        "label": "入口牵引",
+        "location": "入口大卷装及储布前",
+        "electric": "牵引辊驱动位置按机织入口图重建；电机类型、减速形式和轴数未披露。",
+        "action": "进布电机带动全幅牵引辊，织物拉动入口卷装退绕。",
+        "loadLabel": "入口牵引辊",
+        "status": "inferred",
+        "sources": [
+          4,
+          10
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_entry_draw_motor",
+            "via": [],
+            "loads": [
+              "SFP4_entry_draw"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "feed",
+          "tension"
+        ]
+      },
+      {
+        "id": "sfp4_unwind_passive",
+        "label": "入口卷装与储布随动",
+        "location": "进布牵引前后",
+        "electric": "未给入口卷装主动驱动或制动形式；不添加卷装电机。",
+        "action": "织物牵引大卷装及储布导辊转动；图示不代表这些辊均单独电驱。",
+        "loadLabel": "被动退绕与储布导辊",
+        "status": "unassigned",
+        "sources": [
+          4,
+          10
+        ],
+        "groups": [
+          {
+            "motor": null,
+            "via": [],
+            "loads": [
+              "SFP4_unwind",
+              "SFP4_scray_in",
+              "SFP4_scray_low",
+              "SFP4_scray_high"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "feed",
+          "tension"
+        ]
+      },
+      {
+        "id": "sfp4_padder",
+        "label": "轧液主辊",
+        "location": "单槽机织轧液单元",
+        "electric": "主辊驱动按公开机构推定；上压辊随接触转动，具体齿轮/带传动不宣称已知。",
+        "action": "主辊输送浸液织物，通过轧辊压力控制带液量。",
+        "loadLabel": "轧液辊组",
+        "status": "inferred",
+        "sources": [
+          5
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_padder_motor",
+            "via": [],
+            "loads": [
+              "SFP4_padder_bottom",
+              "SFP4_padder_top"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "process",
+          "feed"
+        ]
+      },
+      {
+        "id": "sfp4_padder_pressure",
+        "label": "轧辊加压",
+        "location": "轧液机两端",
+        "electric": "厂家样本未给本选型加压介质和独立执行器规格，所示缸体不标作电机，也不擅自认定气动。",
+        "action": "加压机构施力于上压辊。",
+        "loadLabel": "加压机构",
+        "status": "unassigned",
+        "sources": [
+          5
+        ],
+        "groups": [
+          {
+            "motor": null,
+            "via": [],
+            "loads": [
+              "SFP4_padder_pressure"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "pressure"
+        ]
+      },
+      {
+        "id": "sfp4_straightener_skew",
+        "label": "斜纬校正",
+        "location": "独立 OPTI-STRAIGHT",
+        "electric": "校正功能明确；一处动力位置及三斜辊几何按照片/机织布局重建，独立轴数待核。",
+        "action": "斜纬校正动力改变辊系相对角度，校正纬斜。",
+        "loadLabel": "斜纬校正辊",
+        "status": "inferred",
+        "sources": [
+          6
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_skew_motor",
+            "via": [],
+            "loads": [
+              "SFP4_skew_1",
+              "SFP4_skew_2",
+              "SFP4_skew_3"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "position",
+          "process"
+        ]
+      },
+      {
+        "id": "sfp4_straightener_bow",
+        "label": "弓纬校正",
+        "location": "独立 OPTI-STRAIGHT",
+        "electric": "两个弯辊轮廓有官方照片依据；模型显示一组校正动力，实际分轴/同步方式未知。",
+        "action": "弓纬校正机构改变弯辊作用，修正纬弓。",
+        "loadLabel": "弓纬校正弯辊",
+        "status": "inferred",
+        "sources": [
+          6
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_bow_motor",
+            "via": [],
+            "loads": [
+              "SFP4_bow_1",
+              "SFP4_bow_2"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "position",
+          "process"
+        ]
+      },
+      {
+        "id": "sfp4_camera",
+        "label": "横移检测",
+        "location": "整纬机上方相机导轨",
+        "electric": "厂家明确横移数字相机；电机安装、传动方式和类型未公开，模型按功能示意。",
+        "action": "检测驱动使相机横越布幅，检测纬密、纬斜、纬弓和幅宽。",
+        "loadLabel": "横移相机",
+        "status": "inferred",
+        "sources": [
+          6
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_camera_motor",
+            "via": [],
+            "loads": [
+              "SFP4_camera"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "position"
+        ]
+      },
+      {
+        "id": "sfp4_fullwidth_feed",
+        "label": "全幅进布",
+        "location": "上针前进布辊",
+        "electric": "公开进布图能定位进布辊，驱动细节和电磁型式未披露。",
+        "action": "全幅进布辊将整纬后的织物送至上针区。",
+        "loadLabel": "全幅进布辊",
+        "status": "inferred",
+        "sources": [
+          4,
+          10
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_inlet_feed_motor",
+            "via": [],
+            "loads": [
+              "SFP4_inlet_feed"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "feed",
+          "tension"
+        ]
+      },
+      {
+        "id": "sfp4_overfeed_l",
+        "label": "左边超喂",
+        "location": "进针区左布边",
+        "electric": "超喂工位按进针布局重建；左右独立电机、与刷轮的分驱关系未公开，两个功能位置不等于原厂BOM轴数。",
+        "action": "超喂轮将对应布边送向针板，影响纵向收缩余量。",
+        "loadLabel": "布边超喂轮",
+        "status": "inferred",
+        "sources": [
+          4,
+          7
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_overfeed_motor_L",
+            "via": [],
+            "loads": [
+              "SFP4_overfeed_L"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "feed",
+          "tension"
+        ]
+      },
+      {
+        "id": "sfp4_pinning_l",
+        "label": "左边上针刷",
+        "location": "进针区左链轨",
+        "electric": "刷轮位置按公开进针布局；驱动是否与超喂共用未公开，模型独立动力位置明确为示意。",
+        "action": "刷轮将布边压到对应针板上。",
+        "loadLabel": "上针刷轮",
+        "status": "inferred",
+        "sources": [
+          4,
+          7
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_pinning_motor_L",
+            "via": [],
+            "loads": [
+              "SFP4_pinning_L"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "feed"
+        ]
+      },
+      {
+        "id": "sfp4_edge_l",
+        "label": "左边探边跟随",
+        "location": "入口左针轨",
+        "electric": "探边/入口轨迹跟随机构按功能重建；执行器类型与独立轴数待核。",
+        "action": "跟随机构依据布边位置调整上针入口位置。",
+        "loadLabel": "探边与入口跟随机构",
+        "status": "inferred",
+        "sources": [
+          4,
+          7
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_edge_motor_L",
+            "via": [],
+            "loads": [
+              "SFP4_edge_L"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "position"
+        ]
+      },
+      {
+        "id": "sfp4_chain_l",
+        "label": "左侧垂直输送链",
+        "location": "出口链轮驱动及全长左链轨",
+        "electric": "所选为 SFP-4 VN 免润滑垂直链。模型左右各一动力位置，厂家未披露两侧是否独立电驱及联动方式；不把每个链节视为电机。",
+        "action": "驱动经减速器和出口链轮带动对应侧工作链、回程链与入口回转轮。",
+        "loadLabel": "工作链与完整回程链",
+        "status": "inferred",
+        "sources": [
+          1,
+          7,
+          9
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_chain_motor_L",
+            "via": [
+              "SFP4_chain_gear_L",
+              "SFP4_chain_turn_L_exit"
+            ],
+            "loads": [
+              "SFP4_chain_L",
+              "SFP4_chain_return_L",
+              "SFP4_chain_turn_L_entry"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "main",
+          "transport",
+          "tension"
+        ]
+      },
+      {
+        "id": "sfp4_overfeed_r",
+        "label": "右边超喂",
+        "location": "进针区右布边",
+        "electric": "超喂工位按进针布局重建；左右独立电机、与刷轮的分驱关系未公开，两个功能位置不等于原厂BOM轴数。",
+        "action": "超喂轮将对应布边送向针板，影响纵向收缩余量。",
+        "loadLabel": "布边超喂轮",
+        "status": "inferred",
+        "sources": [
+          4,
+          7
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_overfeed_motor_R",
+            "via": [],
+            "loads": [
+              "SFP4_overfeed_R"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "feed",
+          "tension"
+        ]
+      },
+      {
+        "id": "sfp4_pinning_r",
+        "label": "右边上针刷",
+        "location": "进针区右链轨",
+        "electric": "刷轮位置按公开进针布局；驱动是否与超喂共用未公开，模型独立动力位置明确为示意。",
+        "action": "刷轮将布边压到对应针板上。",
+        "loadLabel": "上针刷轮",
+        "status": "inferred",
+        "sources": [
+          4,
+          7
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_pinning_motor_R",
+            "via": [],
+            "loads": [
+              "SFP4_pinning_R"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "feed"
+        ]
+      },
+      {
+        "id": "sfp4_edge_r",
+        "label": "右边探边跟随",
+        "location": "入口右针轨",
+        "electric": "探边/入口轨迹跟随机构按功能重建；执行器类型与独立轴数待核。",
+        "action": "跟随机构依据布边位置调整上针入口位置。",
+        "loadLabel": "探边与入口跟随机构",
+        "status": "inferred",
+        "sources": [
+          4,
+          7
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_edge_motor_R",
+            "via": [],
+            "loads": [
+              "SFP4_edge_R"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "position"
+        ]
+      },
+      {
+        "id": "sfp4_chain_r",
+        "label": "右侧垂直输送链",
+        "location": "出口链轮驱动及全长右链轨",
+        "electric": "所选为 SFP-4 VN 免润滑垂直链。模型左右各一动力位置，厂家未披露两侧是否独立电驱及联动方式；不把每个链节视为电机。",
+        "action": "驱动经减速器和出口链轮带动对应侧工作链、回程链与入口回转轮。",
+        "loadLabel": "工作链与完整回程链",
+        "status": "inferred",
+        "sources": [
+          1,
+          7,
+          9
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_chain_motor_R",
+            "via": [
+              "SFP4_chain_gear_R",
+              "SFP4_chain_turn_R_exit"
+            ],
+            "loads": [
+              "SFP4_chain_R",
+              "SFP4_chain_return_R",
+              "SFP4_chain_turn_R_entry"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "main",
+          "transport",
+          "tension"
+        ]
+      },
+      {
+        "id": "sfp4_circulation_c01",
+        "label": "第 1 箱分流循环风",
+        "location": "加热箱两侧交替半区",
+        "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+        "action": "第 1 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+        "loadLabel": "各自循环叶轮与喷嘴组",
+        "status": "confirmed",
+        "sources": [
+          0,
+          1,
+          3
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_C01_H1_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C01_H1_upper_impeller",
+              "SFP4_C01_H1_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C01_H1_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C01_H1_lower_impeller",
+              "SFP4_C01_H1_lower_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C01_H2_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C01_H2_upper_impeller",
+              "SFP4_C01_H2_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C01_H2_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C01_H2_lower_impeller",
+              "SFP4_C01_H2_lower_nozzles"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air",
+          "process"
+        ],
+        "transmissionKnown": true
+      },
+      {
+        "id": "sfp4_circulation_c02",
+        "label": "第 2 箱分流循环风",
+        "location": "加热箱两侧交替半区",
+        "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+        "action": "第 2 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+        "loadLabel": "各自循环叶轮与喷嘴组",
+        "status": "confirmed",
+        "sources": [
+          0,
+          1,
+          3
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_C02_H1_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C02_H1_upper_impeller",
+              "SFP4_C02_H1_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C02_H1_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C02_H1_lower_impeller",
+              "SFP4_C02_H1_lower_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C02_H2_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C02_H2_upper_impeller",
+              "SFP4_C02_H2_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C02_H2_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C02_H2_lower_impeller",
+              "SFP4_C02_H2_lower_nozzles"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air",
+          "process"
+        ],
+        "transmissionKnown": true
+      },
+      {
+        "id": "sfp4_circulation_c03",
+        "label": "第 3 箱分流循环风",
+        "location": "加热箱两侧交替半区",
+        "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+        "action": "第 3 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+        "loadLabel": "各自循环叶轮与喷嘴组",
+        "status": "confirmed",
+        "sources": [
+          0,
+          1,
+          3
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_C03_H1_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C03_H1_upper_impeller",
+              "SFP4_C03_H1_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C03_H1_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C03_H1_lower_impeller",
+              "SFP4_C03_H1_lower_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C03_H2_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C03_H2_upper_impeller",
+              "SFP4_C03_H2_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C03_H2_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C03_H2_lower_impeller",
+              "SFP4_C03_H2_lower_nozzles"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air",
+          "process"
+        ],
+        "transmissionKnown": true
+      },
+      {
+        "id": "sfp4_circulation_c04",
+        "label": "第 4 箱分流循环风",
+        "location": "加热箱两侧交替半区",
+        "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+        "action": "第 4 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+        "loadLabel": "各自循环叶轮与喷嘴组",
+        "status": "confirmed",
+        "sources": [
+          0,
+          1,
+          3
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_C04_H1_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C04_H1_upper_impeller",
+              "SFP4_C04_H1_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C04_H1_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C04_H1_lower_impeller",
+              "SFP4_C04_H1_lower_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C04_H2_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C04_H2_upper_impeller",
+              "SFP4_C04_H2_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C04_H2_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C04_H2_lower_impeller",
+              "SFP4_C04_H2_lower_nozzles"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air",
+          "process"
+        ],
+        "transmissionKnown": true
+      },
+      {
+        "id": "sfp4_circulation_c05",
+        "label": "第 5 箱分流循环风",
+        "location": "加热箱两侧交替半区",
+        "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+        "action": "第 5 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+        "loadLabel": "各自循环叶轮与喷嘴组",
+        "status": "confirmed",
+        "sources": [
+          0,
+          1,
+          3
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_C05_H1_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C05_H1_upper_impeller",
+              "SFP4_C05_H1_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C05_H1_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C05_H1_lower_impeller",
+              "SFP4_C05_H1_lower_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C05_H2_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C05_H2_upper_impeller",
+              "SFP4_C05_H2_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C05_H2_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C05_H2_lower_impeller",
+              "SFP4_C05_H2_lower_nozzles"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air",
+          "process"
+        ],
+        "transmissionKnown": true
+      },
+      {
+        "id": "sfp4_circulation_c06",
+        "label": "第 6 箱分流循环风",
+        "location": "加热箱两侧交替半区",
+        "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+        "action": "第 6 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+        "loadLabel": "各自循环叶轮与喷嘴组",
+        "status": "confirmed",
+        "sources": [
+          0,
+          1,
+          3
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_C06_H1_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C06_H1_upper_impeller",
+              "SFP4_C06_H1_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C06_H1_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C06_H1_lower_impeller",
+              "SFP4_C06_H1_lower_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C06_H2_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C06_H2_upper_impeller",
+              "SFP4_C06_H2_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C06_H2_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C06_H2_lower_impeller",
+              "SFP4_C06_H2_lower_nozzles"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air",
+          "process"
+        ],
+        "transmissionKnown": true
+      },
+      {
+        "id": "sfp4_circulation_c07",
+        "label": "第 7 箱分流循环风",
+        "location": "加热箱两侧交替半区",
+        "electric": "原厂总样本明确每 1.5 m 半区两台风机，上下喷嘴独立供风；本 3 m 箱保留四台。电机外形按 SFP-4 可拆风机单元图重建，电磁类型、功率与叶轮规格未公开。",
+        "action": "第 7 箱的四台电机各带一只循环叶轮，分别供应对应半区的上/下喷嘴，互不合并为一条总驱。",
+        "loadLabel": "各自循环叶轮与喷嘴组",
+        "status": "confirmed",
+        "sources": [
+          0,
+          1,
+          3
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_C07_H1_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C07_H1_upper_impeller",
+              "SFP4_C07_H1_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C07_H1_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C07_H1_lower_impeller",
+              "SFP4_C07_H1_lower_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C07_H2_upper_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C07_H2_upper_impeller",
+              "SFP4_C07_H2_upper_nozzles"
+            ]
+          },
+          {
+            "motor": "SFP4_C07_H2_lower_motor",
+            "via": [],
+            "loads": [
+              "SFP4_C07_H2_lower_impeller",
+              "SFP4_C07_H2_lower_nozzles"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air",
+          "process"
+        ],
+        "transmissionKnown": true
+      },
+      {
+        "id": "sfp4_width",
+        "label": "进布及逐箱调幅",
+        "location": "入口与各加热箱下方",
+        "electric": "每个干燥箱的调幅丝杆为厂家明示；入口配置与每处单电机独立驱动为功能重建，分轴/同步拓扑和电磁类型未披露。",
+        "action": "调幅动力经减速功能位置、左右反向丝杆与螺母，改变左右链轨间距。",
+        "loadLabel": "左右螺母与链轨承座",
+        "status": "inferred",
+        "sources": [
+          1,
+          8
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_width_entry_motor",
+            "via": [
+              "SFP4_width_entry_gear",
+              "SFP4_width_entry_screw"
+            ],
+            "loads": [
+              "SFP4_width_entry_nut_L",
+              "SFP4_width_entry_nut_R"
+            ]
+          },
+          {
+            "motor": "SFP4_width_C01_motor",
+            "via": [
+              "SFP4_width_C01_gear",
+              "SFP4_width_C01_screw"
+            ],
+            "loads": [
+              "SFP4_width_C01_nut_L",
+              "SFP4_width_C01_nut_R"
+            ]
+          },
+          {
+            "motor": "SFP4_width_C02_motor",
+            "via": [
+              "SFP4_width_C02_gear",
+              "SFP4_width_C02_screw"
+            ],
+            "loads": [
+              "SFP4_width_C02_nut_L",
+              "SFP4_width_C02_nut_R"
+            ]
+          },
+          {
+            "motor": "SFP4_width_C03_motor",
+            "via": [
+              "SFP4_width_C03_gear",
+              "SFP4_width_C03_screw"
+            ],
+            "loads": [
+              "SFP4_width_C03_nut_L",
+              "SFP4_width_C03_nut_R"
+            ]
+          },
+          {
+            "motor": "SFP4_width_C04_motor",
+            "via": [
+              "SFP4_width_C04_gear",
+              "SFP4_width_C04_screw"
+            ],
+            "loads": [
+              "SFP4_width_C04_nut_L",
+              "SFP4_width_C04_nut_R"
+            ]
+          },
+          {
+            "motor": "SFP4_width_C05_motor",
+            "via": [
+              "SFP4_width_C05_gear",
+              "SFP4_width_C05_screw"
+            ],
+            "loads": [
+              "SFP4_width_C05_nut_L",
+              "SFP4_width_C05_nut_R"
+            ]
+          },
+          {
+            "motor": "SFP4_width_C06_motor",
+            "via": [
+              "SFP4_width_C06_gear",
+              "SFP4_width_C06_screw"
+            ],
+            "loads": [
+              "SFP4_width_C06_nut_L",
+              "SFP4_width_C06_nut_R"
+            ]
+          },
+          {
+            "motor": "SFP4_width_C07_motor",
+            "via": [
+              "SFP4_width_C07_gear",
+              "SFP4_width_C07_screw"
+            ],
+            "loads": [
+              "SFP4_width_C07_nut_L",
+              "SFP4_width_C07_nut_R"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "position"
+        ]
+      },
+      {
+        "id": "sfp4_exit_width",
+        "label": "出口双丝杆调幅",
+        "location": "出口链轨支承架",
+        "electric": "SFP-4 明确增加第二根出口调幅丝杆。模型选择一处动力经同步分配带动两丝杆；具体共驱或分驱未公开。",
+        "action": "出口两根丝杆调整链轨宽度；加强支座和支承滚轮承受幅宽与纵向张力。",
+        "loadLabel": "两组出口链轨承座",
+        "status": "inferred",
+        "sources": [
+          0,
+          1,
+          8
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_width_exit_motor",
+            "via": [
+              "SFP4_width_exit_gear",
+              "SFP4_width_exit_screw_1",
+              "SFP4_width_exit_screw_2"
+            ],
+            "loads": [
+              "SFP4_width_exit_nut_1_L",
+              "SFP4_width_exit_nut_1_R",
+              "SFP4_width_exit_nut_2_L",
+              "SFP4_width_exit_nut_2_R"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "position",
+          "tension"
+        ]
+      },
+      {
+        "id": "sfp4_heating",
+        "label": "所选间接电加热",
+        "location": "14 个交替半区",
+        "electric": "SFP-4 公开提供间接电加热。电热管不是电机；本图按半区放置热模块，功率、真实加热回路及每组元件数未公开。",
+        "action": "电热元件加热循环空气，风机完成向上下喷嘴的送风。",
+        "loadLabel": "电热模块",
+        "status": "unassigned",
+        "sources": [
+          0,
+          1
+        ],
+        "groups": [
+          {
+            "motor": null,
+            "via": [],
+            "loads": [
+              "SFP4_heater_C01_H1",
+              "SFP4_heater_C01_H2",
+              "SFP4_heater_C02_H1",
+              "SFP4_heater_C02_H2",
+              "SFP4_heater_C03_H1",
+              "SFP4_heater_C03_H2",
+              "SFP4_heater_C04_H1",
+              "SFP4_heater_C04_H2",
+              "SFP4_heater_C05_H1",
+              "SFP4_heater_C05_H2",
+              "SFP4_heater_C06_H1",
+              "SFP4_heater_C06_H2",
+              "SFP4_heater_C07_H1",
+              "SFP4_heater_C07_H2"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "process"
+        ]
+      },
+      {
+        "id": "sfp4_bypass",
+        "label": "停车循环风旁通",
+        "location": "各半区循环风道",
+        "electric": "原厂明确停车旁通功能；风门执行器是气动或电动未披露，不添加虚构电机。",
+        "action": "停车时改变循环空气路径，避免局部过烘。",
+        "loadLabel": "循环风旁通风门",
+        "status": "unassigned",
+        "sources": [
+          3
+        ],
+        "groups": [
+          {
+            "motor": null,
+            "via": [],
+            "loads": [
+              "SFP4_bypass_C01_H1",
+              "SFP4_bypass_C01_H2",
+              "SFP4_bypass_C02_H1",
+              "SFP4_bypass_C02_H2",
+              "SFP4_bypass_C03_H1",
+              "SFP4_bypass_C03_H2",
+              "SFP4_bypass_C04_H1",
+              "SFP4_bypass_C04_H2",
+              "SFP4_bypass_C05_H1",
+              "SFP4_bypass_C05_H2",
+              "SFP4_bypass_C06_H1",
+              "SFP4_bypass_C06_H2",
+              "SFP4_bypass_C07_H1",
+              "SFP4_bypass_C07_H2"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air"
+        ]
+      },
+      {
+        "id": "sfp4_exhaust",
+        "label": "排湿风机",
+        "location": "加热箱屋顶排湿管网",
+        "electric": "官方整线图可见屋顶排湿驱动。本模型选两组，实际订单台数、排风量、分区阀及电磁类型未披露。",
+        "action": "两台功能位置各驱动排湿叶轮，通过总管排出含湿空气。",
+        "loadLabel": "独立排湿叶轮",
+        "status": "inferred",
+        "sources": [
+          10,
+          11
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_exhaust_1_motor",
+            "via": [],
+            "loads": [
+              "SFP4_exhaust_1_impeller"
+            ]
+          },
+          {
+            "motor": "SFP4_exhaust_2_motor",
+            "via": [],
+            "loads": [
+              "SFP4_exhaust_2_impeller"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air"
+        ]
+      },
+      {
+        "id": "sfp4_cooling",
+        "label": "出布下方冷却",
+        "location": "末箱后冷却区",
+        "electric": "SFP-4 厂家明确循环风机置于布下并吸入外部新风；本选型按标准出布图选两组，精确规格及台数未与订单核对。",
+        "action": "每台冷却电机带动一只叶轮，经独立支路向对应冷却喷嘴送风。",
+        "loadLabel": "冷却叶轮及喷嘴",
+        "status": "inferred",
+        "sources": [
+          1,
+          9
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_cooling_1_motor",
+            "via": [],
+            "loads": [
+              "SFP4_cooling_1_impeller",
+              "SFP4_cooling_nozzles_1"
+            ]
+          },
+          {
+            "motor": "SFP4_cooling_2_motor",
+            "via": [],
+            "loads": [
+              "SFP4_cooling_2_impeller",
+              "SFP4_cooling_nozzles_2"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air",
+          "process"
+        ]
+      },
+      {
+        "id": "sfp4_exit_draw",
+        "label": "脱针后牵出",
+        "location": "链条出口后",
+        "electric": "公开出口图支持牵出辊工位；本驱动轴数及机械传动细节为推定。",
+        "action": "牵出辊输送脱针后的织物进入出口储布。",
+        "loadLabel": "出布牵引辊",
+        "status": "inferred",
+        "sources": [
+          9,
+          11
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_exit_draw_motor",
+            "via": [],
+            "loads": [
+              "SFP4_exit_draw"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "feed",
+          "tension"
+        ]
+      },
+      {
+        "id": "sfp4_exit_passive",
+        "label": "出口储布随动",
+        "location": "脱针牵出与摆布之间",
+        "electric": "公开整线图包含出口储布与导辊；不把随布面转动的每一根辊添加为独立电机。",
+        "action": "储布缓冲牵出与收布速度，导辊由布面摩擦带动。",
+        "loadLabel": "出口储布导辊",
+        "status": "unassigned",
+        "sources": [
+          11
+        ],
+        "groups": [
+          {
+            "motor": null,
+            "via": [],
+            "loads": [
+              "SFP4_exit_scray_top",
+              "SFP4_exit_scray_low",
+              "SFP4_exit_high"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "tension",
+          "transport"
+        ]
+      },
+      {
+        "id": "sfp4_plait_draw",
+        "label": "摆布牵引",
+        "location": "摆布门架顶部",
+        "electric": "摆布前牵引辊有出布图依据；独立电机位置和传动细节为功能重建。",
+        "action": "牵引辊向摆布摆臂连续送布。",
+        "loadLabel": "摆布牵引辊",
+        "status": "inferred",
+        "sources": [
+          9
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_plait_draw_motor",
+            "via": [],
+            "loads": [
+              "SFP4_plait_draw"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "feed"
+        ]
+      },
+      {
+        "id": "sfp4_plait",
+        "label": "直驱摆布",
+        "location": "出口加强摆布摆臂",
+        "electric": "SFP-4 样本明确摆布摆臂采用直接驱动；未公开电机的永磁/异步/伺服类型、额定功率及外形尺寸。",
+        "action": "直驱电机带动加强摆臂往复摆动，将连续织物折叠到布车。",
+        "loadLabel": "直接驱动摆布摆臂",
+        "status": "confirmed",
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_plait_motor",
+            "via": [],
+            "loads": [
+              "SFP4_plait_pendulum"
+            ]
+          }
+        ],
+        "filters": [
+          "direct",
+          "unspecified"
+        ],
+        "jobs": [
+          "transport"
+        ],
+        "transmissionKnown": true
+      },
+      {
+        "id": "sfp4_batcher",
+        "operation": "alternate_output",
+        "label": "可选卷装出布",
+        "location": "摆布前方大卷装工位",
+        "electric": "选定的标准出口同时安装卷装与摆布，生产选择其中一条；卷装电机位置/减速器按功能重建，不能据模型判断真实电机型式。",
+        "action": "卷装驱动在选择打卷时形成大卷；与摆布不是同时收同一条布。",
+        "loadLabel": "大卷装轴",
+        "status": "inferred",
+        "sources": [
+          9
+        ],
+        "groups": [
+          {
+            "motor": "SFP4_batcher_motor",
+            "via": [],
+            "loads": [
+              "SFP4_batcher"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "wind",
+          "tension"
+        ]
+      },
+      {
+        "id": "sfp4_filters",
+        "label": "可抽出绒毛过滤器",
+        "location": "各半区服务门后",
+        "electric": "厂家明确可在运转中抽出滤网，且隔热把手方便人工操作；所选为人工抽出，无滤网清理电机。2025 自动清洁选件未选择。",
+        "action": "人工抽出和清理层片式绒毛过滤器。",
+        "loadLabel": "14 个选定过滤器功能位置",
+        "status": "unassigned",
+        "sources": [
+          1,
+          13
+        ],
+        "groups": [
+          {
+            "motor": null,
+            "via": [],
+            "loads": [
+              "SFP4_filter_C01_H1",
+              "SFP4_filter_C01_H2",
+              "SFP4_filter_C02_H1",
+              "SFP4_filter_C02_H2",
+              "SFP4_filter_C03_H1",
+              "SFP4_filter_C03_H2",
+              "SFP4_filter_C04_H1",
+              "SFP4_filter_C04_H2",
+              "SFP4_filter_C05_H1",
+              "SFP4_filter_C05_H2",
+              "SFP4_filter_C06_H1",
+              "SFP4_filter_C06_H2",
+              "SFP4_filter_C07_H1",
+              "SFP4_filter_C07_H2"
+            ]
+          }
+        ],
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air"
+        ],
+        "operation": "maintenance"
+      }
+    ]
+  }
+]

@@ -1,0 +1,807 @@
+[
+  {
+    "stageId": "roving",
+    "scope": "machine",
+    "scopeLabel": "完整所选配置",
+    "checkedAt": "2026-11-25",
+    "structuralCompleteness": false,
+    "input": "棉熟条、备用空粗纱管",
+    "output": "加捻卷绕成形的粗纱卷装",
+    "process": [
+      "熟条从逐锭条筒经导条架进入三罗拉双皮圈牵伸。",
+      "独立牵伸驱动控制输出；纤维束进入旋转锭翼，沿导纱臂及压掌到达筒管。",
+      "筒管与锭翼差速完成卷绕，龙筋往复升降形成卷装。",
+      "满管后停机、龙筋移出、落纱梁交换满空管，再回位接头。"
+    ],
+    "quality": [
+      "核对牵伸均匀性、锭翼和筒管差速及卷绕张力。",
+      "检查龙筋成形行程、满空管交换位置与断头检测。"
+    ],
+    "id": "marzoli_ft70d_192",
+    "makerKey": "marzoli",
+    "maker": "马佐里 Marzoli",
+    "model": "FT70D",
+    "equipment": "自动落纱粗纱机",
+    "configuration": "192锭（16节×12锭），130 mm交错节距、双排各96锭，7×16英寸卷装；电子三罗拉牵伸、自动落纱、20英寸条筒4排。长27.165 m，高3.450 m；未选可选吸风、Twin Drive或跨机运输系统。",
+    "summary": "完整192对锭翼与筒管分别保留独立旋转节点；8组锭翼电机与8组筒管电机各对应24个精确锭号，另外区分牵伸、龙筋、外移、落纱梁及输送。",
+    "dating": "2026-11-25核查仍列于Marzoli现行产品目录。当前下载册标识666R060052BE、06/2023；第20页明确FT70D为带自动落纱型，不将FT70/FT7E网页系列名称直接当作自动型。",
+    "verified": [
+      "现行册p20：FT70D带自动落纱、12锭/节、最大192锭、130 mm节距、7英寸卷装。全192锭构成16节，不缩短工作段。",
+      "p21：总长=1085+192×130+1120=27165 mm；p20自动型高3450 mm。20英寸条筒4排，L1=4150 mm。L1从最远条筒后缘量至主机前基准，并非仅条筒区；前方另有560 mm伸出。",
+      "p21：每24锭筒管电机3 kW、锭翼电机1.8 kW；192锭对应各8台。电子牵伸5.5、龙筋3.77、外移0.37、落纱梁1.85、带驱动0.25 kW。",
+      "p10：三或四罗拉可选、罗拉直径32 mm，机械或电子牵伸；本配置选三罗拉电子牵伸、无Twin Drive。p14明确完整自动落纱动作。"
+    ],
+    "inferred": [
+      "按公开外观将192锭交错为前后两排各96，连续24锭为一个电机区；样本给出每24锭容量，但未提供安装现场的锭号表、前后排归属和带轮坐标。",
+      "机壳门缝、锭翼/压掌细尺寸、电机方向、支架、同步带张紧与路径按公开图重建，不是厂家CAD或完整BOM。",
+      "公开表列出的0.25 kW belt motor在模型中分配到吊管换位；具体传动轴及跨机构连接待核。"
+    ],
+    "missing": [
+      "电机铭牌及完整电气清单、逐节带轮和齿数、牵伸机头电子传动内部结构、减速和升降完整装配图。",
+      "夹持器内部执行器、实际自动落纱控制时序、管型精确接口、全厂满管物流；未选吸风不代表所有FT70D均无吸风。"
+    ],
+    "counts": {
+      "锭数": 192,
+      "锭翼旋转节点": 192,
+      "筒管旋转节点": 192,
+      "机节": 16,
+      "每节锭数": 12,
+      "锭翼电机": 8,
+      "筒管电机": 8,
+      "每组驱动锭数": 24,
+      "其他表列驱动": 5,
+      "模型电机总数": 21,
+      "熟条筒": 192,
+      "备用空管": 192,
+      "额定整机长度mm": 27165,
+      "额定高度mm": 3450,
+      "节距mm": 130
+    },
+    "sources": [
+      {
+        "title": "Marzoli · Roving Frame FT60/FT70 当前产品页",
+        "url": "https://www.marzoli.com/en/spinning-solutions/spinning-section/roving-frame-ft60-ft70/",
+        "supports": "2026-11-25在列、独立牵伸/锭翼/筒管/龙筋驱动、自动落纱可选及系列参数。"
+      },
+      {
+        "title": "Marzoli · FT60 & FT70 技术册（06/2023，666R060052BE）",
+        "url": "https://media.marzoli.com/technical-information-roving-frame-ft60-ft70-brochure.pdf",
+        "supports": "已实看p7外观、p10牵伸、p14落纱、p20自动型号/尺寸、p21电机功率/每24锭配置/总长公式；p24文档日期。"
+      }
+    ],
+    "routes": [
+      {
+        "id": "ft70d_flyer",
+        "label": "锭翼分组旋转驱动",
+        "location": "机身分段，8个连续24锭区",
+        "electric": "样本 p21：每24锭一台1.8 kW；所选192锭共8台。磁路型式、品牌和安装方向未披露。",
+        "action": "电机外伸轴→输入带轮→转接齿形带→双排同步带→锭翼；类型有依据，带轮坐标、张紧及实际绕带为推定。锭翼颈进纱，经空心臂、压掌把粗纱送到筒管。",
+        "loadLabel": "本组锭翼",
+        "status": "confirmed",
+        "filters": [
+          "group"
+        ],
+        "jobs": [
+          "twist",
+          "process"
+        ],
+        "groups": [
+          {
+            "repeat": 24,
+            "start": 1,
+            "motor": "FT70D_flyer_motor_01",
+            "via": [
+              "FT70D_flyer_motor_01_out",
+              "FT70D_flyer_motor_01_input",
+              "FT70D_flyer_motor_01_transfer",
+              "FT70D_flyer_belt_01"
+            ],
+            "loads": [
+              "FT70D_flyer_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 25,
+            "motor": "FT70D_flyer_motor_02",
+            "via": [
+              "FT70D_flyer_motor_02_out",
+              "FT70D_flyer_motor_02_input",
+              "FT70D_flyer_motor_02_transfer",
+              "FT70D_flyer_belt_02"
+            ],
+            "loads": [
+              "FT70D_flyer_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 49,
+            "motor": "FT70D_flyer_motor_03",
+            "via": [
+              "FT70D_flyer_motor_03_out",
+              "FT70D_flyer_motor_03_input",
+              "FT70D_flyer_motor_03_transfer",
+              "FT70D_flyer_belt_03"
+            ],
+            "loads": [
+              "FT70D_flyer_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 73,
+            "motor": "FT70D_flyer_motor_04",
+            "via": [
+              "FT70D_flyer_motor_04_out",
+              "FT70D_flyer_motor_04_input",
+              "FT70D_flyer_motor_04_transfer",
+              "FT70D_flyer_belt_04"
+            ],
+            "loads": [
+              "FT70D_flyer_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 97,
+            "motor": "FT70D_flyer_motor_05",
+            "via": [
+              "FT70D_flyer_motor_05_out",
+              "FT70D_flyer_motor_05_input",
+              "FT70D_flyer_motor_05_transfer",
+              "FT70D_flyer_belt_05"
+            ],
+            "loads": [
+              "FT70D_flyer_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 121,
+            "motor": "FT70D_flyer_motor_06",
+            "via": [
+              "FT70D_flyer_motor_06_out",
+              "FT70D_flyer_motor_06_input",
+              "FT70D_flyer_motor_06_transfer",
+              "FT70D_flyer_belt_06"
+            ],
+            "loads": [
+              "FT70D_flyer_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 145,
+            "motor": "FT70D_flyer_motor_07",
+            "via": [
+              "FT70D_flyer_motor_07_out",
+              "FT70D_flyer_motor_07_input",
+              "FT70D_flyer_motor_07_transfer",
+              "FT70D_flyer_belt_07"
+            ],
+            "loads": [
+              "FT70D_flyer_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 169,
+            "motor": "FT70D_flyer_motor_08",
+            "via": [
+              "FT70D_flyer_motor_08_out",
+              "FT70D_flyer_motor_08_input",
+              "FT70D_flyer_motor_08_transfer",
+              "FT70D_flyer_belt_08"
+            ],
+            "loads": [
+              "FT70D_flyer_{n:03d}"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ],
+        "motorLabels": {
+          "FT70D_flyer_motor_01": "第1组 锭翼电机 · 锭号 1–24（24锭）",
+          "FT70D_flyer_motor_02": "第2组 锭翼电机 · 锭号 25–48（24锭）",
+          "FT70D_flyer_motor_03": "第3组 锭翼电机 · 锭号 49–72（24锭）",
+          "FT70D_flyer_motor_04": "第4组 锭翼电机 · 锭号 73–96（24锭）",
+          "FT70D_flyer_motor_05": "第5组 锭翼电机 · 锭号 97–120（24锭）",
+          "FT70D_flyer_motor_06": "第6组 锭翼电机 · 锭号 121–144（24锭）",
+          "FT70D_flyer_motor_07": "第7组 锭翼电机 · 锭号 145–168（24锭）",
+          "FT70D_flyer_motor_08": "第8组 锭翼电机 · 锭号 169–192（24锭）"
+        }
+      },
+      {
+        "id": "ft70d_bobbin",
+        "label": "筒管分组旋转驱动",
+        "location": "机身分段，8个连续24锭区",
+        "electric": "样本 p21：每24锭一台3 kW；所选192锭共8台。磁路型式、品牌和安装方向未披露。",
+        "action": "电机外伸轴→输入带轮→转接齿形带→双排同步带→筒管；类型有依据，带轮坐标、张紧及实际绕带为推定。筒管与锭翼差速完成卷绕，不能把二者合成一个旋转节点。",
+        "loadLabel": "本组筒管",
+        "status": "confirmed",
+        "filters": [
+          "group"
+        ],
+        "jobs": [
+          "wind",
+          "process"
+        ],
+        "groups": [
+          {
+            "repeat": 24,
+            "start": 1,
+            "motor": "FT70D_bobbin_motor_01",
+            "via": [
+              "FT70D_bobbin_motor_01_out",
+              "FT70D_bobbin_motor_01_input",
+              "FT70D_bobbin_motor_01_transfer",
+              "FT70D_bobbin_belt_01"
+            ],
+            "loads": [
+              "FT70D_bobbin_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 25,
+            "motor": "FT70D_bobbin_motor_02",
+            "via": [
+              "FT70D_bobbin_motor_02_out",
+              "FT70D_bobbin_motor_02_input",
+              "FT70D_bobbin_motor_02_transfer",
+              "FT70D_bobbin_belt_02"
+            ],
+            "loads": [
+              "FT70D_bobbin_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 49,
+            "motor": "FT70D_bobbin_motor_03",
+            "via": [
+              "FT70D_bobbin_motor_03_out",
+              "FT70D_bobbin_motor_03_input",
+              "FT70D_bobbin_motor_03_transfer",
+              "FT70D_bobbin_belt_03"
+            ],
+            "loads": [
+              "FT70D_bobbin_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 73,
+            "motor": "FT70D_bobbin_motor_04",
+            "via": [
+              "FT70D_bobbin_motor_04_out",
+              "FT70D_bobbin_motor_04_input",
+              "FT70D_bobbin_motor_04_transfer",
+              "FT70D_bobbin_belt_04"
+            ],
+            "loads": [
+              "FT70D_bobbin_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 97,
+            "motor": "FT70D_bobbin_motor_05",
+            "via": [
+              "FT70D_bobbin_motor_05_out",
+              "FT70D_bobbin_motor_05_input",
+              "FT70D_bobbin_motor_05_transfer",
+              "FT70D_bobbin_belt_05"
+            ],
+            "loads": [
+              "FT70D_bobbin_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 121,
+            "motor": "FT70D_bobbin_motor_06",
+            "via": [
+              "FT70D_bobbin_motor_06_out",
+              "FT70D_bobbin_motor_06_input",
+              "FT70D_bobbin_motor_06_transfer",
+              "FT70D_bobbin_belt_06"
+            ],
+            "loads": [
+              "FT70D_bobbin_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 145,
+            "motor": "FT70D_bobbin_motor_07",
+            "via": [
+              "FT70D_bobbin_motor_07_out",
+              "FT70D_bobbin_motor_07_input",
+              "FT70D_bobbin_motor_07_transfer",
+              "FT70D_bobbin_belt_07"
+            ],
+            "loads": [
+              "FT70D_bobbin_{n:03d}"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 169,
+            "motor": "FT70D_bobbin_motor_08",
+            "via": [
+              "FT70D_bobbin_motor_08_out",
+              "FT70D_bobbin_motor_08_input",
+              "FT70D_bobbin_motor_08_transfer",
+              "FT70D_bobbin_belt_08"
+            ],
+            "loads": [
+              "FT70D_bobbin_{n:03d}"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ],
+        "motorLabels": {
+          "FT70D_bobbin_motor_01": "第1组 筒管电机 · 锭号 1–24（24锭）",
+          "FT70D_bobbin_motor_02": "第2组 筒管电机 · 锭号 25–48（24锭）",
+          "FT70D_bobbin_motor_03": "第3组 筒管电机 · 锭号 49–72（24锭）",
+          "FT70D_bobbin_motor_04": "第4组 筒管电机 · 锭号 73–96（24锭）",
+          "FT70D_bobbin_motor_05": "第5组 筒管电机 · 锭号 97–120（24锭）",
+          "FT70D_bobbin_motor_06": "第6组 筒管电机 · 锭号 121–144（24锭）",
+          "FT70D_bobbin_motor_07": "第7组 筒管电机 · 锭号 145–168（24锭）",
+          "FT70D_bobbin_motor_08": "第8组 筒管电机 · 锭号 169–192（24锭）"
+        }
+      },
+      {
+        "id": "ft70d_draft",
+        "label": "电子牵伸与三列下罗拉",
+        "location": "主机头和上部牵伸区",
+        "electric": "样本 p10、21：电子牵伸档5.5 kW，未选双端 Twin Drive。",
+        "action": "驱动三列下罗拉；上胶辊、双皮圈加压随动。未公开机头内部变速机构，不能将三个不同速度的下罗拉声称为刚性同轴直联。",
+        "loadLabel": "192套前三列罗拉",
+        "status": "confirmed",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "draft",
+          "feed"
+        ],
+        "groups": [
+          {
+            "repeat": 192,
+            "start": 1,
+            "motor": "FT70D_draft_motor",
+            "via": [],
+            "loads": [
+              "FT70D_draft_{n:03d}_front",
+              "FT70D_draft_{n:03d}_middle",
+              "FT70D_draft_{n:03d}_back"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "id": "ft70d_rail",
+        "label": "龙筋升降成形",
+        "location": "机头及双排筒管承载梁",
+        "electric": "p21列3.77 kW独立电机。",
+        "action": "驱动龙筋往复升降；筒管旋转与升降是两个独立自由度。传力连杆、减速比与控制曲线未核实。",
+        "loadLabel": "两排龙筋和全部筒管的升降",
+        "status": "confirmed",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "position",
+          "wind"
+        ],
+        "groups": [
+          {
+            "motor": "FT70D_rail_motor",
+            "via": [],
+            "loads": [
+              "FT70D_bobbin_rail"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "id": "ft70d_outward",
+        "label": "自动落纱：龙筋外移",
+        "location": "主机前方滑轨",
+        "electric": "p21列0.37 kW龙筋外移电机。",
+        "action": "停机、降低龙筋后，将满管移到锭翼之外的交换位置；并非纺纱期间持续往返。",
+        "loadLabel": "龙筋外移滑台",
+        "status": "confirmed",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "logistics",
+          "position"
+        ],
+        "groups": [
+          {
+            "motor": "FT70D_outward_motor",
+            "via": [],
+            "loads": [
+              "FT70D_rail_outward"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "id": "ft70d_doff",
+        "label": "自动落纱：落纱梁升降与夹持",
+        "location": "上部双排吊管梁",
+        "electric": "p21列1.85 kW落纱梁驱动。",
+        "action": "梁下降→抓取满管→升起→将备用空管安装到锭位→梁回上位；模型显示各夹头及备用管，未制作完整生产时序或宣称夹头内部动力已验证。",
+        "loadLabel": "192个夹持位及整条落纱梁",
+        "status": "confirmed",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "logistics",
+          "position"
+        ],
+        "groups": [
+          {
+            "motor": "FT70D_doff_motor",
+            "via": [],
+            "loads": [
+              "FT70D_doffing_board"
+            ]
+          },
+          {
+            "repeat": 192,
+            "start": 1,
+            "motor": "FT70D_doff_motor",
+            "via": [],
+            "loads": [
+              "FT70D_doff_grip_{n:03d}"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "id": "ft70d_carrier",
+        "label": "吊管输送与换位",
+        "location": "上方吊管轨",
+        "electric": "p21列0.25 kW belt drive motor；与落纱输送换位功能对应，但内部带路、执行轴未公开。",
+        "action": "配合满空管交换；只有落纱阶段动作。未选厂房跨机输送选件。",
+        "loadLabel": "吊管轨及挂管载体",
+        "status": "inferred",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "transport",
+          "logistics"
+        ],
+        "groups": [
+          {
+            "motor": "FT70D_carrier_motor",
+            "via": [],
+            "loads": [
+              "FT70D_tube_carrier"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "stageId": "roving",
+    "scope": "machine",
+    "scopeLabel": "完整所选配置",
+    "checkedAt": "2026-11-25",
+    "structuralCompleteness": false,
+    "input": "棉熟条、备用空粗纱管",
+    "output": "加捻卷绕成形的粗纱卷装",
+    "process": [
+      "熟条从逐锭条筒经导条架进入三罗拉双皮圈牵伸。",
+      "独立牵伸驱动控制输出；纤维束进入旋转锭翼，沿导纱臂及压掌到达筒管。",
+      "筒管与锭翼差速完成卷绕，龙筋往复升降形成卷装。",
+      "满管后停机、龙筋移出、落纱梁交换满空管，再回位接头。"
+    ],
+    "quality": [
+      "核对牵伸均匀性、锭翼和筒管差速及卷绕张力。",
+      "检查龙筋成形行程、满空管交换位置与断头检测。"
+    ],
+    "id": "saurer_autospeed_24_260",
+    "makerKey": "saurer",
+    "maker": "卓郎 Saurer",
+    "model": "Autospeed",
+    "equipment": "全自动落纱粗纱机",
+    "configuration": "24锭、260 mm节距，前后两排各12锭；3罗拉双皮圈、400×150 mm锭翼、500 mm条筒。全自动落纱；长度5245 mm、高度3408 mm、标准条筒布局宽约4985 mm。未选Rowelift/Roweclean/Rowestore。",
+    "summary": "选用 24 锭自动落纱配置。透过护罩可逐锭定位锭翼与筒管，上方双排落纱梁用于换管。厂家列出四类独立驱动，各类电机的实际台数待核。",
+    "dating": "卓郎现行产品页提供 Autospeed 样本。下载文件名含 2026，版权页标为 2019 年 6 月 1 日。该机型的首发日期待核。",
+    "verified": [
+      "当前原厂下载册p19：260 mm型24锭起、以12锭步进；本配置取公开完整最小24锭，不借用其它机型数量。3罗拉双皮圈、400×150 mm锭翼为表列选项。",
+      "p18：长度=1200+(24×260÷2)+925=5245 mm；高度3408 mm；260 mm/500 mm条筒标准布局宽约4985 mm。p11明确前后两排锭翼，24锭对应12+12。",
+      "p12：节段电机直接驱动锭翼和筒管齿形带，无额外齿轮箱。p14列牵伸、龙筋、筒管、锭翼4类独立驱动，并非整机恰好4台电机的BOM。",
+      "p16：全自动落纱依次为龙筋外移、空管梁下降、满空管交换、梁升起、龙筋回位。p17、19的Rowelift/Roweclean/Rowestore属选配。"
+    ],
+    "inferred": [
+      "样本未公开每节电机数量、每台电机实际覆盖锭数或功率；模型把24锭各用1台锭翼/筒管功能电机展示，不能当作Saurer交付BOM。",
+      "模型另设牵伸、龙筋、外移、落纱梁各1个驱动示意，共6个外观电机；其中落纱执行器的类型也未公开，不能声称一定电动或伺服。",
+      "外罩分块、节段支承、驱动器坐标、带轮尺寸、24筒的4排具体布置与传动连接按图示功能重建，属于推定。"
+    ],
+    "missing": [
+      "精确节段划分、电机品牌/磁路/铭牌/数量、自动落纱执行器、龙筋传动及夹头内部结构。",
+      "前后锭翼入口角的工装尺寸、PK1580选配接口、全厂粗纱运输系统与实际订单选件。",
+      "当前网页旧文案仍写240锭，下载册220 mm型列256锭、260 mm型列228锭。所选24锭没有冲突；不替原厂修订其它范围或把p19的80排印当作180事实。"
+    ],
+    "counts": {
+      "锭数": 24,
+      "锭翼旋转节点": 24,
+      "筒管旋转节点": 24,
+      "熟条筒": 24,
+      "备用空管": 24,
+      "模型功能电机数量（推定）": 6,
+      "厂家实际电机数量": "未公开，不能从4类独立驱动推断整机4台",
+      "长度mm": 5245,
+      "高度mm": 3408,
+      "标准布局宽mm": 4985,
+      "节距mm": 260
+    },
+    "sources": [
+      {
+        "title": "Saurer · Autospeed 当前产品页",
+        "url": "https://saurer.com/en/products/machines/spinning/roving/autospeed",
+        "supports": "2026-11-25在列及当前技术册链接、自动落纱和选配物流；网页最大锭数旧文案不用于所选配置。"
+      },
+      {
+        "title": "Saurer · Autospeed / Autospeed M 当前下载册（文件名2026EN）",
+        "url": "https://saurer.com/media/4564/download/20%20Autospeed_2026EN.pdf?v=3",
+        "supports": "已实看p9、11整机与两排结构，p12节段电机带传动，p14四类驱动，p16落纱步骤，p17选件，p18尺寸，p19允许配置；版权页仍2019。"
+      }
+    ],
+    "routes": [
+      {
+        "id": "as24_flyer",
+        "label": "锭翼分组旋转驱动",
+        "location": "机身分段，24锭工作段；节段数量未公开",
+        "electric": "p12确认节段电机直接驱动齿形带，无附加齿轮箱。型号、功率和每节数量未披露；模型用1台作用于24锭展示该独立驱动功能，数量与分区是推定。",
+        "action": "电机外伸轴→输入带轮→转接齿形带→双排同步带→锭翼；类型有依据，带轮坐标、张紧及实际绕带为推定。锭翼颈进纱，经空心臂、压掌把粗纱送到筒管。",
+        "loadLabel": "24个独立锭翼旋转节点",
+        "status": "inferred",
+        "filters": [
+          "group"
+        ],
+        "jobs": [
+          "twist",
+          "process"
+        ],
+        "groups": [
+          {
+            "repeat": 24,
+            "start": 1,
+            "motor": "AS24_flyer_motor_01",
+            "via": [
+              "AS24_flyer_motor_01_out",
+              "AS24_flyer_motor_01_input",
+              "AS24_flyer_motor_01_transfer",
+              "AS24_flyer_belt_01"
+            ],
+            "loads": [
+              "AS24_flyer_{n:03d}"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "id": "as24_bobbin",
+        "label": "筒管分组旋转驱动",
+        "location": "机身分段，24锭工作段；节段数量未公开",
+        "electric": "p12确认节段电机直接驱动齿形带，无附加齿轮箱。型号、功率和每节数量未披露；模型用1台作用于24锭展示该独立驱动功能，数量与分区是推定。",
+        "action": "电机外伸轴→输入带轮→转接齿形带→双排同步带→筒管；类型有依据，带轮坐标、张紧及实际绕带为推定。筒管与锭翼差速完成卷绕，不能把二者合成一个旋转节点。",
+        "loadLabel": "24个独立筒管旋转节点",
+        "status": "inferred",
+        "filters": [
+          "group"
+        ],
+        "jobs": [
+          "wind",
+          "process"
+        ],
+        "groups": [
+          {
+            "repeat": 24,
+            "start": 1,
+            "motor": "AS24_bobbin_motor_01",
+            "via": [
+              "AS24_bobbin_motor_01_out",
+              "AS24_bobbin_motor_01_input",
+              "AS24_bobbin_motor_01_transfer",
+              "AS24_bobbin_belt_01"
+            ],
+            "loads": [
+              "AS24_bobbin_{n:03d}"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "id": "as24_draft",
+        "label": "电子牵伸与三列下罗拉",
+        "location": "主机头和上部牵伸区",
+        "electric": "p14明确牵伸独立驱动；模型1台主牵伸电机的数量及位置按功能推定。",
+        "action": "驱动三列下罗拉；上胶辊、双皮圈加压随动。未公开机头内部变速机构，不能将三个不同速度的下罗拉声称为刚性同轴直联。",
+        "loadLabel": "24套前三列罗拉",
+        "status": "inferred",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "draft",
+          "feed"
+        ],
+        "groups": [
+          {
+            "repeat": 24,
+            "start": 1,
+            "motor": "AS24_draft_motor",
+            "via": [],
+            "loads": [
+              "AS24_draft_{n:03d}_front",
+              "AS24_draft_{n:03d}_middle",
+              "AS24_draft_{n:03d}_back"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "id": "as24_rail",
+        "label": "龙筋升降成形",
+        "location": "机头及双排筒管承载梁",
+        "electric": "p14确认龙筋独立驱动。电机数量、功率、减速机构未公开，模型1台按功能示意。",
+        "action": "驱动龙筋往复升降；筒管旋转与升降是两个独立自由度。传力连杆、减速比与控制曲线未核实。",
+        "loadLabel": "两排龙筋和全部筒管的升降",
+        "status": "inferred",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "position",
+          "wind"
+        ],
+        "groups": [
+          {
+            "motor": "AS24_rail_motor",
+            "via": [],
+            "loads": [
+              "AS24_bobbin_rail"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "id": "as24_outward",
+        "label": "自动落纱：龙筋外移",
+        "location": "主机前方滑轨",
+        "electric": "p16公开自动落纱外移动作；具体执行器未公开。此电动工位仅推定，不等于原厂气动或电动结论。",
+        "action": "停机、降低龙筋后，将满管移到锭翼之外的交换位置；并非纺纱期间持续往返。",
+        "loadLabel": "龙筋外移滑台",
+        "status": "inferred",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "logistics",
+          "position"
+        ],
+        "groups": [
+          {
+            "motor": "AS24_outward_motor",
+            "via": [],
+            "loads": [
+              "AS24_rail_outward"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "id": "as24_doff",
+        "label": "自动落纱：落纱梁升降与夹持",
+        "location": "上部双排吊管梁",
+        "electric": "p16确认落纱梁下降、交换、升起；执行器类型、数量和安装图未公开。电机外形为功能推定。",
+        "action": "梁下降→抓取满管→升起→将备用空管安装到锭位→梁回上位；模型显示各夹头及备用管，未制作完整生产时序或宣称夹头内部动力已验证。",
+        "loadLabel": "24个夹持位及整条落纱梁",
+        "status": "inferred",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "logistics",
+          "position"
+        ],
+        "groups": [
+          {
+            "motor": "AS24_doff_motor",
+            "via": [],
+            "loads": [
+              "AS24_doffing_board"
+            ]
+          },
+          {
+            "repeat": 24,
+            "start": 1,
+            "motor": "AS24_doff_motor",
+            "via": [],
+            "loads": [
+              "AS24_doff_grip_{n:03d}"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "id": "as24_carrier",
+        "label": "吊管输送与换位",
+        "location": "上方吊管轨",
+        "electric": "输送和换位动作可见，现行资料未给独立动力源，保留负载待核。",
+        "action": "配合满空管交换；只有落纱阶段动作。未选厂房跨机输送选件。",
+        "loadLabel": "吊管轨及挂管载体",
+        "status": "unassigned",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "transport",
+          "logistics"
+        ],
+        "groups": [
+          {
+            "motor": null,
+            "via": [],
+            "loads": [
+              "AS24_tube_carrier"
+            ]
+          }
+        ],
+        "sources": [
+          1
+        ]
+      }
+    ]
+  }
+]

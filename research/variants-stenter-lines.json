@@ -1,0 +1,960 @@
+[
+  {
+    "id": "yoantion_y2088",
+    "stageId": "stenter",
+    "makerKey": "yoantion",
+    "maker": "远信工业 Yoantion",
+    "model": "Y2088",
+    "equipment": "Y2088 八箱双轧车针织拉幅定型机",
+    "checkedAt": "2026-11-25",
+    "configuration": "选厂家整机布置图的八箱针织双轧车、水平回转针板链、间接燃气加热、热回收补风和摆布落车方案。名义门幅取 2.4 m，工作门幅 2.2 m。左右主链由出布端两台立式齿轮电机电气同步。",
+    "dating": "2026 年 11 月核对远信现行 Y2088 产品页和原厂整机样本。所选八箱双轧车可在样本的针织布置图定位，首发日期未披露。",
+    "summary": "观察针织物依次通过两套轧车、超喂进针、八箱热风循环、冷却和摆布。可从出布端任一主链电机沿链轮追踪同侧针链。",
+    "input": "待脱水、浸轧整理的平幅针织物。",
+    "output": "冷却后按目标门幅出机、摆入布车的定型织物。",
+    "process": [
+      "高架进布后分别经过脱水与浸轧两套轧车。",
+      "超喂辊送布，两边针板带布进入各节热箱。",
+      "八箱内热空气从上下喷嘴循环，出布端两台独立齿轮电机同步牵引左右链。",
+      "织物经出口冷却脱针、牵引导布后摆落入车。"
+    ],
+    "quality": [
+      "超喂比例、布边进针与工作门幅。",
+      "上下风量、沿线温差及干燥均匀性。",
+      "左右链线速同步和出布张力。"
+    ],
+    "counts": {
+      "选定烘箱数": 8,
+      "选定轧车数": 2,
+      "闭合针链": 2,
+      "名义门幅毫米": 2400,
+      "选定工作门幅毫米": 2200,
+      "模型循环风机位": 16,
+      "模型调幅工位": 8,
+      "厂家箱体高度毫米": 1600,
+      "厂家保温层厚度毫米": 150,
+      "模型针前独立喂边位置": 2,
+      "所选热回收排湿系统风机": 2
+    },
+    "verified": [
+      "厂家针织布置图给出双轧车、八箱和摆布落车的完整布路。",
+      "样本第 20 页标出左右独立的立式三相交流变频齿轮电机与电气同步。",
+      "样本展示链轨、调幅丝杆、上针、循环、排湿及冷却构件，加热方式可选。",
+      "样本给出 1,600 mm 箱体高度及 150 mm 保温层。第 11 页给出左右喂边独立调节，第 18 页明确排风机和补风机均用变频控制。",
+      "产品页列出 ABB 循环风机电机、箱体两侧对称布置。各电机具体型号和对应风道按所选几何标示。"
+    ],
+    "inferred": [
+      "选择在公开范围内的工作幅宽。箱长、机架尺寸、针板节距、喷嘴开槽和电机外形细节按图比例重建。",
+      "八箱按布置图及外观图布置成对侧置风机，操作侧和对侧交替。两侧合计十六个循环风机位，每箱分别对应上、下喷嘴的具体连接和调幅电机数量待订单核对。",
+      "所选冷却、排湿、轧辊和摆布的电机机座与外部联接按工艺布置。"
+    ],
+    "missing": [
+      "未公开所选订单的机械总图、电机铭牌清单、精确功率和变频器选型。",
+      "供热站、厂房管网与控制柜内部接线须依实际工程资料核对。"
+    ],
+    "sources": [
+      {
+        "title": "远信工业 · Y2088 产品页",
+        "url": "https://www.yoantion-inc.com/stenter-machine/energy-saving-environmental-friendly/y2088-energy-saving-environmental-friendly.html",
+        "supports": "确认 Y2088 的进布、循环、幅宽控制、工艺范围与加热选项。"
+      },
+      {
+        "title": "远信工业 · Y2088 整机样本与布置图",
+        "url": "https://www.yoantion-inc.com/uploads/42851/files/Y2088-Yoantion-stenter.pdf",
+        "supports": "印刷第 3–4 页为八箱针织双轧车等四种布置。第 5–12 页为进布、轧车、超喂和进针，第 13–18 页为链轨、调幅、循环及排湿，第 19–22 页为出布端主链驱动和出布设备。"
+      }
+    ],
+    "routes": [
+      {
+        "id": "chain_drive",
+        "label": "主链与左右布边",
+        "location": "出布端主动链轮座",
+        "electric": "样本第 20 页给出两台立式三相交流变频齿轮电机，左右各一台，采用电气同步。减速比、极数和铭牌功率待核。",
+        "action": "左右输出分别经各自的减速端与主动链轮带动本侧针板链。选左侧或右侧电机可单看该侧链节运行。",
+        "loadLabel": "左右针板链、工作边和回程边",
+        "status": "confirmed",
+        "filters": [
+          "ac",
+          "vfd",
+          "geared"
+        ],
+        "jobs": [
+          "transport",
+          "tension"
+        ],
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "motor": "main_left",
+            "via": [
+              "main_left_reducer",
+              "chain_left_wheel"
+            ],
+            "loads": [
+              "chain_left"
+            ]
+          },
+          {
+            "motor": "main_right",
+            "via": [
+              "main_right_reducer",
+              "chain_right_wheel"
+            ],
+            "loads": [
+              "chain_right"
+            ]
+          }
+        ],
+        "transmissionKnown": true,
+        "motorLabels": {
+          "main_left": "出布端 · 左侧立式主链电机",
+          "main_right": "出布端 · 右侧立式主链电机"
+        }
+      },
+      {
+        "id": "circulation",
+        "label": "上下循环风路",
+        "location": "各加热箱的循环风机与喷嘴",
+        "electric": "厂家给出 ABB 循环风机电机和烘箱两侧对称布置。图中各箱上、下两路分别由一处叶轮送风。电机与风路的详细配对、安装尺寸和铭牌待核。",
+        "action": "所选电机驱动本箱叶轮。气流经静压风箱和横向喷嘴吹向对应布面。",
+        "loadLabel": "本箱叶轮与对应喷嘴风道",
+        "status": "confirmed",
+        "filters": [
+          "fluid"
+        ],
+        "jobs": [
+          "air"
+        ],
+        "sources": [
+          0,
+          1
+        ],
+        "groups": [
+          {
+            "repeat": 8,
+            "motor": "c{n:02d}_upper_motor",
+            "via": [],
+            "loads": [
+              "c{n:02d}_upper_wheel",
+              "c{n:02d}_upper_nozzles"
+            ]
+          },
+          {
+            "repeat": 8,
+            "motor": "c{n:02d}_lower_motor",
+            "via": [],
+            "loads": [
+              "c{n:02d}_lower_wheel",
+              "c{n:02d}_lower_nozzles"
+            ]
+          }
+        ],
+        "motorLabels": {
+          "c01_upper_motor": "第 1 箱 · 上循环风机电机",
+          "c02_upper_motor": "第 2 箱 · 上循环风机电机",
+          "c03_upper_motor": "第 3 箱 · 上循环风机电机",
+          "c04_upper_motor": "第 4 箱 · 上循环风机电机",
+          "c05_upper_motor": "第 5 箱 · 上循环风机电机",
+          "c06_upper_motor": "第 6 箱 · 上循环风机电机",
+          "c07_upper_motor": "第 7 箱 · 上循环风机电机",
+          "c08_upper_motor": "第 8 箱 · 上循环风机电机",
+          "c01_lower_motor": "第 1 箱 · 下循环风机电机",
+          "c02_lower_motor": "第 2 箱 · 下循环风机电机",
+          "c03_lower_motor": "第 3 箱 · 下循环风机电机",
+          "c04_lower_motor": "第 4 箱 · 下循环风机电机",
+          "c05_lower_motor": "第 5 箱 · 下循环风机电机",
+          "c06_lower_motor": "第 6 箱 · 下循环风机电机",
+          "c07_lower_motor": "第 7 箱 · 下循环风机电机",
+          "c08_lower_motor": "第 8 箱 · 下循环风机电机"
+        }
+      },
+      {
+        "id": "width",
+        "label": "逐箱调幅",
+        "location": "各烘箱侧下方与横向导轨座",
+        "electric": "原厂公开各段调幅及丝杆。所选八个箱段各放置一处减速驱动，实际分区、丝杆数量和电机型号待核。",
+        "action": "横向丝杆传递转矩，通过轨座螺母调整两侧针轨间距。演示标出旋转丝杆，布面保持所选工作门幅。",
+        "loadLabel": "本箱调幅丝杆",
+        "status": "inferred",
+        "filters": [
+          "position",
+          "geared"
+        ],
+        "jobs": [
+          "position"
+        ],
+        "sources": [
+          0,
+          1
+        ],
+        "groups": [
+          {
+            "repeat": 8,
+            "motor": "c{n:02d}_width_motor",
+            "via": [],
+            "loads": [
+              "c{n:02d}_screw"
+            ]
+          }
+        ],
+        "motorLabels": {
+          "c01_width_motor": "第 1 箱 · 横向调幅电机",
+          "c02_width_motor": "第 2 箱 · 横向调幅电机",
+          "c03_width_motor": "第 3 箱 · 横向调幅电机",
+          "c04_width_motor": "第 4 箱 · 横向调幅电机",
+          "c05_width_motor": "第 5 箱 · 横向调幅电机",
+          "c06_width_motor": "第 6 箱 · 横向调幅电机",
+          "c07_width_motor": "第 7 箱 · 横向调幅电机",
+          "c08_width_motor": "第 8 箱 · 横向调幅电机"
+        }
+      },
+      {
+        "id": "pad_drive",
+        "label": "轧车牵引",
+        "location": "进布段轧车操作侧",
+        "electric": "布置图给出前后两套轧车。按每套单独驱动下辊、接触带动上辊建模。电机类型、接触或齿轮传递方式和功率待核。",
+        "action": "电机经减速输出带动下辊，布穿过两辊的轧点。动力归属与加载机构分别列示。",
+        "loadLabel": "上下工作轧辊",
+        "status": "inferred",
+        "filters": [
+          "geared",
+          "group"
+        ],
+        "jobs": [
+          "feed",
+          "pressure"
+        ],
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "motor": "pad1_motor",
+            "via": [
+              "pad1_motor_gear"
+            ],
+            "loads": [
+              "pad1_bottom",
+              "pad1_top"
+            ]
+          },
+          {
+            "motor": "pad2_motor",
+            "via": [
+              "pad2_motor_gear"
+            ],
+            "loads": [
+              "pad2_bottom",
+              "pad2_top"
+            ]
+          }
+        ],
+        "motorLabels": {
+          "pad1_motor": "第一轧车 · 脱水驱动",
+          "pad2_motor": "第二轧车 · 浸轧驱动"
+        }
+      },
+      {
+        "id": "pad_load",
+        "label": "轧车加载",
+        "location": "轧辊两端轴承座",
+        "electric": "样本公开轧车执行部件。模型保留两端加载缸，控制阀与厂内气源设备的配置待核。",
+        "action": "加载杆在轧辊两端施压，决定轧点载荷。",
+        "loadLabel": "轧辊加载机构",
+        "status": "unassigned",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "pressure"
+        ],
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "via": [],
+            "loads": [
+              "pad1_pressure"
+            ]
+          },
+          {
+            "via": [],
+            "loads": [
+              "pad2_pressure"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "overfeed",
+        "label": "超喂与进针",
+        "location": "针轨前的喂入辊",
+        "electric": "原厂样本展示进布超喂与上针机构，模型按单台辊端减速驱动呈现。具体电机铭牌、传动级数待核。",
+        "action": "主动辊调节布的喂入速度，针前导辊将布边交给针板。",
+        "loadLabel": "进针前超喂辊",
+        "status": "inferred",
+        "filters": [
+          "geared"
+        ],
+        "jobs": [
+          "feed",
+          "tension"
+        ],
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "motor": "overfeed_motor",
+            "via": [
+              "overfeed_motor_gear"
+            ],
+            "loads": [
+              "entrance_1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "edge_feed",
+        "label": "左右独立喂边",
+        "location": "进针前左右两侧的喂边轮",
+        "electric": "样本给出左右喂边速率可单独调整。按每侧一台电机表现，实机电机类型、台数与中间传动待核。",
+        "action": "左、右喂边轮分别向对应布边供料，配合解卷边喷嘴和平幅超喂辊完成进针。",
+        "loadLabel": "本侧喂边轮",
+        "status": "inferred",
+        "filters": [
+          "single"
+        ],
+        "jobs": [
+          "feed",
+          "tension"
+        ],
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "motor": "edge_left_motor",
+            "via": [],
+            "loads": [
+              "edge_left_roll"
+            ]
+          },
+          {
+            "motor": "edge_right_motor",
+            "via": [],
+            "loads": [
+              "edge_right_roll"
+            ]
+          }
+        ],
+        "motorLabels": {
+          "edge_left_motor": "操作侧 · 左喂边轮驱动",
+          "edge_right_motor": "传动侧 · 右喂边轮驱动"
+        }
+      },
+      {
+        "id": "exhaust",
+        "label": "热回收排湿与补风",
+        "location": "烘房排湿总管和新风换热模块",
+        "electric": "所选热回收方案中，样本第 18 页明确排风机和补风机均为变频控制。风机容量、集管走向及安装坐标待核。",
+        "action": "排湿电机驱动排风叶轮抽出湿空气，另一台电机驱动补风叶轮将预热后的新风补入循环系统。两条路线各自定位。",
+        "loadLabel": "排湿叶轮或补风叶轮",
+        "status": "confirmed",
+        "filters": [
+          "fluid",
+          "vfd"
+        ],
+        "jobs": [
+          "air"
+        ],
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "motor": "exhaust_motor",
+            "via": [],
+            "loads": [
+              "exhaust_wheel"
+            ]
+          },
+          {
+            "motor": "makeup_motor",
+            "via": [],
+            "loads": [
+              "makeup_wheel"
+            ]
+          }
+        ],
+        "motorLabels": {
+          "exhaust_motor": "热回收 · 排湿风机电机",
+          "makeup_motor": "热回收 · 新风补风机电机"
+        }
+      },
+      {
+        "id": "cooling",
+        "label": "出布冷却",
+        "location": "热箱后、脱针前的冷却风箱",
+        "electric": "原厂样本列有出布冷却。所选一处风机和下送风箱的布置为结构推定。",
+        "action": "叶轮送风至横向冷却风箱，降低脱针时的布面温度。",
+        "loadLabel": "冷却叶轮与冷却风箱",
+        "status": "inferred",
+        "filters": [
+          "fluid"
+        ],
+        "jobs": [
+          "air"
+        ],
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "motor": "cool_motor",
+            "via": [],
+            "loads": [
+              "cool_wheel",
+              "cool_bar"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "outfeed",
+        "label": "出布牵引",
+        "location": "脱针后牵引辊操作侧",
+        "electric": "模型按独立减速驱动表达牵引工作，实际电机型式、位置与调速方案待核。",
+        "action": "牵引辊从针链出口接布，维持出布张力并向高位导布辊送布。",
+        "loadLabel": "出布牵引辊",
+        "status": "inferred",
+        "filters": [
+          "geared"
+        ],
+        "jobs": [
+          "transport",
+          "tension"
+        ],
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "motor": "outfeed_motor",
+            "via": [
+              "outfeed_motor_gear"
+            ],
+            "loads": [
+              "pull_roll"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plaiter",
+        "label": "摆布落车",
+        "location": "出布架顶部的摆布轴",
+        "electric": "所选落布方式配置摆布架。电机及传动件按摆布功能重建，实际传动图待核。",
+        "action": "电机经减速机构带动摆布杆往复，使织物在布车中逐层折叠。",
+        "loadLabel": "摆布连杆与摆布嘴",
+        "status": "inferred",
+        "filters": [
+          "geared",
+          "handling"
+        ],
+        "jobs": [
+          "transport",
+          "traverse"
+        ],
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "motor": "folder_motor",
+            "via": [
+              "folder_motor_gear"
+            ],
+            "loads": [
+              "fold_arm"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heat",
+        "label": "工艺供热",
+        "location": "烘房各节侧部换热区",
+        "electric": "本配置选间接燃气加热，热源和管道单列。燃烧机配套电气清单待核。",
+        "action": "空气经过换热部件后到达上下喷嘴。可逐箱定位所选热源。",
+        "loadLabel": "各箱换热器",
+        "status": "unassigned",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "process"
+        ],
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "repeat": 8,
+            "motor": null,
+            "loads": [
+              "c{n:02d}_heat"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monfongs_888_twinair",
+    "stageId": "stenter",
+    "makerKey": "monfongs",
+    "maker": "立信门富士 Monfongs",
+    "model": "888 TwinAir",
+    "equipment": "888 TwinAir 四箱导热油拉幅定型机",
+    "checkedAt": "2026-11-25",
+    "configuration": "从厂家 2–12 箱模块组合选 4 箱，名义门幅 2.2 m、有效门幅 2.0 m、2.5–100 m/min 速度档、导热油供热。选高效单轧车、针链、风冷和落车出布。",
+    "dating": "2026 年 11 月核对立信门富士在列的 888 TwinAir 产品页、整机图及专机节能控制说明。TwinAir 系列另有 2025 年 3 月厂家应用记录。",
+    "summary": "观察低带液率轧车、四箱导热油换热和出布机构，分别定位循环风机和排湿风机。脱针监测、Thermat 排风控制和未披露的驱动分组在路线中分别标注。",
+    "input": "待轧液和定幅热处理的平幅织物。",
+    "output": "冷却后按目标门幅出机、摆入布车的定型织物。",
+    "process": [
+      "布料经高位导辊和高效轧车进入针前超喂段。",
+      "超喂辊送布，两边针板带布进入各节热箱。",
+      "四箱内由导热油换热器加热循环空气，出口测温用于调节排风。",
+      "织物经出口冷却脱针、牵引导布后摆落入车。"
+    ],
+    "quality": [
+      "超喂比例、布边进针与工作门幅。",
+      "上下风量、沿线温差及干燥均匀性。",
+      "脱针检测、排湿响应及轧后带液均匀性。"
+    ],
+    "counts": {
+      "选定烘箱数": 4,
+      "选定轧车数": 1,
+      "闭合针链": 2,
+      "名义门幅毫米": 2200,
+      "选定工作门幅毫米": 2000,
+      "模型循环风机位": 8,
+      "模型调幅工位": 4
+    },
+    "verified": [
+      "厂家给出模块数、名义及有效门幅、机速和热源范围，以及高效轧车。",
+      "888 专文说明缺布时循环风机和排风机降速，Thermat 依据出口温度调节排风。"
+    ],
+    "inferred": [
+      "选择在公开范围内的工作幅宽。箱长、机架尺寸、针板节距、喷嘴开槽和电机外形细节按图比例重建。",
+      "模型为各箱分别建立上下两组风机和横向调幅工位。确切台数、安装坐标与电气回路有待订单级资料。",
+      "示意一处主牵引电机经横向分配带两侧链轮。真实主传动架构、冷却与摆布驱动未获厂家装配图。"
+    ],
+    "missing": [
+      "未公开所选订单的机械总图、电机铭牌清单、精确功率和变频器选型。",
+      "供热站、厂房管网与控制柜内部接线须依实际工程资料核对。"
+    ],
+    "sources": [
+      {
+        "title": "立信门富士 · 888 TwinAir 产品页",
+        "url": "https://www.fongs.com/en/content/details238_5563.html",
+        "supports": "整机照片、2–12 箱、名义及有效门幅、三种速度范围、五种供热选项、220 °C 上限和高效轧车。"
+      },
+      {
+        "title": "立信集团 · 888 TwinAir 控制与出布监测",
+        "url": "https://www.fongs.com/en/content/details388_6675.html",
+        "supports": "Thermat 出口温度探头调节排风，进针轨道持续检测不到布时循环风机和排风机自动降速。文中亦说明轧辊和喷嘴。"
+      },
+      {
+        "title": "立信集团 · TwinAir 系列 2025 年应用记录",
+        "url": "https://www.fongs.com/content/details389_6176.html",
+        "supports": "2025 年 3 月厂家公布 TwinAir 系列入选节能减排技术目录。"
+      }
+    ],
+    "routes": [
+      {
+        "id": "chain_drive",
+        "label": "主链与左右布边",
+        "location": "出布端主动链轮座",
+        "electric": "厂家资料确认针轨输布和脱针检测。示意模型用一处电机驱动左右链轮，实机电机数量、分配形式及安装面待核。",
+        "action": "动力经过示意分配机构驱动两侧链轮，闭环针链夹持布边，依次经过四箱。",
+        "loadLabel": "左右针板链、工作边和回程边",
+        "status": "inferred",
+        "filters": [
+          "group"
+        ],
+        "jobs": [
+          "transport",
+          "tension"
+        ],
+        "sources": [
+          0
+        ],
+        "groups": [
+          {
+            "motor": "main_motor",
+            "via": [
+              "main_dist"
+            ],
+            "loads": [
+              "chain_left",
+              "chain_right"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "circulation",
+        "label": "上下循环风路",
+        "location": "各加热箱的循环风机与喷嘴",
+        "electric": "888 的原厂说明明确循环风机随脱针控制降速。逐箱把循环划为上下各一个驱动，台数、上下对应关系和安装面为工程推定。",
+        "action": "选定电机对应本箱的一组叶轮和喷嘴。风机产生循环气流，喷嘴本体固定。",
+        "loadLabel": "本箱叶轮与对应喷嘴风道",
+        "status": "inferred",
+        "filters": [
+          "fluid"
+        ],
+        "jobs": [
+          "air"
+        ],
+        "sources": [
+          0,
+          1
+        ],
+        "groups": [
+          {
+            "repeat": 4,
+            "motor": "c{n:02d}_upper_motor",
+            "via": [],
+            "loads": [
+              "c{n:02d}_upper_wheel",
+              "c{n:02d}_upper_nozzles"
+            ]
+          },
+          {
+            "repeat": 4,
+            "motor": "c{n:02d}_lower_motor",
+            "via": [],
+            "loads": [
+              "c{n:02d}_lower_wheel",
+              "c{n:02d}_lower_nozzles"
+            ]
+          }
+        ],
+        "motorLabels": {
+          "c01_upper_motor": "第 1 箱 · 上循环风机电机",
+          "c02_upper_motor": "第 2 箱 · 上循环风机电机",
+          "c03_upper_motor": "第 3 箱 · 上循环风机电机",
+          "c04_upper_motor": "第 4 箱 · 上循环风机电机",
+          "c01_lower_motor": "第 1 箱 · 下循环风机电机",
+          "c02_lower_motor": "第 2 箱 · 下循环风机电机",
+          "c03_lower_motor": "第 3 箱 · 下循环风机电机",
+          "c04_lower_motor": "第 4 箱 · 下循环风机电机"
+        }
+      },
+      {
+        "id": "width",
+        "label": "逐箱调幅",
+        "location": "各烘箱侧下方与横向导轨座",
+        "electric": "门幅可调范围有原厂参数。模型按四箱各一处减速电机与调幅丝杆表达，实际轴数和机座位置待核。",
+        "action": "横向丝杆传递转矩，通过轨座螺母调整两侧针轨间距。演示标出旋转丝杆，布面保持所选工作门幅。",
+        "loadLabel": "本箱调幅丝杆",
+        "status": "inferred",
+        "filters": [
+          "position",
+          "geared"
+        ],
+        "jobs": [
+          "position"
+        ],
+        "sources": [
+          0
+        ],
+        "groups": [
+          {
+            "repeat": 4,
+            "motor": "c{n:02d}_width_motor",
+            "via": [],
+            "loads": [
+              "c{n:02d}_screw"
+            ]
+          }
+        ],
+        "motorLabels": {
+          "c01_width_motor": "第 1 箱 · 横向调幅电机",
+          "c02_width_motor": "第 2 箱 · 横向调幅电机",
+          "c03_width_motor": "第 3 箱 · 横向调幅电机",
+          "c04_width_motor": "第 4 箱 · 横向调幅电机"
+        }
+      },
+      {
+        "id": "pad_drive",
+        "label": "轧车牵引",
+        "location": "进布段轧车操作侧",
+        "electric": "原厂确认低带液率高效轧车。模型按一套减速驱动下辊、上辊接触随动展示，详细传动图待核。",
+        "action": "电机经减速输出带动下辊，布穿过两辊的轧点。动力归属与加载机构分别列示。",
+        "loadLabel": "上下工作轧辊",
+        "status": "inferred",
+        "filters": [
+          "geared",
+          "group"
+        ],
+        "jobs": [
+          "feed",
+          "pressure"
+        ],
+        "sources": [
+          0
+        ],
+        "groups": [
+          {
+            "motor": "pad1_motor",
+            "via": [
+              "pad1_motor_gear"
+            ],
+            "loads": [
+              "pad1_bottom",
+              "pad1_top"
+            ]
+          }
+        ],
+        "motorLabels": {
+          "pad1_motor": "进布端高效轧车驱动"
+        }
+      },
+      {
+        "id": "pad_load",
+        "label": "轧车加载",
+        "location": "轧辊两端轴承座",
+        "electric": "厂家未列 888 轧车加压执行器的动力规格。只定位加载位置。",
+        "action": "加载杆在轧辊两端施压，决定轧点载荷。",
+        "loadLabel": "轧辊加载机构",
+        "status": "unassigned",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "pressure"
+        ],
+        "sources": [
+          0
+        ],
+        "groups": [
+          {
+            "via": [],
+            "loads": [
+              "pad1_pressure"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "overfeed",
+        "label": "超喂与进针",
+        "location": "针轨前的喂入辊",
+        "electric": "按针轨进布的工作过程设置超喂辊驱动，电机型式和实机数量待核。",
+        "action": "主动辊调节布的喂入速度，针前导辊将布边交给针板。",
+        "loadLabel": "进针前超喂辊",
+        "status": "inferred",
+        "filters": [
+          "geared"
+        ],
+        "jobs": [
+          "feed",
+          "tension"
+        ],
+        "sources": [
+          0
+        ],
+        "groups": [
+          {
+            "motor": "overfeed_motor",
+            "via": [
+              "overfeed_motor_gear"
+            ],
+            "loads": [
+              "entrance_1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "exhaust",
+        "label": "排湿风机",
+        "location": "烘房顶部排湿汇流管",
+        "electric": "Thermat 依据出口温度调节排风，持续无布时排风机与循环风机降速。图中集中排湿电机的位置、叶轮规格及本线台数待核。",
+        "action": "风机叶轮抽出过热湿空气，汇流管连接各箱抽风口。",
+        "loadLabel": "集中排湿叶轮",
+        "status": "confirmed",
+        "filters": [
+          "fluid"
+        ],
+        "jobs": [
+          "air"
+        ],
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "motor": "exhaust_motor",
+            "via": [],
+            "loads": [
+              "exhaust_wheel"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cooling",
+        "label": "出布冷却",
+        "location": "热箱后、脱针前的冷却风箱",
+        "electric": "冷却段按已选工艺布置，电机数量、冷风来源及喷口位置待核。",
+        "action": "叶轮送风至横向冷却风箱，降低脱针时的布面温度。",
+        "loadLabel": "冷却叶轮与冷却风箱",
+        "status": "inferred",
+        "filters": [
+          "fluid"
+        ],
+        "jobs": [
+          "air"
+        ],
+        "sources": [
+          0
+        ],
+        "groups": [
+          {
+            "motor": "cool_motor",
+            "via": [],
+            "loads": [
+              "cool_wheel",
+              "cool_bar"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "outfeed",
+        "label": "出布牵引",
+        "location": "脱针后牵引辊操作侧",
+        "electric": "模型按独立减速驱动表达牵引工作，实际电机型式、位置与调速方案待核。",
+        "action": "牵引辊从针链出口接布，维持出布张力并向高位导布辊送布。",
+        "loadLabel": "出布牵引辊",
+        "status": "inferred",
+        "filters": [
+          "geared"
+        ],
+        "jobs": [
+          "transport",
+          "tension"
+        ],
+        "sources": [
+          0
+        ],
+        "groups": [
+          {
+            "motor": "outfeed_motor",
+            "via": [
+              "outfeed_motor_gear"
+            ],
+            "loads": [
+              "pull_roll"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plaiter",
+        "label": "摆布落车",
+        "location": "出布架顶部的摆布轴",
+        "electric": "所选落布方式配置摆布架。电机及传动件按摆布功能重建，实际传动图待核。",
+        "action": "电机经减速机构带动摆布杆往复，使织物在布车中逐层折叠。",
+        "loadLabel": "摆布连杆与摆布嘴",
+        "status": "inferred",
+        "filters": [
+          "geared",
+          "handling"
+        ],
+        "jobs": [
+          "transport",
+          "traverse"
+        ],
+        "sources": [
+          0
+        ],
+        "groups": [
+          {
+            "motor": "folder_motor",
+            "via": [
+              "folder_motor_gear"
+            ],
+            "loads": [
+              "fold_arm"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heat",
+        "label": "工艺供热",
+        "location": "烘房各节侧部换热区",
+        "electric": "本配置选导热油。盘管及翅片向循环空气放热，热油站泵及其电机属于厂务配置，设备页未给出。",
+        "action": "空气经过换热部件后到达上下喷嘴。可逐箱定位所选热源。",
+        "loadLabel": "各箱换热器",
+        "status": "unassigned",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "process"
+        ],
+        "sources": [
+          0
+        ],
+        "groups": [
+          {
+            "repeat": 4,
+            "motor": null,
+            "loads": [
+              "c{n:02d}_heat"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "monitoring",
+        "label": "进针检测与出口测温",
+        "location": "进针导轨、烘房出口",
+        "electric": "进针保护为光电检测。Thermat 出口测温信号用于自动调排风。这两处是传感器，电机可分别在循环风和排湿路线定位。",
+        "action": "持续检测不到布时循环风机与排风机降速，出口测温另用于调排风。控制逻辑来自厂家说明，三维演示不模拟温控闭环。",
+        "loadLabel": "光电监测点和 Thermat 温度探头",
+        "status": "unassigned",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air",
+          "process"
+        ],
+        "sources": [
+          1
+        ],
+        "groups": [
+          {
+            "via": [],
+            "loads": [
+              "pin_monitor",
+              "thermat_probe"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

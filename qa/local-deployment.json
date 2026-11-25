@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-11-20T11:31:24.107683+00:00",
+  "checkedAt": "2026-11-25T00:36:02.961064+00:00",
   "url": "http://127.0.0.1:4173/",
-  "assetVersion": "2026-11-20-models",
+  "assetVersion": "2026-11-25-models",
   "status": "pass",
   "files": [
     {
       "path": "index.html",
       "status": 200,
-      "bytes": 18497,
-      "sha256": "3283e376db55d862f81f871a13753524ba28c33014fad7b54f88780f8416d724",
+      "bytes": 18499,
+      "sha256": "640e86ba82ccf6b64400a974b3de0e2f39178725283266419859b8955e977d28",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -23,16 +23,16 @@
     {
       "path": "model-variants.json",
       "status": 200,
-      "bytes": 36355,
-      "sha256": "79bbedcff7e45f8f33e9718ed43e49f59b0c9dc9af5d05d9cd8543200349ddcc",
+      "bytes": 43219,
+      "sha256": "768e47f2b85c729cf5aa592d9d8630699d2e2d6c021a05ec76f557b923851427",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
     {
       "path": "app.js",
       "status": 200,
-      "bytes": 90517,
-      "sha256": "7e791caf263453aa372393c6a77e44090c6e6552237e895c3401fe108d9fb6ae",
+      "bytes": 91355,
+      "sha256": "a6e5cd31e827dd8d41e4e183c5f20606e91e830aff9b6da305efda4067ac0492",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -127,8 +127,8 @@
     {
       "path": "station-motion.js",
       "status": 200,
-      "bytes": 2624,
-      "sha256": "ab48d49540c2b25337f20bd6c14116bfb004a697b67b206d5d0ab879797a2333",
+      "bytes": 3847,
+      "sha256": "a98c2c510f7b82d6ebc4224241236ec3af15fb62c15b9c3fba7a745b9aa5a440",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -151,16 +151,16 @@
     {
       "path": "motor-applications.html",
       "status": 200,
-      "bytes": 542967,
-      "sha256": "6c1fb640317ebb0affb4e6382950b7cf2e49094c0769da43942fd14f4eb03273",
+      "bytes": 694286,
+      "sha256": "3e720bdbae207b116b7b752941dc814e098d6b5b1820950f8d60540342a4d359",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
     {
       "path": "motor-applications.json",
       "status": 200,
-      "bytes": 349550,
-      "sha256": "11e97bcfc695f741cd7411b91126c4a82e6da25589cfd3508f1a9731146c7ae3",
+      "bytes": 439414,
+      "sha256": "dbe7dda874ade7b5dedb15279bc49cc4094c84514725497510f7f99458f6f624",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -421,6 +421,22 @@
       "cacheControl": "no-store, max-age=0"
     },
     {
+      "path": "assets/variants/brueckner_sfp4.glb",
+      "status": 200,
+      "bytes": 5917976,
+      "sha256": "58b8b9bb37877f3f7dea2edbc23e7d0f8092bd41128b56a0efefe9e4ee9355ab",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/brueckner_sfp4.json",
+      "status": 200,
+      "bytes": 106448,
+      "sha256": "573df418ca2310e9a7b77047d5b7e78081ae82120dcdebf6bee5cd149440c8e9",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
       "path": "assets/variants/jingwei_jwf1217.glb",
       "status": 200,
       "bytes": 2227416,
@@ -453,6 +469,22 @@
       "cacheControl": "no-store, max-age=0"
     },
     {
+      "path": "assets/variants/jingwei_jwf1458a.glb",
+      "status": 200,
+      "bytes": 4510636,
+      "sha256": "cf50f868e54886a59ae9361ee7e89e97b9514a7aedf849e5853f43e021111288",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/jingwei_jwf1458a.json",
+      "status": 200,
+      "bytes": 82970,
+      "sha256": "2816d2e706edd7686546fbf591480a36b44447875262682a41173bbe4b273b1a",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
       "path": "assets/variants/jingwei_jwf1590a.glb",
       "status": 200,
       "bytes": 17636828,
@@ -469,6 +501,22 @@
       "cacheControl": "no-store, max-age=0"
     },
     {
+      "path": "assets/variants/marzoli_ft70d_192.glb",
+      "status": 200,
+      "bytes": 13210056,
+      "sha256": "f29bc3952926ed290d888e464d71aa57ad7b4a77574ba6701567d440c3ab8428",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/marzoli_ft70d_192.json",
+      "status": 200,
+      "bytes": 135741,
+      "sha256": "a9e775c723b8a218b87c998b8680ee0b525bcb412a80766319d04a0185a236b2",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
       "path": "assets/variants/marzoli_mds2_384.glb",
       "status": 200,
       "bytes": 8157568,
@@ -481,6 +529,22 @@
       "status": 200,
       "bytes": 306331,
       "sha256": "a188e9b5aed746fd75e59a7cf827b15568eea29fada8eedac4ab371562d5d2c5",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/monfongs_888_twinair.glb",
+      "status": 200,
+      "bytes": 2588816,
+      "sha256": "f0aefa348b2d3e67a9dcebec07bad655286a77b074b114d1dcf58c413687fb64",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/monfongs_888_twinair.json",
+      "status": 200,
+      "bytes": 28850,
+      "sha256": "cbf7e80f754f30b85b15c38150b7db7b5c0684a2d7dbb99472a4a9bc15a34fb2",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -545,6 +609,22 @@
       "status": 200,
       "bytes": 86516,
       "sha256": "8878d5a34ed7b995235aa947f28381824072636923e18d04e660fb1c07019dde",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/saurer_autospeed_24_260.glb",
+      "status": 200,
+      "bytes": 3144836,
+      "sha256": "c55048eccc2a3575af3c07e3336ba7d78e847acf039694df838bfb730c0b1189",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/saurer_autospeed_24_260.json",
+      "status": 200,
+      "bytes": 31891,
+      "sha256": "d93be56ea61a5215bd95adc66820bf9f198a28f14232504509cb120701c44d09",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -625,6 +705,22 @@
       "status": 200,
       "bytes": 141220,
       "sha256": "800bc530641b67907c2755ca595701dc73b10612c465ba140f2fc4cdb66daebc",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/yoantion_y2088.glb",
+      "status": 200,
+      "bytes": 3531036,
+      "sha256": "7ab0e49f96f140b6d32f231ebf8fa4997520ff32077b139243fe8addc962c7ed",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/yoantion_y2088.json",
+      "status": 200,
+      "bytes": 37780,
+      "sha256": "523478dffdfb084ba54b3e1fc719f325b1f12f81aab69c6f694bc15b83521d3a",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -945,6 +1041,16 @@
       "cacheControl": "no-store, max-age=0"
     },
     {
+      "path": "assets/variants/brueckner_sfp4.glb",
+      "fingerprint": "58b8b9bb37877f3f",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/variants/brueckner_sfp4.glb",
+      "fingerprint": "0000000000000000",
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
       "path": "assets/variants/jingwei_jwf1217.glb",
       "fingerprint": "662b647aeb6443cb",
       "cacheControl": "public, max-age=31536000, immutable"
@@ -965,6 +1071,16 @@
       "cacheControl": "no-store, max-age=0"
     },
     {
+      "path": "assets/variants/jingwei_jwf1458a.glb",
+      "fingerprint": "cf50f868e54886a5",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/variants/jingwei_jwf1458a.glb",
+      "fingerprint": "0000000000000000",
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
       "path": "assets/variants/jingwei_jwf1590a.glb",
       "fingerprint": "4fed81b1f4e5f7da",
       "cacheControl": "public, max-age=31536000, immutable"
@@ -975,12 +1091,32 @@
       "cacheControl": "no-store, max-age=0"
     },
     {
+      "path": "assets/variants/marzoli_ft70d_192.glb",
+      "fingerprint": "f29bc3952926ed29",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/variants/marzoli_ft70d_192.glb",
+      "fingerprint": "0000000000000000",
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
       "path": "assets/variants/marzoli_mds2_384.glb",
       "fingerprint": "62c44e3c25c5470c",
       "cacheControl": "public, max-age=31536000, immutable"
     },
     {
       "path": "assets/variants/marzoli_mds2_384.glb",
+      "fingerprint": "0000000000000000",
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/monfongs_888_twinair.glb",
+      "fingerprint": "f0aefa348b2d3e67",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/variants/monfongs_888_twinair.glb",
       "fingerprint": "0000000000000000",
       "cacheControl": "no-store, max-age=0"
     },
@@ -1021,6 +1157,16 @@
     },
     {
       "path": "assets/variants/saurer_autocoro_11.glb",
+      "fingerprint": "0000000000000000",
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/saurer_autospeed_24_260.glb",
+      "fingerprint": "c55048eccc2a3575",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/variants/saurer_autospeed_24_260.glb",
       "fingerprint": "0000000000000000",
       "cacheControl": "no-store, max-age=0"
     },
@@ -1071,6 +1217,16 @@
     },
     {
       "path": "assets/variants/toyota_rx300e.glb",
+      "fingerprint": "0000000000000000",
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/yoantion_y2088.glb",
+      "fingerprint": "7ab0e49f96f140b6",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/variants/yoantion_y2088.glb",
       "fingerprint": "0000000000000000",
       "cacheControl": "no-store, max-age=0"
     },

@@ -10,7 +10,7 @@ import { TexturingMotion, TEXTURING_PHASES } from './texturing-motion.js?v=20261
 import { ModelMaterials, ModelBatches, PICK_LAYER } from './model-rendering.js?v=20261118-render';
 
 import { RotorMotion } from './rotor-motion.js?v=20261118-rotor';
-import { StationMotion } from './station-motion.js?v=20261120-ring';
+import { StationMotion } from './station-motion.js?v=20261125-frames';
 
 import { StationYarn } from './station-yarn.js?v=20261120-models';
 import { ModelPicker, machineHash, parseMachineHash } from './model-library.js?v=20261120-models';
@@ -64,7 +64,7 @@ const picker = new ModelPicker(choice=>selectMachine(choice.stageId, choice.id==
 });
 async function getModelLibrary(){
   try{
-    const response=await fetch('./model-variants.json?v=20261120-models',{cache:'no-store'});
+    const response=await fetch('./model-variants.json?v=20261125-frames',{cache:'no-store'});
     if(!response.ok)throw new Error('Model catalog HTTP '+response.status);
     const library=await response.json();
     if(!Array.isArray(library.models)||!Array.isArray(library.makers)||!library.models.length)throw new Error('Invalid model catalog');
@@ -451,6 +451,19 @@ function stationLabel(motor,index,route){
   return side+'第 '+number+' 处 · '+(motor.userData.label||'驱动电机');
 }
 
+function spindleNumber(data){
+  return data.spindleIndex??data.rovingFlyerIndex??data.rovingBobbinIndex;
+}
+function stationOrder(node){
+  const data=node.userData;
+  return spindleNumber(data)??data.stenterFanChamberIndex??data.heatedChamberIndex;
+}
+function orderedStations(objects){
+  if(objects.length>1&&objects.every(node=>Number.isInteger(stationOrder(node))))
+    return [...objects].sort((a,b)=>stationOrder(a)-stationOrder(b));
+  return objects;
+}
+
 function renderStationDrive(selected){
   const detail=$('drive-route-detail'),motor=selected.motors[selected.motorIndex];
   const scopes=motor?driveView.selectedMotorRoutes():[selected];
@@ -458,12 +471,15 @@ function renderStationDrive(selected){
   for(const scope of scopes){
     const sections=scope.steps.filter(step=>step.role!=='motor'&&step.objects.length);
     const controls=sections.map(step=>{
-      const indexedSpindles=step.objects.length>0&&step.objects.every(node=>Number.isInteger(node.userData.spindleIndex));
-      const mechanisms=indexedSpindles?[...step.objects].sort((a,b)=>a.userData.spindleIndex-b.userData.spindleIndex):step.objects;
+      const mechanisms=orderedStations(step.objects);
       const options=mechanisms.map((node,i)=>{
         const id=objects.push(node)-1;
         const label=node.userData.label||step.label;
-        if(indexedSpindles)return {id,label:node.userData.spindleIndex+' 锭 · '+node.userData.machineSide+' 侧 · '+label};
+        const spindle=spindleNumber(node.userData);
+        if(Number.isInteger(spindle)){
+          const side=node.userData.machineSide?node.userData.machineSide+' 侧 · ':'';
+          return {id,label:spindle+' 锭 · '+side+label};
+        }
         return {id,label:step.objects.length>1?String(i+1).padStart(2,'0')+' · '+label:label};
       });
       if(options.length<=4)return '<li><span>'+escapeHTML(step.label)+'</span><div class="load-picks">'+options.map(o=>
@@ -474,7 +490,8 @@ function renderStationDrive(selected){
     }).join('');
     rows.push('<section class="drive-route-purpose station-evidence"><strong>'+escapeHTML(scope.label)+'</strong>'+
       (scope.operation==='maintenance'?'<p>停产维护工位，单独演示。</p>':'')+
-      (scope.operation==='doffing'?'<p>落纱换管周期。选择本工位可单独查看动作。</p>':'')+'<dl>'+
+      (scope.operation==='doffing'?'<p>落纱换管周期。选择本工位可单独查看动作。</p>':'')+
+      (scope.operation==='alternate_output'?'<p>整机布路采用摆布出布。选择此路线可单独运行卷装出布机构。</p>':'')+'<dl>'+
       '<dt>安装工位</dt><dd>'+escapeHTML(scope.motorLabels?.[motor?.userData.driveAnchorId]||scope.location)+'</dd><dt>电机与动力源</dt><dd>'+escapeHTML(scope.electric)+'</dd>'+
       '<dt>带动机构</dt><dd>'+escapeHTML(scope.role)+'</dd></dl>'+
       '<small>'+(scope.loadUnassigned?'厂家照片可辨认电机外观':status[scope.evidence.status])+'</small><div class="station-sources">'+scope.evidence.sources.map(s=>sourceLink(s)).join('')+'</div>'+
@@ -508,7 +525,7 @@ function focusDriveObject(object){
   selectPart(object);
   const isMotor=driveView?.routes.some(route=>route.motors.includes(object));
   const side=rotorMotion&&driveObjectContext(object).machineSide;
-  if(Number.isInteger(object.userData.spindleIndex)){
+  if(Number.isInteger(spindleNumber(object.userData))){
     const center=worldModelBounds(object).getCenter(new THREE.Vector3());
     const sign=center.z>=currentBounds().getCenter(new THREE.Vector3()).z?1:-1;
     focusSelectedPart({direction:new THREE.Vector3(.14,.22,sign).normalize(),distanceScale:1.65});
@@ -823,8 +840,7 @@ function indexModel(root,url,metadata){
     }
   });
   for(const group of groups.values()){
-    if(group.objects.every(object=>Number.isInteger(object.userData.spindleIndex)))
-      group.objects.sort((a,b)=>a.userData.spindleIndex-b.userData.spindleIndex);
+    group.objects=orderedStations(group.objects);
   }
   return {root,url,metadata,meshes,exploded,spinning,shells,groups,materials:new ModelMaterials(meshes)};
 }
@@ -937,6 +953,8 @@ function labeledPart(object){let current=object;while(current&&current!==content
 function semanticPartKey(object){
   const label=String(object.userData.semanticLabel||object.userData.label||object.name).normalize('NFKC').trim().replace(/\s+/g,' ');
   if(Number.isInteger(object.userData.spindleIndex))return '旋转锭子与纱管';
+  if(Number.isInteger(object.userData.rovingFlyerIndex))return '粗纱锭翼';
+  if(Number.isInteger(object.userData.rovingBobbinIndex))return '粗纱筒管与卷装';
   if(Number.isInteger(object.userData.positionIndex)&&/^(?:完整)?环锭工位\s*\d/.test(label))return '环锭纺纱工位';
   if(object.userData.semanticLabel)return label;
   if(object.userData.group==='material'&&/^shed_warp_\d+(?:\.\d+)?$/.test(object.name))return '经纱';
@@ -975,8 +993,10 @@ function selectPart(object){
   selectedPartIndex=group?.objects.indexOf(object)??-1;
   const count=group?.objects.length||1;
   const position=inheritedData(object,'positionIndex');
-  const spindle=inheritedData(object,'spindleIndex');
-  const location=spindle?' / '+inheritedData(object,'machineSide')+' 侧 · 全机第 '+spindle+' 锭':position?' / 机位 '+position:'';
+  const spindle=inheritedData(object,'spindleIndex')??inheritedData(object,'rovingFlyerIndex')??inheritedData(object,'rovingBobbinIndex');
+  const chamber=inheritedData(object,'stenterFanChamberIndex')??inheritedData(object,'heatedChamberIndex');
+  const side=inheritedData(object,'machineSide');
+  const location=spindle?' / '+(side?side+' 侧 · ':'')+'全机第 '+spindle+' 锭':chamber?' / 第 '+chamber+' 烘箱':position?' / 机位 '+position:'';
   $('part-instance-counter').textContent=(count>1?`同类 ${count} 处 · 第 ${selectedPartIndex+1} 处`:'当前零件')+location;
   $('prev-part-instance').hidden=count<2;$('next-part-instance').hidden=count<2;
   applyMaterials();

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-20",
+  "checkedAt": "2026-11-25",
   "makers": [
     {
       "id": "jingwei",
@@ -72,6 +72,14 @@
     {
       "id": "brueckner",
       "name": "布鲁克纳 Brückner"
+    },
+    {
+      "id": "yoantion",
+      "name": "远信工业 Yoantion"
+    },
+    {
+      "id": "monfongs",
+      "name": "立信门富士 Monfongs"
     }
   ],
   "models": [
@@ -694,6 +702,66 @@
       "detailHash": "0d9e0af2e680bd185088a8fa78a58f6820d823365fb5034300a3dc09c75c2a82"
     },
     {
+      "id": "marzoli_ft70d_192",
+      "stageId": "roving",
+      "stageName": "粗纱",
+      "makerKey": "marzoli",
+      "maker": "马佐里 Marzoli",
+      "makerLabel": "马佐里 Marzoli",
+      "model": "FT70D",
+      "equipment": "自动落纱粗纱机",
+      "configuration": "192锭（16节×12锭），130 mm交错节距、双排各96锭，7×16英寸卷装；电子三罗拉牵伸、自动落纱、20英寸条筒4排。长27.165 m，高3.450 m；未选可选吸风、Twin Drive或跨机运输系统。",
+      "dating": "2026-11-25核查仍列于Marzoli现行产品目录。当前下载册标识666R060052BE、06/2023；第20页明确FT70D为带自动落纱型，不将FT70/FT7E网页系列名称直接当作自动型。",
+      "checkedAt": "2026-11-25",
+      "scope": "machine",
+      "scopeLabel": "完整所选配置",
+      "routes": 7,
+      "motors": 21,
+      "sha256": "f29bc3952926ed290d888e464d71aa57ad7b4a77574ba6701567d440c3ab8428",
+      "bytes": 13210056,
+      "detailHash": "a9e775c723b8a218b87c998b8680ee0b525bcb412a80766319d04a0185a236b2"
+    },
+    {
+      "id": "saurer_autospeed_24_260",
+      "stageId": "roving",
+      "stageName": "粗纱",
+      "makerKey": "saurer",
+      "maker": "卓郎 Saurer",
+      "makerLabel": "卓郎 Saurer",
+      "model": "Autospeed",
+      "equipment": "全自动落纱粗纱机",
+      "configuration": "24锭、260 mm节距，前后两排各12锭；3罗拉双皮圈、400×150 mm锭翼、500 mm条筒。全自动落纱；长度5245 mm、高度3408 mm、标准条筒布局宽约4985 mm。未选Rowelift/Roweclean/Rowestore。",
+      "dating": "卓郎现行产品页提供 Autospeed 样本。下载文件名含 2026，版权页标为 2019 年 6 月 1 日。该机型的首发日期待核。",
+      "checkedAt": "2026-11-25",
+      "scope": "machine",
+      "scopeLabel": "完整所选配置",
+      "routes": 7,
+      "motors": 6,
+      "sha256": "c55048eccc2a3575af3c07e3336ba7d78e847acf039694df838bfb730c0b1189",
+      "bytes": 3144836,
+      "detailHash": "d93be56ea61a5215bd95adc66820bf9f198a28f14232504509cb120701c44d09"
+    },
+    {
+      "id": "jingwei_jwf1458a",
+      "stageId": "roving",
+      "stageName": "粗纱",
+      "makerKey": "jingwei",
+      "maker": "经纬纺机 · 天津宏大",
+      "makerLabel": "经纬纺机",
+      "model": "JWF1458A",
+      "equipment": "JWF1458A 自动落纱粗纱机",
+      "configuration": "完整120锭（前后各60）/216mm锭距/三罗拉双短皮圈/YJ40A类弹簧摇架/机械牵伸/单端传动/锭翼同步带选项/筒管分组圆弧齿形带/外置自动落纱/φ400条筒",
+      "dating": "2026-11-25核查：JWF1458A仍在厂家产品目录；当前下载宣传册未标版次，不把URL的2026-08当首发日期。JWF1475于2026-11-21发布，报道正文日期2026-11-22；1458A不冒称该新一代。",
+      "checkedAt": "2026-11-25",
+      "scope": "machine",
+      "scopeLabel": "整机模型",
+      "routes": 10,
+      "motors": 9,
+      "sha256": "cf50f868e54886a59ae9361ee7e89e97b9514a7aedf849e5853f43e021111288",
+      "bytes": 4510636,
+      "detailHash": "2816d2e706edd7686546fbf591480a36b44447875262682a41173bbe4b273b1a"
+    },
+    {
       "id": "saurer_autocoro_11",
       "stageId": "rotor_spinning",
       "stageName": "气流纺（转杯纺）",
@@ -772,6 +840,66 @@
       "sha256": "1bcf831a1f64f4125ae6fe0aa4baff1591b9a95c69df4467ed657728fa643f0d",
       "bytes": 3014128,
       "detailHash": "0069e0e29d3224bb002ce89fa26676eb266d65ffef20448495e86bcfe007753a"
+    },
+    {
+      "id": "brueckner_sfp4",
+      "stageId": "stenter",
+      "stageName": "拉幅热定型",
+      "makerKey": "brueckner",
+      "maker": "Brückner",
+      "makerLabel": "布鲁克纳 Brückner",
+      "model": "POWER-FRAME SFP-4",
+      "equipment": "POWER-FRAME SFP-4 拉幅热定型整理线",
+      "configuration": "选择 7 × 3 m 加热箱、14 个交替半区、28 台分流循环风机、VN 垂直免润滑针链、间接电加热。机织标准入口含卷装/储布/轧液/独立 OPTI-STRAIGHT/上针；出口含冷却、双丝杆调幅、储布、大卷装与直驱摆布。7 箱取自 DRECHSEL 的 SFP-4 原厂案例，其他模块按现行公开样本组合；不是该客户定制涂层整线复刻。2.0 m 展示布幅和附属几何尺寸为选定重建值。",
+      "dating": "2023-05-08 公告预告 SFP-4，2023-06-27 原厂案例称首次 ITMA 展示；2025-10-16 公告继续展示高端 SFP-4，并另推 SFP-2。2026-11-25 核查当前产品页与样本，未发现应称为 2026 首发的证据。",
+      "checkedAt": "2026-11-25",
+      "scope": "machine",
+      "scopeLabel": "整机模型",
+      "routes": 35,
+      "motors": 59,
+      "sha256": "58b8b9bb37877f3f7dea2edbc23e7d0f8092bd41128b56a0efefe9e4ee9355ab",
+      "bytes": 5917976,
+      "detailHash": "573df418ca2310e9a7b77047d5b7e78081ae82120dcdebf6bee5cd149440c8e9"
+    },
+    {
+      "id": "yoantion_y2088",
+      "stageId": "stenter",
+      "stageName": "拉幅热定型",
+      "makerKey": "yoantion",
+      "maker": "远信工业 Yoantion",
+      "makerLabel": "远信工业 Yoantion",
+      "model": "Y2088",
+      "equipment": "Y2088 八箱双轧车针织拉幅定型机",
+      "configuration": "选厂家整机布置图的八箱针织双轧车、水平回转针板链、间接燃气加热、热回收补风和摆布落车方案。名义门幅取 2.4 m，工作门幅 2.2 m。左右主链由出布端两台立式齿轮电机电气同步。",
+      "dating": "2026 年 11 月核对远信现行 Y2088 产品页和原厂整机样本。所选八箱双轧车可在样本的针织布置图定位，首发日期未披露。",
+      "checkedAt": "2026-11-25",
+      "scope": "machine",
+      "scopeLabel": "整机模型",
+      "routes": 12,
+      "motors": 36,
+      "sha256": "7ab0e49f96f140b6d32f231ebf8fa4997520ff32077b139243fe8addc962c7ed",
+      "bytes": 3531036,
+      "detailHash": "523478dffdfb084ba54b3e1fc719f325b1f12f81aab69c6f694bc15b83521d3a"
+    },
+    {
+      "id": "monfongs_888_twinair",
+      "stageId": "stenter",
+      "stageName": "拉幅热定型",
+      "makerKey": "monfongs",
+      "maker": "立信门富士 Monfongs",
+      "makerLabel": "立信门富士 Monfongs",
+      "model": "888 TwinAir",
+      "equipment": "888 TwinAir 四箱导热油拉幅定型机",
+      "configuration": "从厂家 2–12 箱模块组合选 4 箱，名义门幅 2.2 m、有效门幅 2.0 m、2.5–100 m/min 速度档、导热油供热。选高效单轧车、针链、风冷和落车出布。",
+      "dating": "2026 年 11 月核对立信门富士在列的 888 TwinAir 产品页、整机图及专机节能控制说明。TwinAir 系列另有 2025 年 3 月厂家应用记录。",
+      "checkedAt": "2026-11-25",
+      "scope": "machine",
+      "scopeLabel": "整机模型",
+      "routes": 12,
+      "motors": 19,
+      "sha256": "f0aefa348b2d3e67a9dcebec07bad655286a77b074b114d1dcf58c413687fb64",
+      "bytes": 2588816,
+      "detailHash": "cbf7e80f754f30b85b15c38150b7db7b5c0684a2d7dbb99472a4a9bc15a34fb2"
     }
   ]
 }
