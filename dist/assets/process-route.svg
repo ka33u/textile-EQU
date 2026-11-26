@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1640" viewBox="0 0 1440 1640" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1720" viewBox="0 0 1440 1720" role="img" aria-labelledby="title desc">
 <title id="title">纺织装备工艺路线与驱动工位</title><desc id="desc">棉纺、机织、染整及各条品种分支，设备框可打开本机传动模型。</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1L6 4L1 7" fill="none" stroke="#bc663e" stroke-width="1.5"/></marker></defs>
 <style>text{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;fill:#173237}.head{font-size:31px;font-weight:700}.section{font-size:23px;font-weight:650}.lead{font-size:18px;font-weight:600}.title{font-size:19px;font-weight:650}.note{font-size:15px;fill:#516964}a:hover rect,a:focus rect{stroke:#b2542b;stroke-width:3}</style>
-<rect width="1440" height="1640" fill="#f4f4ee"/>
+<rect width="1440" height="1720" fill="#f4f4ee"/>
 <text x="44" y="57" class="head">纺织装备工艺路线与驱动工位</text>
 <text x="44" y="88" class="note">点击设备框可进入三维传动视图。各行标出适用路线，同一台设备可服务于多种工艺。</text>
 <path d="M44 123H1396" stroke="#cbd4ce"/>
@@ -165,68 +165,81 @@
 <rect x="554.00" y="979" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
 <text x="687.00" y="1004" text-anchor="middle" class="title">机织</text><text x="687.00" y="1026" text-anchor="middle" class="note">供纬与引纬</text>
 </a>
-<path d="M44 1076H1396" stroke="#cbd4ce"/>
-<text x="44" y="1109" class="section">连续染整与成品检验</text>
-<text x="44" y="1173" class="lead">前处理选配</text>
+<text x="44" y="1094" class="lead">提花织机配套</text>
+<rect x="260.00" y="1059" width="266.00" height="60" rx="7" fill="#e8ede5" stroke="#bdccc2"/>
+<text x="393.00" y="1084" text-anchor="middle" class="title">花纹指令</text><text x="393.00" y="1106" text-anchor="middle" class="note">每纬选择经纱</text>
+<path d="M529.00 1088H548.00" fill="none" stroke="#bc663e" stroke-width="2" marker-end="url(#arrow)"/>
+<a href="../#jacquard/drive" aria-label="查看电子提花机的驱动工位">
+<rect x="554.00" y="1059" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
+<text x="687.00" y="1084" text-anchor="middle" class="title">电子提花机</text><text x="687.00" y="1106" text-anchor="middle" class="note">机械联动或伺服直驱</text>
+</a>
+<path d="M823.00 1088H842.00" fill="none" stroke="#bc663e" stroke-width="2" marker-end="url(#arrow)"/>
+<a href="../#weaving/drive" aria-label="查看同步织造的驱动工位">
+<rect x="848.00" y="1059" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
+<text x="981.00" y="1084" text-anchor="middle" class="title">同步织造</text><text x="981.00" y="1106" text-anchor="middle" class="note">梭口形成后引纬</text>
+</a>
+<path d="M44 1156H1396" stroke="#cbd4ce"/>
+<text x="44" y="1189" class="section">连续染整与成品检验</text>
+<text x="44" y="1253" class="lead">前处理选配</text>
 <a href="../#singeing/drive" aria-label="查看烧毛的驱动工位">
-<rect x="260.00" y="1138" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
-<text x="393.00" y="1163" text-anchor="middle" class="title">烧毛</text><text x="393.00" y="1185" text-anchor="middle" class="note">布面毛羽处理</text>
-</a>
-<path d="M529.00 1167H548.00" fill="none" stroke="#bc663e" stroke-width="2" marker-end="url(#arrow)"/>
-<a href="../#pretreatment/drive" aria-label="查看湿前处理的驱动工位">
-<rect x="554.00" y="1138" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
-<text x="687.00" y="1163" text-anchor="middle" class="title">湿前处理</text><text x="687.00" y="1185" text-anchor="middle" class="note">退浆、煮练、漂白</text>
-</a>
-<path d="M823.00 1167H842.00" fill="none" stroke="#bc663e" stroke-width="2" marker-end="url(#arrow)"/>
-<a href="../#mercerizing/drive" aria-label="查看丝光的驱动工位">
-<rect x="848.00" y="1138" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
-<text x="981.00" y="1163" text-anchor="middle" class="title">丝光</text><text x="981.00" y="1185" text-anchor="middle" class="note">按品种进行碱处理</text>
-</a>
-<text x="44" y="1253" class="lead">冷轧堆染色</text>
-<a href="../#dyeing/drive" aria-label="查看冷轧堆的驱动工位">
 <rect x="260.00" y="1218" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
-<text x="393.00" y="1243" text-anchor="middle" class="title">冷轧堆</text><text x="393.00" y="1265" text-anchor="middle" class="note">浸轧及堆置固色</text>
+<text x="393.00" y="1243" text-anchor="middle" class="title">烧毛</text><text x="393.00" y="1265" text-anchor="middle" class="note">布面毛羽处理</text>
 </a>
 <path d="M529.00 1247H548.00" fill="none" stroke="#bc663e" stroke-width="2" marker-end="url(#arrow)"/>
-<a href="../#washing_range/drive" aria-label="查看平幅水洗／皂洗的驱动工位">
+<a href="../#pretreatment/drive" aria-label="查看湿前处理的驱动工位">
 <rect x="554.00" y="1218" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
-<text x="687.00" y="1243" text-anchor="middle" class="title">平幅水洗／皂洗</text><text x="687.00" y="1265" text-anchor="middle" class="note">染后独立水洗</text>
+<text x="687.00" y="1243" text-anchor="middle" class="title">湿前处理</text><text x="687.00" y="1265" text-anchor="middle" class="note">退浆、煮练、漂白</text>
 </a>
 <path d="M823.00 1247H842.00" fill="none" stroke="#bc663e" stroke-width="2" marker-end="url(#arrow)"/>
-<a href="../#stenter/drive" aria-label="查看拉幅整理的驱动工位">
+<a href="../#mercerizing/drive" aria-label="查看丝光的驱动工位">
 <rect x="848.00" y="1218" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
-<text x="981.00" y="1243" text-anchor="middle" class="title">拉幅整理</text><text x="981.00" y="1265" text-anchor="middle" class="note">干燥及幅宽控制</text>
+<text x="981.00" y="1243" text-anchor="middle" class="title">丝光</text><text x="981.00" y="1265" text-anchor="middle" class="note">按品种进行碱处理</text>
 </a>
-<text x="44" y="1333" class="lead">布面整理选配</text>
-<a href="../#stenter/drive" aria-label="查看拉幅整理的驱动工位">
+<text x="44" y="1333" class="lead">冷轧堆染色</text>
+<a href="../#dyeing/drive" aria-label="查看冷轧堆的驱动工位">
 <rect x="260.00" y="1298" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
-<text x="393.00" y="1323" text-anchor="middle" class="title">拉幅整理</text><text x="393.00" y="1345" text-anchor="middle" class="note">按材料选择热定型</text>
+<text x="393.00" y="1323" text-anchor="middle" class="title">冷轧堆</text><text x="393.00" y="1345" text-anchor="middle" class="note">浸轧及堆置固色</text>
 </a>
 <path d="M529.00 1327H548.00" fill="none" stroke="#bc663e" stroke-width="2" marker-end="url(#arrow)"/>
-<a href="../#calender/drive" aria-label="查看轧光的驱动工位">
+<a href="../#washing_range/drive" aria-label="查看平幅水洗／皂洗的驱动工位">
 <rect x="554.00" y="1298" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
-<text x="687.00" y="1323" text-anchor="middle" class="title">轧光</text><text x="687.00" y="1345" text-anchor="middle" class="note">调节布面光泽</text>
+<text x="687.00" y="1323" text-anchor="middle" class="title">平幅水洗／皂洗</text><text x="687.00" y="1345" text-anchor="middle" class="note">染后独立水洗</text>
 </a>
 <path d="M823.00 1327H842.00" fill="none" stroke="#bc663e" stroke-width="2" marker-end="url(#arrow)"/>
-<a href="../#inspection/drive" aria-label="查看织物疵点检测的驱动工位">
+<a href="../#stenter/drive" aria-label="查看拉幅整理的驱动工位">
 <rect x="848.00" y="1298" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
-<text x="981.00" y="1323" text-anchor="middle" class="title">织物疵点检测</text><text x="981.00" y="1345" text-anchor="middle" class="note">成品检测与复核</text>
+<text x="981.00" y="1323" text-anchor="middle" class="title">拉幅整理</text><text x="981.00" y="1345" text-anchor="middle" class="note">干燥及幅宽控制</text>
 </a>
-<text x="44" y="1413" class="lead">尺寸稳定整理</text>
+<text x="44" y="1413" class="lead">布面整理选配</text>
 <a href="../#stenter/drive" aria-label="查看拉幅整理的驱动工位">
 <rect x="260.00" y="1378" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
-<text x="393.00" y="1403" text-anchor="middle" class="title">拉幅整理</text><text x="393.00" y="1425" text-anchor="middle" class="note">准备待预缩布</text>
+<text x="393.00" y="1403" text-anchor="middle" class="title">拉幅整理</text><text x="393.00" y="1425" text-anchor="middle" class="note">按材料选择热定型</text>
 </a>
 <path d="M529.00 1407H548.00" fill="none" stroke="#bc663e" stroke-width="2" marker-end="url(#arrow)"/>
-<a href="../#sanforizing/drive" aria-label="查看橡毯预缩的驱动工位">
+<a href="../#calender/drive" aria-label="查看轧光的驱动工位">
 <rect x="554.00" y="1378" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
-<text x="687.00" y="1403" text-anchor="middle" class="title">橡毯预缩</text><text x="687.00" y="1425" text-anchor="middle" class="note">经向压缩与稳定</text>
+<text x="687.00" y="1403" text-anchor="middle" class="title">轧光</text><text x="687.00" y="1425" text-anchor="middle" class="note">调节布面光泽</text>
 </a>
 <path d="M823.00 1407H842.00" fill="none" stroke="#bc663e" stroke-width="2" marker-end="url(#arrow)"/>
 <a href="../#inspection/drive" aria-label="查看织物疵点检测的驱动工位">
 <rect x="848.00" y="1378" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
 <text x="981.00" y="1403" text-anchor="middle" class="title">织物疵点检测</text><text x="981.00" y="1425" text-anchor="middle" class="note">成品检测与复核</text>
 </a>
-<text x="44" y="1515" class="note">烧毛、丝光、轧光和预缩均按织物及产品要求选用。前处理、染色和后整理的具体组合见各设备工艺说明。</text>
-<text x="44" y="1560" class="note">三维页面可查询厂家型号、选定配置、电机及执行机构的资料来源。</text>
+<text x="44" y="1493" class="lead">尺寸稳定整理</text>
+<a href="../#stenter/drive" aria-label="查看拉幅整理的驱动工位">
+<rect x="260.00" y="1458" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
+<text x="393.00" y="1483" text-anchor="middle" class="title">拉幅整理</text><text x="393.00" y="1505" text-anchor="middle" class="note">准备待预缩布</text>
+</a>
+<path d="M529.00 1487H548.00" fill="none" stroke="#bc663e" stroke-width="2" marker-end="url(#arrow)"/>
+<a href="../#sanforizing/drive" aria-label="查看橡毯预缩的驱动工位">
+<rect x="554.00" y="1458" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
+<text x="687.00" y="1483" text-anchor="middle" class="title">橡毯预缩</text><text x="687.00" y="1505" text-anchor="middle" class="note">经向压缩与稳定</text>
+</a>
+<path d="M823.00 1487H842.00" fill="none" stroke="#bc663e" stroke-width="2" marker-end="url(#arrow)"/>
+<a href="../#inspection/drive" aria-label="查看织物疵点检测的驱动工位">
+<rect x="848.00" y="1458" width="266.00" height="60" rx="7" fill="#fff" stroke="#bdccc2"/>
+<text x="981.00" y="1483" text-anchor="middle" class="title">织物疵点检测</text><text x="981.00" y="1505" text-anchor="middle" class="note">成品检测与复核</text>
+</a>
+<text x="44" y="1595" class="note">烧毛、丝光、轧光和预缩均按织物及产品要求选用。前处理、染色和后整理的具体组合见各设备工艺说明。</text>
+<text x="44" y="1640" class="note">三维页面可查询厂家型号、选定配置、电机及执行机构的资料来源。</text>
 </svg>

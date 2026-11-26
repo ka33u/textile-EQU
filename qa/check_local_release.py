@@ -11,6 +11,7 @@ args=parser.parse_args()
 VERSION=json.loads((ROOT/'dist/model-variants.json').read_text())['checkedAt']+'-models'
 paths=['index.html','model-library.js','model-variants.json','app.js','style.css','ui-data.js','drive-view.js','drive-chains.json',
        'equipment-provenance.json','process-data.json','camera-fit.js','scene-geometry.js','texturing-motion.js','model-rendering.js','rotor-motion.js','station-motion.js','station-yarn.js','assets/process-route.svg','motor-applications.html','motor-applications.json']
+paths.append('jacquard-motion.js')
 paths += [str(p.relative_to(ROOT/'dist')) for p in sorted((ROOT/'dist/assets/models').glob('*.glb'))]
 paths += [str(p.relative_to(ROOT/'dist')) for p in sorted((ROOT/'dist/assets/variants').iterdir()) if p.suffix in ('.glb','.json')]
 rows=[];errors=[]

@@ -15,7 +15,7 @@ NAMES = {
     "calender": "轧光整理", "inspection": "验布与复卷", "compact_spinning": "紧密纺",
     "twisting": "倍捻", "texturing": "牵伸假捻加弹", "rotor_spinning":"气流纺（转杯纺）",
     "assembly_winding":"并纱","airjet_spinning":"喷气纺","warp_tying":"自动结经","washing_range":"平幅水洗／皂洗",
-    "singeing":"织物烧毛","mercerizing":"丝光","sanforizing":"橡毯预缩",
+    "singeing":"织物烧毛","mercerizing":"丝光","sanforizing":"橡毯预缩","jacquard":"电子提花开口",
 }
 SECTION_NAMES = {"spinning": "棉纺", "weaving": "机织", "finishing": "染整", "yarn_processing": "纱线加工分支"}
 
@@ -62,18 +62,21 @@ def model_routes(asset, routes, url, model_key=""):
     entries = []
     for item in routes:
         status = {"public_confirmed":"厂家资料支持该工位驱动","not_modeled":"动力归属另列或待核"}.get(item["evidence"]["status"],"模型功能推定")
+        if item.get("graph", {}).get("kind") == "control_signal":
+            status = "电子控制路径"
         entries.append(f'<li><strong>{escape(item["label"])}</strong> · {escape(item["location"])}'
                        f'<br>{escape(item["role"])} <small>{status}</small></li>')
     model = asset["referenceModel"]
     link = f'<a class="back-model" href="{escape(url)}">在三维中查看 {escape(model)} ↗</a>'
-    return (f'<details class="model-routes" data-model="{escape(model_key)}"><summary>三维模型中的 {len(routes)} 条传动路线'
+    label = "传动与控制路线" if any(r.get("graph", {}).get("kind") == "control_signal" for r in routes) else "传动路线"
+    return (f'<details class="model-routes" data-model="{escape(model_key)}"><summary>三维模型中的 {len(routes)} 条{label}'
             f' <span>· {escape(model)}</span></summary><p class="scope-note">{link}</p><ul>{"".join(entries)}</ul></details>')
 
 
 def stage_section(s, process, assets, chains, sources, variants):
     key = s["id"]
     section_name = SECTION_NAMES[process[key]["section"]]
-    route_sections = [model_routes(assets[key], chains[key]["routes"], f"./index.html#{key}/drive")]
+    route_sections = [] if process[key].get("defaultModelId") else [model_routes(assets[key], chains[key]["routes"], f"./index.html#{key}/drive")]
     for model, drive in variants[key]:
         route_sections.append(model_routes({"referenceModel":model["model"]}, drive["routes"],
                                           f'./index.html#{key}/drive/{model["id"]}', model["id"]))
@@ -103,7 +106,11 @@ def main():
                 drive = read(f'assets/variants/{model["id"]}.json')["drive"]
                 variants[model["stageId"]].append((model, drive))
     stage_ids = [s["id"] for s in stages]
-    assert stage_ids == list(process) and set(stage_ids) == set(NAMES) == set(chains), "Stage mismatch"
+    assert stage_ids == list(process) and set(stage_ids) == set(NAMES), "Stage mismatch"
+    assert set(chains) == {key for key, stage in process.items() if not stage.get("defaultModelId")}
+    for key, stage in process.items():
+        if stage.get("defaultModelId"):
+            assert any(model["id"] == stage["defaultModelId"] for model, _ in variants[key]), key
     all_rows = [row for stage in stages for row in stage["rows"]]
     tag_ids = {entry["id"] for entry in index}
     for row in all_rows:

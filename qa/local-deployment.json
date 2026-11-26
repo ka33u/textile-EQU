@@ -1,62 +1,62 @@
 {
-  "checkedAt": "2026-11-25T00:36:02.961064+00:00",
+  "checkedAt": "2026-11-26T11:46:04.057273+00:00",
   "url": "http://127.0.0.1:4173/",
-  "assetVersion": "2026-11-25-models",
+  "assetVersion": "2026-11-26-models",
   "status": "pass",
   "files": [
     {
       "path": "index.html",
       "status": 200,
-      "bytes": 18499,
-      "sha256": "640e86ba82ccf6b64400a974b3de0e2f39178725283266419859b8955e977d28",
+      "bytes": 19664,
+      "sha256": "f46f331cf2a7ed7c04d4b8986c0270ef1c063972e6e9d27a91bc82c6d6ed48f7",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
     {
       "path": "model-library.js",
       "status": 200,
-      "bytes": 6584,
-      "sha256": "966a6908051c56d99022674f9c17222f047be7b5747ea68c7e7e4a8b1b6b46fc",
+      "bytes": 6640,
+      "sha256": "b26ec6a12a98d26d6a08e1cb8181677c8d79292bb5dd8535ba755688756fdffa",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
     {
       "path": "model-variants.json",
       "status": 200,
-      "bytes": 43219,
-      "sha256": "768e47f2b85c729cf5aa592d9d8630699d2e2d6c021a05ec76f557b923851427",
+      "bytes": 45891,
+      "sha256": "6cd02e657282349a9751843c698447e69b98ce0d4d8ddf748e3c6e60cedfc889",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
     {
       "path": "app.js",
       "status": 200,
-      "bytes": 91355,
-      "sha256": "a6e5cd31e827dd8d41e4e183c5f20606e91e830aff9b6da305efda4067ac0492",
+      "bytes": 97370,
+      "sha256": "c0b7273d1d1a4aa1e83c7afc329b014f4397bc4308deffa4737356e46d7054d2",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
     {
       "path": "style.css",
       "status": 200,
-      "bytes": 50781,
-      "sha256": "955b0632a9b3e42b2f9230f96950c4c5d0f5ee6e4fd63aa7d68bb7b26f3d0727",
+      "bytes": 52785,
+      "sha256": "7e7cb0fc967419c86f232b5e90adfecae319dcad4940aea9b9af756cac1c9f46",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
     {
       "path": "ui-data.js",
       "status": 200,
-      "bytes": 10224,
-      "sha256": "9be4f17c2a9eed94ffa0d9569c265dcf9fa7f2ad39f4ce3478b1559212379f4c",
+      "bytes": 10787,
+      "sha256": "8bcccb649c690262df70bb52d898e2c51d5201dfdadda7888741b6698d4ef01a",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
     {
       "path": "drive-view.js",
       "status": 200,
-      "bytes": 28987,
-      "sha256": "0c4bbfdfc13c4334900f1ab70353b5bffeb9cb574594d05aa99479a353ea29f0",
+      "bytes": 30155,
+      "sha256": "f5ebc8c429d7e0fccdcc084a6a24fe262d242bb70398b019048a36b4cfe73d6f",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -79,8 +79,8 @@
     {
       "path": "process-data.json",
       "status": 200,
-      "bytes": 77867,
-      "sha256": "6190338bce26bf4b09a2a843210fbbddc8e502626e638106596a60ae1f200dc1",
+      "bytes": 79878,
+      "sha256": "e4ac4d588d73f2dd56ba8dd0b640edf90e0dbcc4bf843d41cd27c3c5bb0b11db",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -111,8 +111,8 @@
     {
       "path": "model-rendering.js",
       "status": 200,
-      "bytes": 8435,
-      "sha256": "8b42f6e604b44e852843f8bfa8d20da646c953b99b3237c234b68a5aeb3d6190",
+      "bytes": 8636,
+      "sha256": "cdaef01fee8caf26e999404291c9830554d76e5ddc7b18c4f30a72e62509447b",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -127,8 +127,8 @@
     {
       "path": "station-motion.js",
       "status": 200,
-      "bytes": 3847,
-      "sha256": "a98c2c510f7b82d6ebc4224241236ec3af15fb62c15b9c3fba7a745b9aa5a440",
+      "bytes": 7962,
+      "sha256": "3116bebd3a9998ddde8557b85724f75a8f32e75c5de0e4ae6084629e5ac88bba",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -143,24 +143,32 @@
     {
       "path": "assets/process-route.svg",
       "status": 200,
-      "bytes": 20603,
-      "sha256": "f9ce1ae2ec53b461d77b3d0348a7d2998d56cc4c4aa40951c212eef13a906ac0",
+      "bytes": 21825,
+      "sha256": "b22270857d49d8e0ce5a7e7a25d84d9a78475293bc2890a0b6bab93df59a86ed",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
     {
       "path": "motor-applications.html",
       "status": 200,
-      "bytes": 694286,
-      "sha256": "3e720bdbae207b116b7b752941dc814e098d6b5b1820950f8d60540342a4d359",
+      "bytes": 723201,
+      "sha256": "bd2bb63eb98cc8c7ffa936f8e28bd09cb5870ecfe875655a4e7a98102e3911bf",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
     {
       "path": "motor-applications.json",
       "status": 200,
-      "bytes": 439414,
-      "sha256": "dbe7dda874ade7b5dedb15279bc49cc4094c84514725497510f7f99458f6f624",
+      "bytes": 456759,
+      "sha256": "56f13d83a2090a9c7af606bf44a140a28b3a20b7b38318ea361a0772a74fbfb8",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "jacquard-motion.js",
+      "status": 200,
+      "bytes": 944,
+      "sha256": "13487853f9b142d4530c010fee0db9f0a0b97bd8fee69716f82b50ffe1d440d3",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -437,6 +445,22 @@
       "cacheControl": "no-store, max-age=0"
     },
     {
+      "path": "assets/variants/jiabao_nkc_2880_servo.glb",
+      "status": 200,
+      "bytes": 23118456,
+      "sha256": "d9c52bed4c16160cc34a1178cb2c58deed166b339183766bdde21d547eef7646",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/jiabao_nkc_2880_servo.json",
+      "status": 200,
+      "bytes": 338312,
+      "sha256": "7133ff4a60f593c6b98ec23db9deba0d219ed76d72ad26dfc039adc15919e646",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
       "path": "assets/variants/jingwei_jwf1217.glb",
       "status": 200,
       "bytes": 2227416,
@@ -705,6 +729,22 @@
       "status": 200,
       "bytes": 141220,
       "sha256": "800bc530641b67907c2755ca595701dc73b10612c465ba140f2fc4cdb66daebc",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/umutech_wmz1024l.glb",
+      "status": 200,
+      "bytes": 10972980,
+      "sha256": "cfdccd79acd8d0e919f83a88ea456269a3f882c3b9e98d6666b90d0f3ff32716",
+      "diskBytesMatch": true,
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/umutech_wmz1024l.json",
+      "status": 200,
+      "bytes": 335503,
+      "sha256": "ee04ce2d75364fb86ddb6148d855a4f2515af5164075e3ffbd253f722c90a640",
       "diskBytesMatch": true,
       "cacheControl": "no-store, max-age=0"
     },
@@ -1051,6 +1091,16 @@
       "cacheControl": "no-store, max-age=0"
     },
     {
+      "path": "assets/variants/jiabao_nkc_2880_servo.glb",
+      "fingerprint": "d9c52bed4c16160c",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/variants/jiabao_nkc_2880_servo.glb",
+      "fingerprint": "0000000000000000",
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
       "path": "assets/variants/jingwei_jwf1217.glb",
       "fingerprint": "662b647aeb6443cb",
       "cacheControl": "public, max-age=31536000, immutable"
@@ -1217,6 +1267,16 @@
     },
     {
       "path": "assets/variants/toyota_rx300e.glb",
+      "fingerprint": "0000000000000000",
+      "cacheControl": "no-store, max-age=0"
+    },
+    {
+      "path": "assets/variants/umutech_wmz1024l.glb",
+      "fingerprint": "cfdccd79acd8d0e9",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/variants/umutech_wmz1024l.glb",
       "fingerprint": "0000000000000000",
       "cacheControl": "no-store, max-age=0"
     },

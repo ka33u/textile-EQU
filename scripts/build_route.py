@@ -3,7 +3,7 @@ from html import escape
 from pathlib import Path
 
 out=Path(__file__).resolve().parents[1]/'dist/assets/process-route.svg'
-height=1640
+height=1720
 parts=[f'''<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="{height}" viewBox="0 0 1440 {height}" role="img" aria-labelledby="title desc">
 <title id="title">纺织装备工艺路线与驱动工位</title><desc id="desc">棉纺、机织、染整及各条品种分支，设备框可打开本机传动模型。</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1L6 4L1 7" fill="none" stroke="#bc663e" stroke-width="1.5"/></marker></defs>
@@ -44,13 +44,14 @@ section(784,'经纱准备与机织')
 row(848,'经纱通道',[('warping','整经','筒纱形成经轴'),('sizing','浆纱','按品种上浆'),('drawing_in','穿综穿筘','建立经纱路径'),('weaving','机织','经、纬交织')])
 row(928,'沿用穿法换轴',[(None,'新旧经片','织机换经轴'),('warp_tying','自动结经','逐根对应打结'),('weaving','机织','接续生产')])
 row(1008,'纬纱通道',[(None,'适用筒子纱','按织机要求备纬'),('weaving','机织','供纬与引纬')])
+row(1088,'提花织机配套',[(None,'花纹指令','每纬选择经纱'),('jacquard','电子提花机','机械联动或伺服直驱'),('weaving','同步织造','梭口形成后引纬')])
 
-section(1104,'连续染整与成品检验')
-row(1167,'前处理选配',[('singeing','烧毛','布面毛羽处理'),('pretreatment','湿前处理','退浆、煮练、漂白'),('mercerizing','丝光','按品种进行碱处理')])
-row(1247,'冷轧堆染色',[('dyeing','冷轧堆','浸轧及堆置固色'),('washing_range','平幅水洗／皂洗','染后独立水洗'),('stenter','拉幅整理','干燥及幅宽控制')])
-row(1327,'布面整理选配',[('stenter','拉幅整理','按材料选择热定型'),('calender','轧光','调节布面光泽'),('inspection','织物疵点检测','成品检测与复核')])
-row(1407,'尺寸稳定整理',[('stenter','拉幅整理','准备待预缩布'),('sanforizing','橡毯预缩','经向压缩与稳定'),('inspection','织物疵点检测','成品检测与复核')])
-text(44,1515,'烧毛、丝光、轧光和预缩均按织物及产品要求选用。前处理、染色和后整理的具体组合见各设备工艺说明。','note')
-text(44,1560,'三维页面可查询厂家型号、选定配置、电机及执行机构的资料来源。','note')
+section(1184,'连续染整与成品检验')
+row(1247,'前处理选配',[('singeing','烧毛','布面毛羽处理'),('pretreatment','湿前处理','退浆、煮练、漂白'),('mercerizing','丝光','按品种进行碱处理')])
+row(1327,'冷轧堆染色',[('dyeing','冷轧堆','浸轧及堆置固色'),('washing_range','平幅水洗／皂洗','染后独立水洗'),('stenter','拉幅整理','干燥及幅宽控制')])
+row(1407,'布面整理选配',[('stenter','拉幅整理','按材料选择热定型'),('calender','轧光','调节布面光泽'),('inspection','织物疵点检测','成品检测与复核')])
+row(1487,'尺寸稳定整理',[('stenter','拉幅整理','准备待预缩布'),('sanforizing','橡毯预缩','经向压缩与稳定'),('inspection','织物疵点检测','成品检测与复核')])
+text(44,1595,'烧毛、丝光、轧光和预缩均按织物及产品要求选用。前处理、染色和后整理的具体组合见各设备工艺说明。','note')
+text(44,1640,'三维页面可查询厂家型号、选定配置、电机及执行机构的资料来源。','note')
 parts.append('</svg>')
 out.write_text('\n'.join(parts),encoding='utf-8')

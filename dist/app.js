@@ -1,19 +1,20 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { fallbackData, equipmentNames, branchConnections } from './ui-data.js?v=20261119-stations';
+import { fallbackData, equipmentNames, branchConnections } from './ui-data.js?v=20261126-jacquard';
 import { fitPerspectiveBounds } from './camera-fit.js?v=20261118-v6-motion';
 import { normalizeImportedModel, worldModelBounds } from './scene-geometry.js?v=20261118-render';
 
-import { DriveView, driveObjectContext, driveRoutePoints, exteriorDriveDirection, scopeDriveRoute } from './drive-view.js?v=20261120-models';
+import { DriveView, driveObjectContext, driveRoutePoints, exteriorDriveDirection, scopeDriveRoute } from './drive-view.js?v=20261126-jacquard';
 import { TexturingMotion, TEXTURING_PHASES } from './texturing-motion.js?v=20261119-stations';
-import { ModelMaterials, ModelBatches, PICK_LAYER } from './model-rendering.js?v=20261118-render';
+import { ModelMaterials, ModelBatches, PICK_LAYER } from './model-rendering.js?v=20261126-jacquard';
 
 import { RotorMotion } from './rotor-motion.js?v=20261118-rotor';
-import { StationMotion } from './station-motion.js?v=20261125-frames';
+import { StationMotion } from './station-motion.js?v=20261126-jacquard';
+import { PICKS, warpOnTop } from './jacquard-motion.js';
 
 import { StationYarn } from './station-yarn.js?v=20261120-models';
-import { ModelPicker, machineHash, parseMachineHash } from './model-library.js?v=20261120-models';
+import { ModelPicker, machineHash, parseMachineHash } from './model-library.js?v=20261126-jacquard';
 
 const ASSET_VERSION = '20261118-v6-motion';
 const $ = (id) => document.getElementById(id);
@@ -28,6 +29,7 @@ const recentModels=new Map();
 let driveView, driveHighlights = new Set();
 let rotorMotion=null;
 let stationMotion=null,stationYarn=null;
+let comparisonPhase=0;
 let texturingMotion = null, playbackTime = 0, lastMotionReadout = -Infinity;
 const texturing = { mode:'process', speed:1, yarnMode:'single', side:'A', position:1, motorId:null, focusYarn:false };
 let yarnFocusObjects=new Set();
@@ -64,7 +66,7 @@ const picker = new ModelPicker(choice=>selectMachine(choice.stageId, choice.id==
 });
 async function getModelLibrary(){
   try{
-    const response=await fetch('./model-variants.json?v=20261125-frames',{cache:'no-store'});
+    const response=await fetch('./model-variants.json?v=20261126-jacquard',{cache:'no-store'});
     if(!response.ok)throw new Error('Model catalog HTTP '+response.status);
     const library=await response.json();
     if(!Array.isArray(library.models)||!Array.isArray(library.makers)||!library.models.length)throw new Error('Invalid model catalog');
@@ -131,7 +133,8 @@ function equipmentDisplay(){
   if(state.variant){
     const choice=selectedVariant();
     const name=choice?.equipment||stage().name;
-    const title=choice&&!name.toLowerCase().includes(choice.model.toLowerCase())?choice.model+' · '+name:name;
+    const modelName=choice?.model.split(/[（(]/,1)[0].trim().toLowerCase();
+    const title=modelName&&!name.toLowerCase().includes(modelName)?choice.model+' · '+name:name;
     return {title,subtitle:choice?[choice.makerLabel,choice.model,choice.scope==='station'?'公开工位模型':''].filter(Boolean).join(' · '):'正在核对机型'};
   }
   const metadata=state.loadedIdentity?.id===modelID()?state.loadedIdentity.metadata:null;
@@ -247,6 +250,7 @@ function renderRouteContext(item){
   else if(item.id==='winding'){description='生产股线时，单纱筒子先经过并纱，再进入倍捻。';links=[{id:'assembly_winding',label:'并纱机'},{id:'twisting',label:'倍捻机'}]}
   else if(item.id==='dyeing'){description='冷轧堆布卷堆置固色后，接独立平幅水洗／皂洗线。';links=[{id:'washing_range',label:'染后水洗'}]}
   else if(item.id==='drawing_in'){description='新品种可重新穿经。沿用原穿法换轴时也可结经接续。';links=[{id:'warp_tying',label:'换轴结经'}]}
+  else if(item.id==='weaving'){description='提花织物在织造时逐纬选针开口，可对照两种龙头的动力来源。';links=[{id:'jacquard',label:'电子提花机'}]}
   else if(item.id==='pretreatment'){description='按布面及染色要求组合烧毛、湿前处理与丝光。';links=[{id:'singeing',label:'烧毛'},{id:'mercerizing',label:'丝光'}]}
   else if(item.id==='stenter'){title='拉幅热定型 · 兼具烘干功能';description='全棉主要进行干燥、幅宽调整与适用整理；热塑性纤维可在相应工艺条件下热定型。二者作用不同，不将全棉烘干等同于热塑性热定型。'}
   $('route-context').classList.toggle('is-branch',!!branch);
@@ -341,8 +345,14 @@ function renderSources(){
   $('all-sources').innerHTML=sources.map(s=>sourceLink(s,true)).join('')||'<p>工序说明已随页面提供，完整来源将在资料文件载入后显示。</p>';
 }
 async function selectMachine(id,variant=null,{mode=state.mode,navigate=true}={}){
-  if(!state.data.stages.some(stage=>stage.id===id))return;
+  const target=state.data.stages.find(stage=>stage.id===id);
+  if(!target)return;
+  variant=variant||target.defaultModelId||null;
   const changed=state.current!==id||state.variant!==variant;
+  if(changed){
+    if(id!=='jacquard'||state.current!=='jacquard')comparisonPhase=0;
+    else if(stationMotion?.jacquard)comparisonPhase=stationMotion.pickPhase;
+  }
   if(!changed&&state.mode===mode&&state.loaded)return;
   state.current=id;state.variant=variant;state.mode=mode;
   if(changed){state.loaded=false;state.variantDetails=null;state.loadedIdentity=null}
@@ -403,7 +413,7 @@ function renderDrivePanel(){
     const declared=route.graph?.association==='explicit_motor_groups';
     let badge=route.motors.length?`${route.motors.length} 处`:'待核';
     if(declared&&route.motors.length)badge+=route.loadUnassigned?' · 负载待核':route.evidence.status==='public_confirmed'?' · 有据':' · 推定';
-    if(declared&&!route.motors.length)badge=route.actuation==='pneumatic'?'气动':'见说明';
+    if(declared&&!route.motors.length)badge=route.graph.kind==='control_signal'?'控制信号':route.actuation==='pneumatic'?'气动':'见说明';
     return `<button data-drive-route="${escapeHTML(route.id)}" class="${selected?.id===route.id?'active':''}" aria-pressed="${selected?.id===route.id}"><b>${String(route.index+1).padStart(2,'0')}</b><span>${escapeHTML(route.label)}<small>${escapeHTML(route.location)}</small></span><em>${badge}</em></button>`;
   }).join('')||`<p class="drive-empty">${state.loaded?'当前没有可用的路线标记':'设备载入后显示工位位置'}</p>${state.driveError?'<button id="retry-drive" class="inline-link">重试读取传动资料 ↻</button>':''}`;
   $$('#drive-route-list [data-drive-route]').forEach(button=>button.addEventListener('click',()=>selectDriveRoute(button.dataset.driveRoute)));
@@ -415,7 +425,7 @@ function renderDrivePanel(){
   const exact=selected?.graph?.association==='same_spinning_position';
   const declared=selected?.graph?.association==='explicit_motor_groups';
   if(declared&&!count){
-    $('drive-station-count').textContent=selected.actuation==='pneumatic'?'气动工位 · 可定位机构':'机构位置与动力说明见工位详情';
+    $('drive-station-count').textContent=selected.graph.kind==='control_signal'?'电子控制 · 可定位信号相关部件':selected.actuation==='pneumatic'?'气动工位 · 可定位机构':'机构位置与动力说明见工位详情';
   }
   $('rotor-station-label').hidden=!(exact||declared&&count>1);
   if(exact||declared&&count>1){
@@ -456,7 +466,7 @@ function spindleNumber(data){
 }
 function stationOrder(node){
   const data=node.userData;
-  return spindleNumber(data)??data.stenterFanChamberIndex??data.heatedChamberIndex;
+  return spindleNumber(data)??data.jacquardEndIndex??data.stenterFanChamberIndex??data.heatedChamberIndex;
 }
 function orderedStations(objects){
   if(objects.length>1&&objects.every(node=>Number.isInteger(stationOrder(node))))
@@ -467,11 +477,16 @@ function orderedStations(objects){
 function renderStationDrive(selected){
   const detail=$('drive-route-detail'),motor=selected.motors[selected.motorIndex];
   const scopes=motor?driveView.selectedMotorRoutes():[selected];
-  const objects=[],rows=[],status={public_confirmed:'厂家公开驱动功能',functional_inference:'工位动力按功能推定',not_modeled:'执行机构与动力边界'};
+  const objects=[],endGroups=[],rows=[],status={public_confirmed:'厂家公开驱动功能',functional_inference:'工位动力按功能推定',not_modeled:'执行机构与动力边界'};
   for(const scope of scopes){
     const sections=scope.steps.filter(step=>step.role!=='motor'&&step.objects.length);
     const controls=sections.map(step=>{
       const mechanisms=orderedStations(step.objects);
+      if(mechanisms.length>4&&mechanisms.every(node=>Number.isInteger(node.userData.jacquardEndIndex))){
+        const group=new Map(mechanisms.map(node=>[node.userData.jacquardEndIndex,node]));
+        const id=endGroups.push(group)-1,first=mechanisms[0].userData.jacquardEndIndex,last=mechanisms.at(-1).userData.jacquardEndIndex;
+        return '<li><label>'+escapeHTML(step.label)+' · '+group.size+' 处<input aria-label="控制位编号" type="number" min="'+first+'" max="'+last+'" step="1" value="'+first+'"></label><button type="button" data-focus-end="'+id+'">定位控制位</button></li>';
+      }
       const options=mechanisms.map((node,i)=>{
         const id=objects.push(node)-1;
         const label=node.userData.label||step.label;
@@ -489,17 +504,31 @@ function renderStationDrive(selected){
         '</select></label><button type="button" data-focus-station>定位所选机构</button></li>';
     }).join('');
     rows.push('<section class="drive-route-purpose station-evidence"><strong>'+escapeHTML(scope.label)+'</strong>'+
+      (scope.graph.kind==='control_signal'?'<p>蓝绿色连线表示信号流向。同步运行时，两组提刀的扭矩来自该机型的主传动。</p>':'')+
+      (scope.graph.conditionalAlternatives?'<p>'+escapeHTML(scope.graph.note)+'</p>':'')+
       (scope.operation==='maintenance'?'<p>停产维护工位，单独演示。</p>':'')+
       (scope.operation==='doffing'?'<p>落纱换管周期。选择本工位可单独查看动作。</p>':'')+
       (scope.operation==='alternate_output'?'<p>整机布路采用摆布出布。选择此路线可单独运行卷装出布机构。</p>':'')+'<dl>'+
-      '<dt>安装工位</dt><dd>'+escapeHTML(scope.motorLabels?.[motor?.userData.driveAnchorId]||scope.location)+'</dd><dt>电机与动力源</dt><dd>'+escapeHTML(scope.electric)+'</dd>'+
-      '<dt>带动机构</dt><dd>'+escapeHTML(scope.role)+'</dd></dl>'+
-      '<small>'+(scope.loadUnassigned?'厂家照片可辨认电机外观':status[scope.evidence.status])+'</small><div class="station-sources">'+scope.evidence.sources.map(s=>sourceLink(s)).join('')+'</div>'+
+      '<dt>安装工位</dt><dd>'+escapeHTML(scope.motorLabels?.[motor?.userData.driveAnchorId]||scope.location)+'</dd><dt>'+(scope.graph.kind==='control_signal'?'信号来源':'电机与动力源')+'</dt><dd>'+escapeHTML(scope.electric)+'</dd>'+
+      '<dt>'+(scope.graph.kind==='control_signal'?'控制作用':'带动机构')+'</dt><dd>'+escapeHTML(scope.role)+'</dd></dl>'+
+      '<small>'+(scope.graph.kind==='control_signal'?'电子控制路径':scope.loadUnassigned?'厂家照片可辨认电机外观':status[scope.evidence.status])+'</small><div class="station-sources">'+scope.evidence.sources.map(s=>sourceLink(s)).join('')+'</div>'+
       '<ul class="station-loads">'+controls+'</ul></section>');
   }
   detail.innerHTML=rows.join('');
   detail.querySelectorAll('[data-station-object]').forEach(b=>b.addEventListener('click',()=>focusDriveObject(objects[Number(b.dataset.stationObject)])));
   detail.querySelectorAll('[data-focus-station]').forEach(b=>b.addEventListener('click',()=>focusDriveObject(objects[Number(b.parentElement.querySelector('select').value)])));
+  detail.querySelectorAll('[data-focus-end]').forEach(button=>{
+    const input=button.parentElement.querySelector('input'),group=endGroups[Number(button.dataset.focusEnd)];
+    input.addEventListener('input',()=>input.setCustomValidity(''));
+    button.addEventListener('click',()=>{
+      const node=group.get(input.valueAsNumber);
+      input.setCustomValidity(node?'':'请输入本工位包含的控制位编号。');
+      if(input.reportValidity()){
+        $('jacquard-end').value=String(input.valueAsNumber);$('jacquard-all-ends').checked=false;
+        traceWorkingEnd(true);
+      }
+    });
+  });
 }
 
 function selectDriveRoute(id,index){
@@ -545,6 +574,68 @@ function cycleDriveStation(direction){
   const route=driveView?.selectedRoute();
   if(route?.motors.length){if(!state.autoFit)focusDriveObject(route.motors[route.motorIndex]);else selectPart(route.motors[route.motorIndex])}
 }
+
+const pickButtons=Array.from({length:PICKS},(_,pick)=>{
+  const button=document.createElement('button');
+  const lifted=[];
+  button.type='button';
+  for(let end=1;end<=PICKS;end++){
+    const cell=document.createElement('span');
+    if(warpOnTop(end,pick)){cell.className='raised';lifted.push(end)}
+    cell.setAttribute('aria-hidden','true');button.append(cell);
+  }
+  button.setAttribute('aria-label','查看第 '+(pick+1)+' 纬，第 '+lifted.join('、')+' 经在上');
+  button.addEventListener('click',()=>inspectPick(pick));
+  return button;
+});
+$('jacquard-pattern').replaceChildren(...pickButtons);
+function renderPick(){
+  const {pick,angle}=stationMotion.frame;
+  const readout=$('jacquard-readout'),degrees=Math.floor(angle/10)*10;
+  const text='第 '+(pick+1)+' / 4 纬 · 示意主轴角 '+degrees+'°';
+  if(readout.textContent!==text)readout.textContent=text;
+  if(readout.dataset.pick!==String(pick)){
+    readout.dataset.pick=String(pick);
+    pickButtons.forEach((button,index)=>button.setAttribute('aria-pressed',String(index===pick)));
+  }
+}
+function showJacquard(){
+  const mechanical=stationMotion.jacquard==='loom_mechanical';
+  $('jacquard-panel').hidden=false;
+  $('mechanical-legend').hidden=true;$('jacquard-legend').hidden=false;
+  $('jacquard-trace').hidden=false;
+  $('jacquard-end').max=String(stationMotion.entries.filter(entry=>entry.kind==='jacquard').length);
+  $('jacquard-end').value='1';$('jacquard-all-ends').checked=false;driveView.traceEnd(1);
+  $('jacquard-drive').textContent=mechanical?'织机主轴 → 竖轴与换向齿轮箱 → 龙头提刀':'龙头伺服 → 凸轮箱 → 双摆臂与提刀';
+  $('jacquard-compare').textContent=mechanical?'切换至伺服直驱机型 ↗':'切换至机械联动机型 ↗';
+  renderPick();
+}
+function traceWorkingEnd(focus=false){
+  const input=$('jacquard-end');
+  if(!stationMotion?.jacquard||!input.reportValidity())return;
+  const index=input.valueAsNumber;
+  driveView.traceEnd($('jacquard-all-ends').checked?null:index);
+  if(focus){
+    const end=stationMotion.entries.find(entry=>entry.node.userData.jacquardEndIndex===index)?.node;
+    if(end)focusDriveObject(end);
+  }
+  invalidateFrame();
+}
+$('jacquard-end').addEventListener('change',()=>traceWorkingEnd());
+$('jacquard-all-ends').addEventListener('change',()=>traceWorkingEnd());
+$('jacquard-focus-end').addEventListener('click',()=>traceWorkingEnd(true));
+function inspectPick(pick){
+  if(!stationMotion?.jacquard)return;
+  setPlaying(false);
+  if(driveView.selectedRoute())selectDriveRoute(null);
+  stationMotion.setPick(pick);renderPick();
+  batchTransformsDirty=true;driveView.markDirty();renderer.shadowMap.needsUpdate=true;invalidateFrame();
+}
+$('jacquard-next').addEventListener('click',()=>{if(stationMotion?.jacquard)inspectPick(Math.floor(stationMotion.pickPhase)+1)});
+$('jacquard-compare').addEventListener('click',()=>{
+  const other=picker.forStage().find(model=>model.id!==modelID());
+  if(other)selectMachine(other.stageId,other.id);
+});
 
 function setPlaying(playing){
   if(!state.loaded)return;
@@ -802,6 +893,8 @@ function prepareBatches(){
   batchTransformsDirty=false;lastBatchTime=playbackTime;
 }
 function retireModel(){
+  $('jacquard-panel').hidden=true;$('jacquard-trace').hidden=true;
+  $('mechanical-legend').hidden=false;$('jacquard-legend').hidden=true;
   stationYarn?.dispose();stationYarn=null;$('station-yarn-panel').hidden=true;
   rotorMotion?.dispose();rotorMotion=null;stationMotion?.dispose();stationMotion=null;
   modelBatches?.dispose();modelBatches=null;
@@ -926,6 +1019,7 @@ async function loadModel(){
     if(loadedID==='rotor_spinning')rotorMotion=new RotorMotion(modelRoot);
     if(record.metadata.stationDriveModel){
       stationMotion=new StationMotion(modelRoot);stationMotion.setRoutes(driveView.routes);$('play-toggle').disabled=!stationMotion.entries.length;
+      if(stationMotion.jacquard){stationMotion.setPick(comparisonPhase);showJacquard()}
     }
     syncDriveMode();prepareBatches();
     renderDetails();
@@ -955,6 +1049,7 @@ function semanticPartKey(object){
   if(Number.isInteger(object.userData.spindleIndex))return '旋转锭子与纱管';
   if(Number.isInteger(object.userData.rovingFlyerIndex))return '粗纱锭翼';
   if(Number.isInteger(object.userData.rovingBobbinIndex))return '粗纱筒管与卷装';
+  if(Number.isInteger(object.userData.jacquardEndIndex))return '提花控制位与工作通丝';
   if(Number.isInteger(object.userData.positionIndex)&&/^(?:完整)?环锭工位\s*\d/.test(label))return '环锭纺纱工位';
   if(object.userData.semanticLabel)return label;
   if(object.userData.group==='material'&&/^shed_warp_\d+(?:\.\d+)?$/.test(object.name))return '经纱';
@@ -973,7 +1068,7 @@ function applyMaterials(){
   const rotorFocus=Boolean((rotorMotion||stationMotion)&&state.mode==='drive'&&driveView.selectedRoute());
   const motorTint=rotorFocus||Boolean(texturingMotion&&texturing.mode==='motor');
   const changed=activeRecord.materials.apply({
-    wire:state.wire,xray:state.xray,motorTint,dimMotor:motorTint&&state.mode==='drive',
+    wire:state.wire,xray:state.xray,motorTint,signalTint:driveView?.selectedRoute()?.graph?.kind==='control_signal',dimMotor:motorTint&&state.mode==='drive',
     dimYarn:texturingMotion&&texturing.mode==='process'&&texturing.focusYarn,selected:selectedObject,
     highlighted:driveHighlights,yarns:yarnFocusObjects,shells:activeRecord.shells
   });
@@ -1068,6 +1163,8 @@ function setView(view){
   if(stationMotion){
     const size=activeRecord?.rawBounds?.getSize(new THREE.Vector3());
     directions.perspective=size&&size.x>3*Math.max(size.y,size.z)?[.19,.20,1]:[.45,.35,1];
+    if(stationMotion.jacquard==='loom_mechanical')directions.perspective=[-.72,.28,1];
+    if(stationMotion.jacquard==='independent_servo')directions.perspective=[.72,.28,1];
   }
   setAutoFit(true);
   fitModelView(new THREE.Vector3(...(directions[view]||directions.perspective)));
@@ -1109,6 +1206,7 @@ function animate(now=performance.now()){
     // shadow pass cached instead of drawing all 17k equipment meshes twice per frame.
     if(!texturingMotion&&!rotorMotion&&!stationMotion)renderer.shadowMap.needsUpdate=true;
   }
+  if(stationMotion?.jacquard&&needsRender)renderPick();
   if(stationYarn&&needsRender)stationYarn.update(state.playing?delta*motionSpeed:0);
   if(texturingMotion&&needsRender){texturingMotion.update(playbackTime,state.playing?delta*motionSpeed*texturing.speed:0);renderTexturingReadout()}
   if(modelBatches&&needsRender&&(batchTransformsDirty||lastBatchTime!==playbackTime)){

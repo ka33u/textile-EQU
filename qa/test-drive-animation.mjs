@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {readDefaultDrives} from './catalog-defaults.mjs';
 import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
 import {pathToFileURL} from 'node:url';
@@ -133,8 +134,8 @@ view.clear();assert.equal(view.markers.length,0);assert.equal(view.branchBatches
 // Preserve the equipment catalog contract, including old three-argument updates,
 // unknown motors, independently clickable repeated stations and complete graphs.
 let legacyModels=0,legacyBranches=0;
-for(const item of data.items){
-  const modelBytes=await fs.readFile(`dist/assets/models/${item.id}.glb`);
+for(const {item,file} of await readDefaultDrives()){
+  const modelBytes=await fs.readFile(file);
   const model=await new GLTFLoader().parseAsync(modelBytes.buffer.slice(modelBytes.byteOffset,modelBytes.byteOffset+modelBytes.byteLength),'');
   model.scene.updateMatrixWorld(true);
   const legacyView=new DriveView(new THREE.Scene(),new Element(),()=>{});legacyView.setModel(model.scene,item);legacyView.setVisible(true);legacyView.update(camera,800,800);

@@ -1,4 +1,5 @@
 import {parseMachineHash} from '../dist/model-library.js';
+import {readDefaultDrives} from './catalog-defaults.mjs';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -10,10 +11,11 @@ const THREE=await import('../dist/vendor/three.module.js');
 const {GLTFLoader}=await import('../dist/vendor/addons/loaders/GLTFLoader.js');
 const {resolveDriveRoutes,driveRoutePoints,buildDriveBranches,exteriorDriveDirection,DriveView}=await import('../dist/drive-view.js');
 const {normalizeImportedModel,worldModelBounds}=await import('../dist/scene-geometry.js');
-const data=JSON.parse(await fs.readFile('dist/drive-chains.json','utf8'));
+const defaults=await readDefaultDrives();
+const data={items:defaults.map(model=>model.item)};
 const provenance=JSON.parse(await fs.readFile('dist/equipment-provenance.json','utf8'));
 const processData=JSON.parse(await fs.readFile('dist/process-data.json','utf8'));
-assert.deepEqual(new Set(data.items.map(item=>item.id)),new Set(processData.stages.map(item=>item.id)),'Every catalog equipment has its own drive record');
+assert.deepEqual(new Set(defaults.map(item=>item.stageId)),new Set(processData.stages.map(item=>item.id)),'Every catalog equipment has its own drive record');
 const report={testedAt:new Date().toISOString(),assetVersion:provenance.assetVersion,modelCases:[],routeCases:0,stepCases:0,emptySteps:0,motorStations:0,finitePathPositions:0,branchEdges:0,unmodeledEdges:0,regressions:[],failures:[]};
 class Element {
  constructor(){this.children=[];this.style={};this.dataset={};this.attributes={};this.events={};this.hidden=false;this.classList={add:()=>{},toggle:()=>{}}}
@@ -25,9 +27,9 @@ class Element {
 globalThis.document={createElement:()=>new Element(),createElementNS:()=>new Element()};
 const {fitPerspectiveBounds}=await import('../dist/camera-fit.js');
 const loader=new GLTFLoader();
-for(const item of data.items){
- const bytes=await fs.readFile(`dist/assets/models/${item.id}.glb`),sha256=createHash('sha256').update(bytes).digest('hex');
- assert.equal(sha256,provenance.assets[item.id].sha256,item.id);
+for(const {item,file,sha256:expectedHash} of defaults){
+ const bytes=await fs.readFile(file),sha256=createHash('sha256').update(bytes).digest('hex');
+ assert.equal(sha256,expectedHash,item.id);
  const gltf=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
  const parent=new THREE.Group();normalizeImportedModel(gltf.scene,parent);parent.updateMatrixWorld(true);
  const routes=resolveDriveRoutes(gltf.scene,item.routes),allMotors=[];gltf.scene.traverse(node=>{if(node.userData.driveRole==='motor')allMotors.push(node)});
@@ -73,7 +75,9 @@ for(const item of data.items){
   assert.ok(button.attributes['aria-label'].includes(`${index+1}/${route.motors.length}`));
   button.events.click();assert.equal(clicked.id,route.id);assert.equal(clicked.index,index);
  }
- for(const marker of view.markers.filter(marker=>!marker.route.motors.length))assert.equal(marker.button.hidden,true,'Unknown motors have no invented spatial label');
+ for(const marker of view.markers.filter(marker=>!marker.route.motors.length)){
+   assert.equal(marker.button.hidden,marker.route.graph?.kind!=='control_signal','Only explicit signals have a nonmotor control label');
+ }
  if(item.id==='sizing')assert.equal(view.stationDots.length,12);
  if(item.id==='winding')assert.equal(view.stationDots.length,96);
  view.clear();assert.equal(view.stationDots.length,0);

@@ -8,18 +8,19 @@ function hasMovingCenter(object){
   let result=false;
   for(let node=object;node;node=node.parent){
     const motion=node.userData.stationMotion;
-    if(motion&&(motion.startsWith('translate:')||motion.startsWith('oscillate:'))){result=true;break}
+    if(motion&&/^(translate|oscillate|jacquard|jacquardKnife):/.test(motion)){result=true;break}
   }
   movingCenters.set(object,result);return result;
 }
-const centerOf=(object)=>{
+const centerInto=(object,target)=>{
   if(!localCenters.has(object)){
     object.updateWorldMatrix(true,true);
     const bounds=new THREE.Box3().setFromObject(object);
     localCenters.set(object,bounds.isEmpty()?new THREE.Vector3():object.worldToLocal(bounds.getCenter(new THREE.Vector3())));
   }
-  return localCenters.get(object).clone().applyMatrix4(object.matrixWorld);
+  return target.copy(localCenters.get(object)).applyMatrix4(object.matrixWorld);
 };
+const centerOf=object=>centerInto(object,new THREE.Vector3());
 
 const motorKey=(motor)=>String(motor?.userData.driveAnchorId||motor?.name||'');
 const sameMotor=(a,b)=>Boolean(a&&b&&(a===b||(motorKey(a)&&motorKey(a)===motorKey(b))));
@@ -164,15 +165,15 @@ export function driveRoutePoints(route){
 function pulseMaterial(settings){
   return new THREE.ShaderMaterial({
     transparent:true,depthTest:false,depthWrite:false,toneMapped:false,
-    uniforms:{color:{value:new THREE.Color(settings.color)},opacity:{value:settings.opacity},elapsed:{value:0},pulseEnabled:{value:0},pulseStrength:{value:.4}},
+    uniforms:{color:{value:new THREE.Color(settings.color)},pulseColor:{value:new THREE.Color(settings.color===0x197e80?0x7ad6cd:0xffa13d)},opacity:{value:settings.opacity},elapsed:{value:0},pulseEnabled:{value:0},pulseStrength:{value:.4}},
     vertexShader:`attribute float routeProgress; varying float vProgress;
       void main(){vProgress=routeProgress;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
-    fragmentShader:`uniform vec3 color;uniform float opacity;uniform float elapsed;
+    fragmentShader:`uniform vec3 color;uniform vec3 pulseColor;uniform float opacity;uniform float elapsed;
       uniform float pulseEnabled;uniform float pulseStrength;varying float vProgress;
       void main(){
         float phase=fract(vProgress-elapsed*.48);
         float pulse=(1.0-smoothstep(.025,.12,abs(phase-.5)))*pulseEnabled;
-        gl_FragColor=vec4(mix(color,vec3(1.0,.63,.24),pulse*.85),min(1.0,opacity+pulse*pulseStrength));
+        gl_FragColor=vec4(mix(color,pulseColor,pulse*.85),min(1.0,opacity+pulse*pulseStrength));
         #include <colorspace_fragment>
       }`
   });
@@ -279,6 +280,7 @@ export class DriveView {
     this.leaders=document.createElementNS('http://www.w3.org/2000/svg','svg');this.leaders.classList.add('drive-leaders');this.leaders.setAttribute('aria-hidden','true');container.append(this.leaders);
   }
   clear(){
+    this.tracedEnd=null;
     const geometries=new Set(),materials=new Set();this.group.traverse(node=>{if(node.geometry)geometries.add(node.geometry);if(node.material)materials.add(node.material)});
     for(const child of this.group.children)if(child.isInstancedMesh)child.dispose();
     this.group.clear();geometries.forEach(item=>item.dispose());materials.forEach(item=>item.dispose());
@@ -287,12 +289,18 @@ export class DriveView {
   }
   setModel(root,data){
     this.clear();this.routes=resolveDriveRoutes(root,data?.routes||[]);this.activeId=null;
-    this.motorMarkers=data?.id==='texturing';
+    const signals=this.routes.filter(route=>route.graph?.kind==='control_signal');
+    this.hasSignals=signals.length>0;
+    this.motorMarkers=data?.id==='texturing'||signals.length>0;
     const markerEntries=this.motorMarkers?uniqueDriveMotors(this.routes):this.routes.map(route=>({route}));
-    markerEntries.forEach(({route,motor,index},ordinal)=>{
-      const button=document.createElement('button');button.type='button';button.className='drive-marker';button.textContent=motor?`M${ordinal+1}`:String(route.index+1).padStart(2,'0');
+    if(signals.length)markerEntries.push(...signals.map((route,signalIndex)=>({route,signalIndex})));
+    markerEntries.forEach(({route,motor,index,signalIndex},ordinal)=>{
+      const button=document.createElement('button');button.type='button';button.className='drive-marker';
+      button.textContent=motor?'M'+(ordinal+1):signalIndex!==undefined?'S'+(signalIndex+1):String(route.index+1).padStart(2,'0');
       const title=motor?`${button.textContent} · ${motor.userData.label||motor.name}`:`${route.label}${route.motors.length>1?` · 同类 ${route.motors.length} 处`:''}`;
-      button.setAttribute('aria-label',motor?title:`驱动工位 ${route.index+1}：${title}`);button.title=title;
+      const signal=route.graph?.kind==='control_signal';
+      if(signal)button.classList.add('signal');
+      button.setAttribute('aria-label',motor?title:(signal?'控制工位 ':'驱动工位 ')+(route.index+1)+' · '+title);button.title=title;
       if(!motor&&route.motors.length>1){const count=document.createElement('span');count.className='drive-marker-count';count.textContent=`×${route.motors.length}`;button.append(count)}
       button.addEventListener('click',()=>{
         if(motor)this.setActiveMotor(route.id,index);
@@ -315,7 +323,7 @@ export class DriveView {
         const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(edges.length*6),3));
         const progress=new Float32Array(edges.length*2);for(let i=0;i<edges.length;i++)progress[i*2+1]=1;
         geometry.setAttribute('routeProgress',new THREE.BufferAttribute(progress,1));
-        const settings={color:unmodeled?0xa38869:0xc96337,transparent:true,opacity:.6,depthTest:false,depthWrite:false};
+        const settings={color:route.graph?.kind==='control_signal'?0x197e80:unmodeled?0xa38869:0xc96337,transparent:true,opacity:.6,depthTest:false,depthWrite:false};
         const material=unmodeled?new THREE.LineDashedMaterial({...settings,dashSize:.025,gapSize:.018}):pulseMaterial(settings);
         const lines=new THREE.LineSegments(geometry,material);lines.renderOrder=20;lines.frustumCulled=false;this.group.add(lines);
         let heads=null;
@@ -338,13 +346,17 @@ export class DriveView {
   }
   moveStation(direction){const route=this.selectedRoute();if(!route?.motors.length)return;route.motorIndex=(route.motorIndex+direction+route.motors.length)%route.motors.length;if(this.activeMotor)this.activeMotor=route.motors[route.motorIndex];this.geometryDirty=true}
   markDirty(){this.geometryDirty=true}
+  traceEnd(index){
+    if(this.tracedEnd===index)return;
+    this.tracedEnd=index;this.geometryDirty=true;
+  }
   updateMovingEndpoints(){
     for(const {lines,heads,unmodeled,visibleEdges,movingEdges} of this.branchBatches){
       if(!lines.visible||!movingEdges?.length)continue;
       const {position,lineDistance}=lines.geometry.attributes;
       for(const i of movingEdges){
         const edge=visibleEdges[i],start=i*2;
-        const a=centerOf(edge.from),b=centerOf(edge.to);
+        const a=centerInto(edge.from,this.edgeStart),b=centerInto(edge.to,this.edgeEnd);
         position.setXYZ(start,a.x,a.y,a.z);position.setXYZ(start+1,b.x,b.y,b.z);
         if(heads){
           const direction=this.edgeDirection.subVectors(b,a).normalize();
@@ -390,7 +402,11 @@ export class DriveView {
     if(!this.visible)return;
     const layoutDirty=this.geometryDirty||width!==this.lastWidth||height!==this.lastHeight||!this.lastView.equals(camera.matrixWorld)||!this.lastProjection.equals(camera.projectionMatrix);
     if(this.geometryDirty){
-      for(const route of this.routes){route.points=driveRoutePoints(route);route.stationPoints=route.motors.map(centerOf);route.markerPoint=route.stationPoints[route.motorIndex]||null}
+      for(const route of this.routes){
+        route.points=driveRoutePoints(route);
+        route.stationPoints=route.motors.map(centerOf);
+        route.markerPoint=route.stationPoints[route.motorIndex]||(route.graph?.kind==='control_signal'?route.points.find(step=>step.object)?.point:null);
+      }
       const scopedRoutes=new Map(this.selectedMotorRoutes().map(route=>[route.id,route]));
       const selectedBranches=new Map();
       for(const [id,route] of scopedRoutes)selectedBranches.set(id,buildDriveBranches(route));
@@ -402,6 +418,8 @@ export class DriveView {
         const {route,lines,heads,unmodeled}=batch;
         const visible=this.visibleRouteIds.has(route.id);lines.visible=visible;if(heads)heads.visible=visible;if(!visible)continue;
         const edges=(this.activeId?selectedBranches.get(route.id):batch.edges).filter(edge=>edge.unmodeled===unmodeled).filter(edge=>{
+          const end=edge.to.userData.jacquardEndIndex??edge.to.userData.jacquardSelectorIndex;
+          if(end&&this.tracedEnd&&end!==this.tracedEnd)return false;
           // Shared motor/shaft paths belonging to two routes need one visible line.
           let targets=usedEdges.get(edge.from);if(!targets){targets=new Set();usedEdges.set(edge.from,targets)}
           const key=`${edge.to.uuid}:${unmodeled}`;if(targets.has(key))return false;targets.add(key);return true;
@@ -451,7 +469,9 @@ export class DriveView {
     }
     // Measure all visible labels before writing their positions to avoid repeated
     // forced layouts. The fallback also keeps headless tests deterministic.
-    const entries=projected.map(item=>({...item,width:item.marker.button.offsetWidth||36,height:item.marker.button.offsetHeight||32}));
+    const entries=projected.map(item=>({...item,
+      x:item.x+(this.hasSignals?(item.x<width/2?-36:36):0),
+      width:item.marker.button.offsetWidth||36,height:item.marker.button.offsetHeight||32}));
     const positions=layoutDriveMarkers(entries,width,height);
     for(let i=0;i<positions.length;i++){
       const {marker,x:left,y:top}=positions[i],{route,motor,index,button,line}=marker,{x,y}=projected[i];

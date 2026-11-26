@@ -14,6 +14,7 @@ const {GLTFLoader} = await import('../dist/vendor/addons/loaders/GLTFLoader.js')
 const {resolveDriveRoutes, scopeDriveRoute, buildDriveBranches} = await import('../dist/drive-view.js');
 const {StationYarn}=await import('../dist/station-yarn.js');
 const {StationMotion} = await import('../dist/station-motion.js');
+const {ModelBatches} = await import('../dist/model-rendering.js');
 const {normalizeImportedModel, worldModelBounds} = await import('../dist/scene-geometry.js');
 const {fitPerspectiveBounds, boundsCorners} = await import('../dist/camera-fit.js');
 const read = async file => JSON.parse(await fs.readFile(file, 'utf8'));
@@ -29,7 +30,12 @@ const added = catalog.models.filter(m => m.id !== m.stageId);
 const indexed = new Set(catalog.models.map(m => m.id));
 assert.equal(indexed.size, catalog.models.length);
 assert.deepEqual(new Set(added.map(m => m.id)), new Set(originals.map(r => r.id)));
-assert.deepEqual(new Set(catalog.models.filter(m => m.id === m.stageId).map(m => m.id)), new Set(stages.map(s => s.id)));
+assert.deepEqual(new Set(catalog.models.filter(m => m.id === m.stageId).map(m => m.id)), new Set(stages.filter(s=>!s.defaultModelId).map(s => s.id)));
+for(const stage of stages.filter(s=>s.defaultModelId)){
+  assert(catalog.models.some(m=>m.id===stage.defaultModelId&&m.stageId===stage.id));
+  assert.equal(parseMachineHash('#'+stage.id+'/drive',stages).variant,stage.defaultModelId);
+}
+assert.deepEqual(filterModels(catalog.models,'','jacquard').map(m=>m.id).sort(),['jiabao_nkc_2880_servo','umutech_wmz1024l']);
 const makers = new Set(added.map(m => m.makerKey));
 for (const key of ['jingwei','titan','yuejian','saurer','rieter','barmag']) assert(makers.has(key),key);
 assert(added.some(m => m.scope === 'station') && added.some(m => m.scope === 'machine'));
@@ -160,6 +166,89 @@ for (const machine of added) {
   assert.equal(mapped.size,machine.motors);assert.equal(identity.modeledMotorCount,mapped.size);
   assert.equal(routes.length,machine.routes);
   let frameFacts;
+  if(machine.stageId==='jacquard'){
+    const mechanical=key==='umutech_wmz1024l', count=mechanical?1024:2880;
+    assert.equal(identity.hookCount,count);
+    assert.equal(identity.jacquardDrive,mechanical?'loom_mechanical':'independent_servo');
+    const mainMotors=nodes.filter(n=>n.userData.driveRole==='motor'&&n.userData.motorInstallation===(mechanical?'loom':'head'));
+    assert.equal(mainMotors.length,1,key+' primary motor installation');
+    const mainId=mainMotors[0].userData.driveAnchorId;
+    const signalRoutes=routes.filter(r=>r.graph.kind==='control_signal');
+    assert(signalRoutes.some(r=>r.actuation==='electromagnetic'),key+' pattern selection');
+    if(!mechanical)assert(signalRoutes.some(r=>r.actuation==='electronic'),key+' loom synchronization');
+    for(const route of signalRoutes){
+      assert.equal(route.motors.length,0);assert.equal(route.steps[0].role,'control');assert(route.graph.links.length>0);
+      assert(route.steps.every(step=>step.objects.every(node=>!node.userData.jacquardEndIndex)),key+' selection signals carry no harness torque');
+    }
+    const ends=motion.entries.filter(e=>e.kind==='jacquard').sort((a,b)=>a.node.userData.jacquardEndIndex-b.node.userData.jacquardEndIndex);
+    assert.deepEqual(ends.map(e=>e.node.userData.jacquardEndIndex),Array.from({length:count},(_,i)=>i+1));
+    const banks=motion.entries.filter(e=>e.kind==='jacquardKnife');
+    assert.deepEqual(new Set(banks.map(e=>e.bank)),new Set([0,1]),key+' opposing knife banks');
+    const conditional=routes.find(r=>r.graph.conditionalAlternatives);
+    assert(conditional,key+' two possible lift paths');
+    const parents=new Map(),bankIds=new Map(banks.map(e=>[e.node.userData.driveAnchorId,e.bank]));
+    for(const [from,to] of conditional.graph.links){
+      if(!parents.has(to))parents.set(to,new Set());
+      parents.get(to).add(from);
+      assert(!(bankIds.has(from)&&bankIds.has(to)),key+' opposing banks cannot be in series');
+    }
+    const bankCache=new Map();
+    function supplyingBanks(id){
+      if(bankIds.has(id))return [bankIds.get(id)];
+      if(!bankCache.has(id))bankCache.set(id,[...new Set([...(parents.get(id)||[])].flatMap(supplyingBanks))].sort());
+      return bankCache.get(id);
+    }
+    const inputs=motion.entries.filter(e=>e.kind==='jacquardInput');assert(inputs.length>=2);
+    for(const e of ends){
+      assert(e.amplitude>0 && e.axis==='y',key+' working end travel');
+      assert.deepEqual(workingDrives.get(e.node),new Set([mainId]),key+' motor assignment '+e.node.userData.jacquardEndIndex);
+      assert.deepEqual(supplyingBanks(e.node.userData.driveAnchorId),[0,1],key+' both alternatives reach '+e.node.name);
+    }
+    // Independent lift plan: every end holds, rises or falls between the two open sheds.
+    const weave=[[1,1,0,0],[0,1,1,0],[0,0,1,1],[1,0,0,1]];
+    motion.select(null);
+    for(const phase of [0,.5,1,1.5,2,2.5,3,3.5,4]){
+      motion.setPick(phase);
+      const pick=Math.floor(phase)%4,f=phase%1;
+      for(const e of ends){
+        const i=(e.node.userData.jacquardEndIndex-1)%4;
+        const h=weave[pick][i]*(1-f)+weave[(pick+1)%4][i]*f;
+        assert(Math.abs(e.node.position.y-e.rest.y-e.amplitude*h)<1e-6,key+' twill lift '+e.node.name);
+      }
+      for(const e of banks){
+        const h=e.bank===pick%2?1-f:f;
+        assert(Math.abs(e.node.position.y-e.rest.y-e.amplitude*h)<1e-6,key+' knife phase');
+      }
+      for(const e of motion.joints.filter((_,i)=>i<6||i===motion.joints.length-1)){
+        const expected=[e.start,e.end].map(n=>n.getWorldPosition(new THREE.Vector3()));
+        const actual=[-1,1].map(sign=>{
+          const tip=new THREE.Vector3();tip[e.axis]=sign*e.length/(2*e.scale[e.axis]);
+          return e.node.localToWorld(tip);
+        });
+        assert(expected.every(point=>actual.some(tip=>point.distanceTo(tip)<1e-4)),key+' connected moving endpoints');
+      }
+    }
+    const paused=ends[0].node.position.clone();motion.update(0);assert(ends[0].node.position.equals(paused));
+    motion.setPick(0);
+    const shafts=inputs.map(e=>e.node.quaternion.clone()),casing=mainMotors[0].quaternion.clone();
+    motion.setPick(.25);
+    assert(inputs.every((e,i)=>shafts[i].angleTo(e.node.quaternion)>1e-3),key+' input shafts rotate');
+    assert(casing.angleTo(mainMotors[0].quaternion)<1e-6,key+' external motor casing stays fixed');
+    if(mechanical){
+      const chain=motion.entries.filter(e=>e.kind==='jacquardChain');assert(chain.length>4,key+' individual roller links');
+      const link=chain[0];motion.setPick(0);const start=link.node.position.clone();
+      motion.setPick(.25);assert(start.distanceTo(link.node.position)>.001,key+' chain moves');
+      motion.setPick(1/Math.abs(link.travel));assert(start.distanceTo(link.node.position)<1e-5,key+' chain closes');
+    }
+    const geometry=nodes.filter(n=>n.isMesh),renderScene=new THREE.Scene();
+    renderScene.add(container);
+    const batches=new ModelBatches(renderScene,scene,geometry,motion.managedNodes);
+    motion.setPick(2.5);batches.update();
+    const drawCalls=batches.batches.length+geometry.length-batches.members.length;
+    assert(drawCalls<geometry.length/4,key+' repeated harness geometry must be instanced');
+    batches.dispose();renderScene.remove(container);
+    frameFacts={controlPositions:count,primaryMotor:mainId,knifeBanks:2,signalRoutes:signalRoutes.length,verifiedWeavePhases:9,drawCalls};
+  }
   if(machine.stageId==='roving'){
     const count=identity.spindleCount;
     assert(Number.isInteger(count)&&count>0,key+' configured spindle count');

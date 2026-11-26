@@ -1,6 +1,6 @@
 {
   "title": "纺织设备电机应用与传动方案",
-  "checkedAt": "2026-11-25",
+  "checkedAt": "2026-11-26",
   "jobs": {
     "main": "整机主轴与同步",
     "process": "抓棉、梳理及工艺执行",
@@ -259,6 +259,29 @@
       "refs": [
         "singeingRef1",
         "singeingRef2"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "name": "织机主传动机械取力",
+      "group": "工位传动方式",
+      "note": "织机主传动通过机械轴和传动箱向配套开口机构供给扭矩。配套电机的电磁类型可另行核对。",
+      "refs": [
+        "machineRef_6b4e49dbe6f7d8",
+        "machineRef_b9ce83899002fa"
+      ]
+    },
+    {
+      "id": "control_signal",
+      "name": "电子同步与选针信号",
+      "group": "控制与执行",
+      "note": "控制器传递织机相位或花纹指令。提刀所需扭矩由该机型的动力路线提供。",
+      "refs": [
+        "machineRef_6b4e49dbe6f7d8",
+        "machineRef_b9ce83899002fa",
+        "machineRef_ebe31a9394464e",
+        "machineRef_35414e59a8dad1",
+        "machineRef_c996e6a8c63a40"
       ]
     }
   ],
@@ -11954,6 +11977,339 @@
           "level": "厂家公开工位驱动"
         }
       ]
+    },
+    {
+      "id": "jacquard",
+      "question": "提花开口的扭矩来自织机还是龙头电机？选针信号又控制哪些机构？",
+      "coverage": "五木 WMZ1024L 展示织机取力的机械竖轴，佳宝 NKC 2880 针展示凸轮箱端的独立伺服。按机型查看电机安装位置、提刀和通丝的关系，以及花纹控制。",
+      "rows": [
+        {
+          "modelAssetId": "umutech_wmz1024l",
+          "routeId": "wmz_loom_input",
+          "maker": "五木 UMUTECH",
+          "model": "WMZ1024L",
+          "station": "外部织机侧→低位传动箱→竖轴→提花头侧 · 织机机械输入与竖轴",
+          "path": "织机输出轴传递转矩；两只外部角传动箱内部未建，不将未公开齿轮图当成真实BOM。",
+          "electric": "模型外部织机主电机是安装接口示意；功率、磁路型式与配套织机未指定。提花头不另造自备主电机。",
+          "work": "提花头机械输入轴",
+          "refs": [
+            "machineRef_6b4e49dbe6f7d8",
+            "machineRef_b9ce83899002fa"
+          ],
+          "filters": [
+            "mechanical",
+            "unspecified"
+          ],
+          "jobs": [
+            "main",
+            "process"
+          ],
+          "motorJobs": {
+            "mechanical": [
+              "main",
+              "process"
+            ],
+            "unspecified": [
+              "main",
+              "process"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "umutech_wmz1024l",
+          "routeId": "wmz_chain_knives",
+          "maker": "五木 UMUTECH",
+          "model": "WMZ1024L",
+          "station": "提花头链传动检修侧与内部刀组 · 链轮偏心连杆与相向提刀",
+          "path": "闭合滚子链经过输入轮、双大链轮及张紧轮；两偏心销和连杆协调两组提刀往复。",
+          "electric": "动力来自外部织机；原厂证实链轮方式，示例齿数/半转相位和安装尺寸为推定。",
+          "work": "A/B两组提刀",
+          "refs": [
+            "machineRef_6b4e49dbe6f7d8",
+            "machineRef_b9ce83899002fa"
+          ],
+          "filters": [
+            "mechanical",
+            "group"
+          ],
+          "jobs": [
+            "process",
+            "position"
+          ],
+          "motorJobs": {
+            "mechanical": [
+              "process",
+              "position"
+            ],
+            "group": [
+              "process",
+              "position"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "umutech_wmz1024l",
+          "routeId": "wmz_selected_harness",
+          "maker": "五木 UMUTECH",
+          "model": "WMZ1024L",
+          "station": "两组提刀下方的钩对、通丝和眼综 · 经选择条件提升的1024工作综位",
+          "path": "本模型每个控制位都有两钩，既非针号奇偶固定分刀，也非两个钩同时刚性连接同一综位。内部配对/滑轮细节为双动原理示意；选针决定该位是否提升。",
+          "electric": "没有1024台电机。机械能来自公共提刀；每位由电控选择A/B钩接力或保持。",
+          "work": "所选控制位通丝与眼综",
+          "refs": [
+            "machineRef_6b4e49dbe6f7d8",
+            "machineRef_b9ce83899002fa"
+          ],
+          "filters": [
+            "mechanical",
+            "group"
+          ],
+          "jobs": [
+            "position",
+            "process"
+          ],
+          "motorJobs": {
+            "mechanical": [
+              "position",
+              "process"
+            ],
+            "group": [
+              "position",
+              "process"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "umutech_wmz1024l",
+          "routeId": "wmz_electronic_selection",
+          "maker": "五木 UMUTECH",
+          "model": "WMZ1024L",
+          "station": "独立控制终端→驱动板→逐位选择组件→受控综位 · 花纹数据与电磁选针信号",
+          "path": "终端送花纹数据，驱动板使对应选择器控制钩的捕获/保持。此有向边表示控制信号，不提供提升经纱的主机械能。",
+          "electric": "控制电源、电磁选择器；不画成电机输出扭矩，不把1024选择组件计作1024电机。",
+          "work": "1024 个电子选择位",
+          "refs": [
+            "machineRef_6b4e49dbe6f7d8",
+            "machineRef_b9ce83899002fa"
+          ],
+          "filters": [
+            "control_signal"
+          ],
+          "jobs": [
+            "position"
+          ],
+          "motorJobs": {
+            "control_signal": [
+              "position"
+            ]
+          },
+          "level": "电子控制"
+        },
+        {
+          "modelAssetId": "umutech_wmz1024l",
+          "routeId": "wmz_cooling",
+          "maker": "五木 UMUTECH",
+          "model": "WMZ1024L",
+          "station": "提花头顶罩两处风扇开口 · 顶罩散热风扇",
+          "path": "为电控/机构散热；不与锭钩或提刀扭矩链相连。",
+          "electric": "原厂照片可见两个风扇，内置电机规格与供电未公开；仅建风扇外部工作件。",
+          "work": "两处散热风扇",
+          "refs": [
+            "machineRef_6b4e49dbe6f7d8",
+            "machineRef_b9ce83899002fa"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "air"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "air"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        },
+        {
+          "modelAssetId": "jiabao_nkc_2880_servo",
+          "routeId": "jb_nkc_direct_input",
+          "maker": "佳宝 JIABAO",
+          "model": "NKC 2880（伺服直驱）",
+          "station": "机头凸轮箱右端 · 独立伺服同轴直驱",
+          "path": "独立伺服输出轴经同轴联接驱动凸轮输入轴。电机机壳保持静止，只显示外伸轴转动。",
+          "electric": "原厂明确机头伺服与凸轮箱直接联接，无需传统换向器、立轴或传动减速箱；未公开电机品牌、额定功率或永磁/异步结构。",
+          "work": "凸轮输入轴",
+          "refs": [
+            "machineRef_ebe31a9394464e",
+            "machineRef_35414e59a8dad1",
+            "machineRef_f1023a4034c5d2",
+            "machineRef_4204ab2579f468",
+            "machineRef_dc3259a8f14939"
+          ],
+          "filters": [
+            "servo",
+            "direct"
+          ],
+          "jobs": [
+            "main"
+          ],
+          "motorJobs": {
+            "servo": [
+              "main"
+            ],
+            "direct": [
+              "main"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "jiabao_nkc_2880_servo",
+          "routeId": "jb_nkc_knife_frames",
+          "maker": "佳宝 JIABAO",
+          "model": "NKC 2880（伺服直驱）",
+          "station": "机头内部两组摆臂及提刀框 · 共轭凸轮与对向提刀",
+          "path": "凸轮输入推动双摆臂机构，使两组提刀框交替升降，提供机械开口动力。",
+          "electric": "参数表明确整体凸轮组+双摆臂轴；提刀轮廓和杆系尺寸未公开，模型展示机构原理，0.5输入转/纬为示例相位而非厂家确认传动比。",
+          "work": "两组对向提刀框",
+          "refs": [
+            "machineRef_35414e59a8dad1",
+            "machineRef_f1023a4034c5d2",
+            "machineRef_aaf106097a68a1",
+            "machineRef_5ff6f2f9cf89a7"
+          ],
+          "filters": [
+            "servo",
+            "direct"
+          ],
+          "jobs": [
+            "process"
+          ],
+          "motorJobs": {
+            "servo": [
+              "process"
+            ],
+            "direct": [
+              "process"
+            ]
+          },
+          "level": "厂家公开工位驱动"
+        },
+        {
+          "modelAssetId": "jiabao_nkc_2880_servo",
+          "routeId": "jb_nkc_harness",
+          "maker": "佳宝 JIABAO",
+          "model": "NKC 2880（伺服直驱）",
+          "station": "机头下方通丝、穿孔目板、钢综和回综弹簧 · 完整2880位通丝与综眼",
+          "path": "电磁选针决定当前哪组提刀接管某控制位；双提刀交替时可通过选留交接保持高位，或按花型回落。两组是条件分支，不表示同时对同一综丝持续施加两路提升。",
+          "electric": "全2880控制位均有独立工作锚点，没有逐经电机。两提刀通过条件选留与交接可作用于同一工作位；具体双提内部组件、穿综分布、织纹与演示行程为示例。",
+          "work": "2880个可独立选控开口工作位",
+          "refs": [
+            "machineRef_35414e59a8dad1",
+            "machineRef_1c829ee1c32efe"
+          ],
+          "filters": [
+            "servo",
+            "direct"
+          ],
+          "jobs": [
+            "process"
+          ],
+          "motorJobs": {
+            "servo": [
+              "process"
+            ],
+            "direct": [
+              "process"
+            ]
+          },
+          "level": "按工作机构推定"
+        },
+        {
+          "modelAssetId": "jiabao_nkc_2880_servo",
+          "routeId": "jb_nkc_sync",
+          "maker": "佳宝 JIABAO",
+          "model": "NKC 2880（伺服直驱）",
+          "station": "织机接口—提花控制系统 · 织机主轴相位同步信号",
+          "path": "织机相位参考通过电子接口协调独立伺服与提花时序；该线不传递机械动力，也不连成2880根动力路线。",
+          "electric": "原厂支持织机通讯协议与光纤传输。相位参考→同步接口→伺服驱动控制点用于说明同步关系；具体编码器/总线、控制点实物位置与相位算法未公开。",
+          "work": "独立伺服驱动控制点",
+          "refs": [
+            "machineRef_ebe31a9394464e",
+            "machineRef_35414e59a8dad1",
+            "machineRef_c996e6a8c63a40"
+          ],
+          "filters": [
+            "control_signal"
+          ],
+          "jobs": [
+            "position"
+          ],
+          "motorJobs": {
+            "control_signal": [
+              "position"
+            ]
+          },
+          "level": "电子控制"
+        },
+        {
+          "modelAssetId": "jiabao_nkc_2880_servo",
+          "routeId": "jb_nkc_selection",
+          "maker": "佳宝 JIABAO",
+          "model": "NKC 2880（伺服直驱）",
+          "station": "控制卡与机头选针位置 · 电子花型选针",
+          "path": "HMI花型指令经选针控制卡分发至24列逻辑模块；每列保留120实际选择位，决定各钩位选留，机械提升动力仍来自总伺服。",
+          "electric": "电子选针器不是旋转电机。原厂未公开该NKC规格每组件电磁铁数量与内部构造；模型显示2880个逻辑选针位置，不宣称等于2880个独立线圈。",
+          "work": "24列逻辑选针分配模块",
+          "refs": [
+            "machineRef_ebe31a9394464e",
+            "machineRef_35414e59a8dad1",
+            "machineRef_c996e6a8c63a40"
+          ],
+          "filters": [
+            "control_signal"
+          ],
+          "jobs": [
+            "position"
+          ],
+          "motorJobs": {
+            "control_signal": [
+              "position"
+            ]
+          },
+          "level": "电子控制"
+        },
+        {
+          "modelAssetId": "jiabao_nkc_2880_servo",
+          "routeId": "jb_nkc_external_service",
+          "maker": "佳宝 JIABAO",
+          "model": "NKC 2880（伺服直驱）",
+          "station": "斜顶罩、凸轮箱盖与安装脚 · 机头外部检修",
+          "path": "停机后接近联接、凸轮箱与选针电控区域；检修区域按官方照片重建。",
+          "electric": "所选机头没有另造维护电机；检查联接、紧固与回综部件为停机维护，未建立虚构润滑泵轴。",
+          "work": "主轴与摆臂检查位置",
+          "refs": [
+            "machineRef_4204ab2579f468",
+            "machineRef_aaf106097a68a1"
+          ],
+          "filters": [
+            "unspecified"
+          ],
+          "jobs": [
+            "main"
+          ],
+          "motorJobs": {
+            "unspecified": [
+              "main"
+            ]
+          },
+          "level": "动力归属或执行边界"
+        }
+      ]
     }
   ],
   "sources": {
@@ -12681,6 +13037,61 @@
       "title": "Barmag：EvoHeater插芯更换原图",
       "url": "https://www.barmag.com/ecomaXL/files/2026-01_OBA_eFK_EvoSmart_heater_insert_exchange.jpg",
       "locator": "封闭纱道入口、可换插芯及可见软管，不支持精确长度或介质方向。"
+    },
+    "machineRef_6b4e49dbe6f7d8": {
+      "title": "UMUTECH · 2023英文产品图册，WMZ-L印刷11–12页",
+      "url": "https://www.hzwmkj.com/upload/202312/27/202312271622462739.pdf",
+      "locator": "型号、链轮传动特写、机械或定制动力选项、双动开口、选针形式、局部尺寸。已实际查看整页及链轮照片。"
+    },
+    "machineRef_b9ce83899002fa": {
+      "title": "五木 · 2023中文产品图册，WMZ-L印刷13–14页",
+      "url": "https://www.hzwmkj.com/upload/202312/28/202312280840501633.pdf",
+      "locator": "与英文册交叉核对传动轴＋齿轮箱、组件选针、复动式全清晰开口与型号。"
+    },
+    "machineRef_ebe31a9394464e": {
+      "title": "佳宝 NHC（NKC/NXC）现行官方产品页",
+      "url": "http://www.sxjbfj.com/product800286.html",
+      "locator": "原厂列出伺服电机与提花凸轮箱直接联接，取消传统换向器/立轴及传动减速箱；电控兼容多种织机通讯协议。网页日期2022-01-24，2026-11-26仍在列。"
+    },
+    "machineRef_35414e59a8dad1": {
+      "title": "佳宝官方 NKC 参数表",
+      "url": "http://www.sxjbfj.com/img.ashx?shopid=20123&file=2022033116011024.png",
+      "locator": "NKC明确2880/5376针、24列、最高720r/min；前开口50–90mm、后开口90–130mm；整体凸轮组+双摆臂轴；大组件等同M5尺寸；伺服驱动，光纤传输。"
+    },
+    "machineRef_f1023a4034c5d2": {
+      "title": "佳宝官方伺服机头尺寸图",
+      "url": "http://www.sxjbfj.com/img.ashx?shopid=20123&file=2022033115593139.png",
+      "locator": "正/侧视整体布局、同轴伺服与凸轮箱、A/B/C/D/E尺寸位置；不支持补出实际机内凸轮曲线或轴承型号。"
+    },
+    "machineRef_4204ab2579f468": {
+      "title": "佳宝官方伺服系列整机外观照片",
+      "url": "http://www.sxjbfj.com/img.ashx?shopid=20123&file=202309201035129.jpg",
+      "locator": "右端黑色伺服机壳、直接联接外形、斜顶分块罩、低位箱式墙板与安装底脚。照片未另标该实拍具体针数，作为本系列外形参考。"
+    },
+    "machineRef_dc3259a8f14939": {
+      "title": "大湾区展会：佳宝伺服传动提花机，2026-03-18",
+      "url": "https://www.sewgba.com/exhibitor_technology/show-14762.html",
+      "locator": "2026年参展方资料再次明确伺服与凸轮箱联接、取消换向器与传动轴组合和传动减速箱；作为当前推广证据，不当作最初发布日期。"
+    },
+    "machineRef_aaf106097a68a1": {
+      "title": "佳宝官方凸轮箱与摆臂端部近照",
+      "url": "http://www.sxjbfj.com/img.ashx?shopid=20123&file=2022012413333371.jpg",
+      "locator": "凸轮箱盖、端部轴承盖、加强筋外形；不把盖板形状推作内部加工图。"
+    },
+    "machineRef_5ff6f2f9cf89a7": {
+      "title": "佳宝官方 NH 系列整体凸轮组说明",
+      "url": "http://www.sxjbfj.com/product798630.html",
+      "locator": "同厂系列资料说明整体凸轮组、共轭精度与分体式摆臂。仅作为机构原理补充，不将NH的针数/具体凸轮曲线移植为NKC规格。"
+    },
+    "machineRef_1c829ee1c32efe": {
+      "title": "佳宝官方安装状态实拍",
+      "url": "http://www.sxjbfj.com/img.ashx?shopid=20123&file=2022012413331481.jpg",
+      "locator": "装机后的机头、伺服机壳、线缆与下方完整通丝；下部安装支架和织机不是本机参数表的一部分。"
+    },
+    "machineRef_c996e6a8c63a40": {
+      "title": "佳宝官方触摸屏与控制卡图片",
+      "url": "http://www.sxjbfj.com/img.ashx?shopid=20123&file=202201221539003.png",
+      "locator": "MCGS触摸界面与独立控制卡外观；电子/电磁控制部件不是机械动力电机。"
     },
     "machineRef_f636a04b12a83c": {
       "title": "经纬纺机 · JWF1217 面世报道（2023-11）",

@@ -38,8 +38,9 @@ export const fallbackData = {
     ['washing_range','平幅水洗与皂洗','OPEN-WIDTH WASHING','finishing','染后布','洗净布','连续处理染后布，洗除浮色并控制各段布面张力。','平幅水洗／皂洗线'],
     ['singeing','织物烧毛','FABRIC SINGEING','finishing','坯布','烧毛坯布','刷起布面毛羽后烧除，并牵引布幅通过灭火段。','织物烧毛机'],
     ['mercerizing','丝光','MERCERIZING','finishing','棉织物','丝光织物','浸渍后控制纵向张力与幅宽，随后稳定、洗去余碱。','丝光机'],
-    ['sanforizing','橡毯预缩','COMPRESSIVE SHRINKING','finishing','待预缩织物','预缩织物','橡毯与热辊配合压缩织物，稳定整理后的缩水率。','橡毯预缩机']
-  ].map(([id,name,en,section,input,output,summary,equipment])=>({id,name,en,section,input,output,summary,equipment,optional:['combing','calender','twisting'].includes(id),process:[summary],drive:['电机通过转轴、联轴器或传动机构驱动工艺执行部件。'],quality:['关注材料均匀性、张力与工艺一致性。'],sources:[]}))
+    ['sanforizing','橡毯预缩','COMPRESSIVE SHRINKING','finishing','待预缩织物','预缩织物','橡毯与热辊配合压缩织物，稳定整理后的缩水率。','橡毯预缩机'],
+    ['jacquard','电子提花开口','ELECTRONIC JACQUARD','weaving','花纹指令、上机经纱','供引纬的上下经纱层','按每纬花纹选针，提刀带动通丝和综眼，使经纱形成梭口。','电子提花机','umutech_wmz1024l']
+  ].map(([id,name,en,section,input,output,summary,equipment,defaultModelId])=>({id,name,en,section,input,output,summary,equipment,defaultModelId,optional:['combing','calender','twisting','jacquard'].includes(id),process:[summary],drive:['电机通过转轴、联轴器或传动机构驱动工艺执行部件。'],quality:['关注材料均匀性、张力与工艺一致性。'],sources:[]}))
 };
 export const equipmentNames = Object.fromEntries(fallbackData.stages.map(s=>[s.id,s.equipment]));
 
@@ -55,5 +56,6 @@ export const branchConnections = {
   washing_range:{code:'H',kind:'后洗分支',label:'染后洗除浮色',path:'冷轧堆固色 → 水洗／皂洗 → 整理',description:'各槽按品种组织水洗、热处理和挤液。',links:[{id:'dyeing',label:'冷轧堆染色'},{id:'stenter',label:'拉幅烘干'}]},
   singeing:{code:'I',kind:'选配分支',label:'坯布表面处理',path:'坯布 → 烧毛 → 湿前处理',description:'整理布面毛羽时，可在湿处理前配置烧毛设备。',links:[{id:'weaving',label:'查看坯布来源'},{id:'pretreatment',label:'湿前处理'}]},
   mercerizing:{code:'J',kind:'选配分支',label:'棉织物碱处理',path:'湿前处理 → 丝光 → 染整',description:'按织物品种选择碱处理和张力、幅宽条件。',links:[{id:'pretreatment',label:'前处理'},{id:'dyeing',label:'染色'}]},
-  sanforizing:{code:'K',kind:'选配分支',label:'控制经向剩余缩水率',path:'整理布 → 橡毯预缩 → 成品检验',description:'按成品尺寸稳定性要求配置预缩。',links:[{id:'stenter',label:'拉幅整理'},{id:'inspection',label:'成品检验'}]}
+  sanforizing:{code:'K',kind:'选配分支',label:'控制经向剩余缩水率',path:'整理布 → 橡毯预缩 → 成品检验',description:'按成品尺寸稳定性要求配置预缩。',links:[{id:'stenter',label:'拉幅整理'},{id:'inspection',label:'成品检验'}]},
+  jacquard:{code:'L',kind:'织机配套',label:'逐纬选针与开口',path:'花纹选针 → 提刀与通丝 → 经纱开口',description:'提花机安装在织机上方，开口与织机引纬按同一织造周期配合。',links:[{id:'weaving',label:'查看织机'}]}
 };

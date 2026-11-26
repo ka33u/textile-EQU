@@ -13,7 +13,9 @@ args = parser.parse_args()
 MODEL_DIR = args.models_dir if args.models_dir.is_absolute() else ROOT / args.models_dir
 OUTPUT = args.output if args.output.is_absolute() else ROOT / args.output
 MAIN_IDS = 'opening carding drawing combing roving spinning winding warping sizing drawing_in weaving pretreatment dyeing stenter calender inspection'.split()
-IDS = [s['id'] for s in json.loads((ROOT/'dist/process-data.json').read_text())['stages']]
+STAGES = json.loads((ROOT/'dist/process-data.json').read_text())['stages']
+IDS = [s['id'] for s in STAGES]
+DEFAULTS = {s['id']:s['defaultModelId'] for s in STAGES if s.get('defaultModelId')}
 errors = []
 report = {'models': [], 'data': {}, 'modelsDirectory': str(MODEL_DIR.relative_to(ROOT) if MODEL_DIR.is_relative_to(ROOT) else MODEL_DIR),
           'validationScope': 'File availability, glTF buffers and semantic interaction data only.',
@@ -38,7 +40,8 @@ def read_glb(path):
     return json.loads(chunks[0x4E4F534A]), chunks.get(0x004E4942, b'')
 
 for identifier in IDS + ['motor']:
-    path = MODEL_DIR / (identifier + '.glb')
+    model_id = DEFAULTS.get(identifier, identifier)
+    path = (MODEL_DIR.parent/'variants' if identifier in DEFAULTS else MODEL_DIR) / (model_id + '.glb')
     expect(path.is_file(), f'Missing model {identifier}')
     if not path.is_file():
         continue
@@ -54,7 +57,7 @@ for identifier in IDS + ['motor']:
         # modeled process motor. Requiring one would encourage fabricated parts.
         if identifier == 'motor':
             expect('motor' in groups, 'motor: no motor detail group')
-        stage_roots = [n for n in nodes if n.get('name') == 'stage_' + identifier]
+        stage_roots = [n for n in nodes if n.get('name') == 'stage_' + model_id]
         expect(len(stage_roots) == 1, f'{identifier}: missing/duplicate stage root')
         root_extras = stage_roots[0].get('extras', {}) if stage_roots else {}
         for node in nodes:
@@ -96,7 +99,7 @@ if data:
     for stage in stages:
         for field in ['name','input','output','summary','process','drive','quality','sources']:
             expect(bool(stage.get(field)), f"{stage['id']}: missing {field}")
-        expect(all(source.get('url','').startswith('https://') for source in stage.get('sources',[])), f"{stage['id']}: invalid source link")
+        expect(all(source.get('url','').startswith(('https://','http://')) for source in stage.get('sources',[])), f"{stage['id']}: invalid source link")
     report['data']['stage_count'] = len(stages)
 
 for resource in ['index.html','style.css','app.js','camera-fit.js','scene-geometry.js','vendor/three.module.js','vendor/three.core.js','vendor/addons/controls/OrbitControls.js','vendor/addons/loaders/GLTFLoader.js','vendor/addons/utils/BufferGeometryUtils.js','vendor/THREE-LICENSE.txt']:

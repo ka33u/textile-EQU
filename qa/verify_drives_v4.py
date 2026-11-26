@@ -6,7 +6,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser();p.add_argument('--models-dir',default='dist/assets/models');p.add_argument('--output',default='qa/drive-validation-v4.json');args=p.parse_args()
 model_dir=ROOT/args.models_dir
-ids=[s['id'] for s in json.loads((ROOT/'dist/process-data.json').read_text())['stages']]
+stages=json.loads((ROOT/'dist/process-data.json').read_text())['stages']
+ids=[s['id'] for s in stages]
+named={s['id']:s['defaultModelId'] for s in stages if s.get('defaultModelId')}
 report={'validationScope':'Motor exterior geometry, preserved anchor transforms, route-to-node links and explicit unmodeled steps; not OEM layout verification','models':[],'errors':[],'structuralCompleteness':False}
 def check(ok,msg):
  if not ok:report['errors'].append(msg)
@@ -23,14 +25,20 @@ def step_matches(node,step):
  label=node.get('name','')+' '+str(node.get('extras',{}).get('label',''))
  return any(str(s).lower() in label.lower() for s in step.get('match',[]) if s)
 data=json.loads((ROOT/'dist/drive-chains.json').read_text());items={item['id']:item for item in data['items']}
+for stage_id,model_id in named.items():
+ detail=json.loads((model_dir.parent/'variants'/(model_id+'.json')).read_text())
+ check(detail['stageId']==stage_id and detail['drive']['id']==model_id,stage_id+': wrong default drive')
+ items[stage_id]=detail['drive']
 check(set(items)==set(ids),'Drive data must cover all declared equipment stages')
 for ident in ids:
- if not (model_dir/(ident+'.glb')).is_file():check(False,ident+': missing GLB');continue
- gltf,sha=read(model_dir/(ident+'.glb'));nodes=gltf['nodes'];backup=ROOT/'blender/v3-backup/models'/(ident+'.glb')
+ model_id=named.get(ident,ident)
+ path=(model_dir.parent/'variants' if ident in named else model_dir)/(model_id+'.glb')
+ if not path.is_file():check(False,ident+': missing GLB');continue
+ gltf,sha=read(path);nodes=gltf['nodes'];backup=ROOT/'blender/v3-backup/models'/(ident+'.glb')
  old,_=read(backup) if backup.exists() else ({'nodes':[]},None);old_by_name={n.get('name'):n for n in old['nodes']}
  motors=[(i,n) for i,n in enumerate(nodes) if n.get('extras',{}).get('driveRole')=='motor']
  row={'id':ident,'sha256':sha,'motorCount':len(motors),'motors':[],'routes':[]};report['models'].append(row)
- roots=[n for n in nodes if n.get('name')=='stage_'+ident]
+ roots=[n for n in nodes if n.get('name')=='stage_'+model_id]
  check(len(roots)==1,ident+': unique root')
  if roots:check(roots[0].get('extras',{}).get('motorDetailScope')=='external_only',ident+': exterior scope missing')
  for i,n in motors:
@@ -50,8 +58,9 @@ for ident in ids:
  check(bool(item.get('routes')),ident+': no route records')
  route_ids=[]
  for route in item.get('routes',[]):
-  route_ids.append(route['id']);steps=route.get('steps',[]);check(len(steps)>=3,ident+': incomplete logical path '+route['id'])
-  check([s['role'] for s in steps][0]=='motor' and steps[-1]['role']=='load',ident+': drive ordering '+route['id'])
+  route_ids.append(route['id']);steps=route.get('steps',[]);signal=route.get('graph',{}).get('kind')=='control_signal'
+  check(len(steps)>=(2 if signal else 3),ident+': incomplete logical path '+route['id'])
+  check(steps[0]['role']==('control' if signal else 'motor') and steps[-1]['role']=='load',ident+': drive ordering '+route['id'])
   check(bool(route.get('evidence',{}).get('note')),ident+': missing route evidence note '+route['id'])
   details=[]
   for step in steps:

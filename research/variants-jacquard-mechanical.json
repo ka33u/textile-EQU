@@ -1,0 +1,320 @@
+[
+  {
+    "id": "umutech_wmz1024l",
+    "stageId": "jacquard",
+    "makerKey": "umutech",
+    "maker": "五木 UMUTECH",
+    "model": "WMZ1024L",
+    "equipment": "机械联动电子提花机",
+    "scope": "machine",
+    "scopeLabel": "全名义控制位与机械输入配置",
+    "checkedAt": "2026-11-26",
+    "jacquardDrive": "loom_mechanical",
+    "hookCount": 1024,
+    "structuralCompleteness": false,
+    "configuration": "WMZ1024L：选择竖轴/传动轴＋齿轮箱的机械输入方式，不选独立伺服或电机。完整1024名义控制位；演示装造按1控制位→1根通丝/眼综，共1024工作经位，配对钩按双动原理重建2048只。后两项不是厂家公开的内部数量或实际穿综订单。",
+    "dating": "厂家官网目前可下载的2023版中英文图册列有WMZ1024L；未查得内容一致的现行单机产品页、首发或在产证明。2026-11-26核查；英文详情页WMZ-L标题与WMF-Z参数错配，不据此补充新规格。",
+    "summary": "先追踪配套织机的外部机械输入：竖轴、齿轮箱、滚子链、双大链轮偏心销和连杆，再看两组相向提刀如何受电子选针条件控制，把1024根工作综丝抬起或保持。电控信号不是主动力。",
+    "input": "配套织机机械转矩及相位、电子花纹数据、1024根演示经纱",
+    "output": "按花纹选择形成的上下梭口；不将本模型等同一台完整配套织机",
+    "process": [
+      "外部织机机械输入经竖轴和角传动箱传入提花头。",
+      "链轮机构驱动两只带偏心销的大链轮，经连杆使两组提刀相向升降。",
+      "花纹控制终端和驱动板给选择组件发送电磁控制信号；控制位可在两钩之间选择或保持上位，不永久按奇偶针分刀。",
+      "通丝和眼综按所选花纹升降，前后经纱段保持各自固定端点并随综眼形成梭口。"
+    ],
+    "quality": [
+      "机械输入与织机相位、滚子链张紧及连杆铰点连续性。",
+      "选针响应、保持状态、通丝张力与上下梭口清晰度。",
+      "所选通丝装造、实际负载和开口幅度须按原厂装配/订单核对；动画不作工艺参数。"
+    ],
+    "verified": [
+      "英文册PDF第7页/印刷11–12，中文册PDF第8页/印刷13–14列WMZ1024L、WMZ1408L、WMZ1792L、WMZ2816L；WMZ-L使用链轮机构，复动式全清晰开口，最高250次/分钟。",
+      "原厂明确传动轴/竖轴＋齿轮箱，独立伺服或电机为可定制的另一种动力方式；本配置选机械输入。",
+      "链传动特写可辨认一只小输入轮、两只上方大链轮及小导向轮；两大轮前偏心销连接向下连杆。原厂选针形式为组件＋驱动板＋铝合金提刀。",
+      "WMZ1024L的表列A745、B1029、C892 mm和298 kg对应厂家图示区段；A箭头没有跨越外伸传动轴/箱体，不是含安装架和外接动力的整机包络。"
+    ],
+    "inferred": [
+      "1024按型号名义控制规格完整保留；32×32布置、一位一综、1024经根和2048成对钩是所选原理演示装造。公开册未定义型号数与实体钩、输出通丝、工作经纱的换算。",
+      "双动配对钩、输出滑轮、电磁保持件、两刀组各32片、8块驱动板的内部布局均未获WMZ装配图核实；不因建出完整数量而称OEM内部复刻。",
+      "外部织机主电机、低位角传动箱、竖轴安装高度、支架与展示用经线接口按功能推定；这1台外部电机不属于UMUTECH机械版的自备提花主电机。",
+      "示意输入24齿、大轮48齿及半转/纬、80 mm总行程用于动画相位；真实齿数、传动比、提刀曲线和配套速度未公开。经线端点随动用于看清开口，不是弹性/张力或花纹控制仿真。"
+    ],
+    "missing": [
+      "现行内容一致的单机产品页、生产订单、确切首发年份与2026在产证明。",
+      "电机铭牌、齿轮箱内部、链轮真实齿数、偏心与连杆尺寸、双提刀机构完整运动学参数。",
+      "WMZ专有组件的实物钩数量、接线/保持逻辑、通丝倍率、现场穿综图和实际经根；不把2048钩或1024经根放进verified。",
+      "散热风扇电机规格、驱动板BOM、控制电源、电气保护和厂房安装结构。"
+    ],
+    "counts": {
+      "名义控制规格": 1024,
+      "实际建模控制位": 1024,
+      "演示工作综丝/经根": 1024,
+      "原理示意配对钩": 2048,
+      "相向提刀组": 2,
+      "每组提刀片（示意）": 32,
+      "模型经纱随动段": 2048,
+      "连杆随动段": 2,
+      "外部织机电机示意": 1,
+      "提花头自备主电机": 0,
+      "图片可见顶罩风扇": 2,
+      "厂家图示区段A/B/C mm": "745 / 1029 / 892；不含全部外接传动与安装架",
+      "示意总行程mm": 80
+    },
+    "sources": [
+      {
+        "title": "UMUTECH · 2023英文产品图册，WMZ-L印刷11–12页",
+        "url": "https://www.hzwmkj.com/upload/202312/27/202312271622462739.pdf",
+        "supports": "型号、链轮传动特写、机械或定制动力选项、双动开口、选针形式、局部尺寸。已实际查看整页及链轮照片。"
+      },
+      {
+        "title": "五木 · 2023中文产品图册，WMZ-L印刷13–14页",
+        "url": "https://www.hzwmkj.com/upload/202312/28/202312280840501633.pdf",
+        "supports": "与英文册交叉核对传动轴＋齿轮箱、组件选针、复动式全清晰开口与型号。"
+      },
+      {
+        "title": "UMUTECH · 英文WMZ-L标题详情页（内容存在错配）",
+        "url": "https://www.hzwmkj.com/en/products_details.aspx?id=2",
+        "supports": "仅记录当前网页标题与WMF-Z型号参数错配；不将该页450次/分钟或四偏心轮参数用于WMZ1024L。"
+      }
+    ],
+    "routes": [
+      {
+        "id": "wmz_loom_input",
+        "label": "织机机械输入与竖轴",
+        "actuation": "mechanical",
+        "location": "外部织机侧→低位传动箱→竖轴→提花头侧",
+        "electric": "模型外部织机主电机是安装接口示意；功率、磁路型式与配套织机未指定。提花头不另造自备主电机。",
+        "action": "织机输出轴传递转矩；两只外部角传动箱内部未建，不将未公开齿轮图当成真实BOM。",
+        "loadLabel": "提花头机械输入轴",
+        "status": "inferred",
+        "filters": [
+          "mechanical",
+          "unspecified"
+        ],
+        "jobs": [
+          "main",
+          "process"
+        ],
+        "sources": [
+          0,
+          1
+        ],
+        "groups": [
+          {
+            "motor": "WMZ_loom_reference_motor",
+            "via": [
+              "WMZ_loom_input",
+              "WMZ_lower_gearbox",
+              "WMZ_vertical_shaft",
+              "WMZ_upper_gearbox"
+            ],
+            "loads": [
+              "WMZ_head_input"
+            ]
+          }
+        ],
+        "motorLabels": {
+          "WMZ_loom_reference_motor": "配套织机主电机 · 取力端位置示意"
+        },
+        "transmissionKnown": true
+      },
+      {
+        "id": "wmz_chain_knives",
+        "label": "链轮偏心连杆与相向提刀",
+        "actuation": "mechanical",
+        "location": "提花头链传动检修侧与内部刀组",
+        "electric": "动力来自外部织机；原厂证实链轮方式，示例齿数/半转相位和安装尺寸为推定。",
+        "action": "闭合滚子链经过输入轮、双大链轮及张紧轮；两偏心销和连杆协调两组提刀往复。",
+        "loadLabel": "A/B两组提刀",
+        "status": "confirmed",
+        "filters": [
+          "mechanical",
+          "group"
+        ],
+        "jobs": [
+          "process",
+          "position"
+        ],
+        "sources": [
+          0,
+          1
+        ],
+        "groups": [
+          {
+            "motor": "WMZ_loom_reference_motor",
+            "via": [
+              "WMZ_loom_input",
+              "WMZ_lower_gearbox",
+              "WMZ_vertical_shaft",
+              "WMZ_upper_gearbox",
+              "WMZ_head_input",
+              "WMZ_input_sprocket",
+              "WMZ_main_chain",
+              "WMZ_lift_wheel_A",
+              "WMZ_connecting_rod_0"
+            ],
+            "loads": [
+              "WMZ_knife_A"
+            ]
+          },
+          {
+            "motor": "WMZ_loom_reference_motor",
+            "via": [
+              "WMZ_loom_input",
+              "WMZ_lower_gearbox",
+              "WMZ_vertical_shaft",
+              "WMZ_upper_gearbox",
+              "WMZ_head_input",
+              "WMZ_input_sprocket",
+              "WMZ_main_chain",
+              "WMZ_lift_wheel_B",
+              "WMZ_connecting_rod_1"
+            ],
+            "loads": [
+              "WMZ_knife_B"
+            ]
+          }
+        ],
+        "motorLabels": {
+          "WMZ_loom_reference_motor": "配套织机主电机 · 取力端位置示意"
+        },
+        "transmissionKnown": true
+      },
+      {
+        "id": "wmz_selected_harness",
+        "label": "经选择条件提升的1024工作综位",
+        "actuation": "mechanical",
+        "location": "两组提刀下方的钩对、通丝和眼综",
+        "electric": "没有1024台电机。机械能来自公共提刀；每位由电控选择A/B钩接力或保持。",
+        "action": "本模型每个控制位都有两钩，既非针号奇偶固定分刀，也非两个钩同时刚性连接同一综位。内部配对/滑轮细节为双动原理示意；选针决定该位是否提升。",
+        "loadLabel": "所选控制位通丝与眼综",
+        "status": "inferred",
+        "filters": [
+          "mechanical",
+          "group"
+        ],
+        "jobs": [
+          "position",
+          "process"
+        ],
+        "sources": [
+          0,
+          1
+        ],
+        "groups": [
+          {
+            "repeat": 1024,
+            "motor": "WMZ_loom_reference_motor",
+            "via": [
+              "WMZ_loom_input",
+              "WMZ_lower_gearbox",
+              "WMZ_vertical_shaft",
+              "WMZ_upper_gearbox",
+              "WMZ_head_input",
+              "WMZ_input_sprocket",
+              "WMZ_main_chain",
+              "WMZ_lift_wheel_A",
+              "WMZ_connecting_rod_0",
+              "WMZ_knife_A",
+              "WMZ_hookA_{n:04d}"
+            ],
+            "loads": [
+              "WMZ_end_{n:04d}"
+            ],
+            "condition": "此控制位由A组提刀承接时"
+          },
+          {
+            "repeat": 1024,
+            "motor": "WMZ_loom_reference_motor",
+            "via": [
+              "WMZ_loom_input",
+              "WMZ_lower_gearbox",
+              "WMZ_vertical_shaft",
+              "WMZ_upper_gearbox",
+              "WMZ_head_input",
+              "WMZ_input_sprocket",
+              "WMZ_main_chain",
+              "WMZ_lift_wheel_B",
+              "WMZ_connecting_rod_1",
+              "WMZ_knife_B",
+              "WMZ_hookB_{n:04d}"
+            ],
+            "loads": [
+              "WMZ_end_{n:04d}"
+            ],
+            "condition": "此控制位由B组提刀承接时"
+          }
+        ],
+        "associationMode": "conditional_alternative",
+        "motorLabels": {
+          "WMZ_loom_reference_motor": "配套织机主电机 · 取力端位置示意"
+        },
+        "transmissionKnown": true
+      },
+      {
+        "id": "wmz_electronic_selection",
+        "label": "花纹数据与电磁选针信号",
+        "actuation": "electromagnetic",
+        "location": "独立控制终端→驱动板→逐位选择组件→受控综位",
+        "electric": "控制电源、电磁选择器；不画成电机输出扭矩，不把1024选择组件计作1024电机。",
+        "action": "终端送花纹数据，驱动板使对应选择器控制钩的捕获/保持。此有向边表示控制信号，不提供提升经纱的主机械能。",
+        "loadLabel": "1024 个电子选择位",
+        "status": "confirmed",
+        "filters": [
+          "electromagnetic"
+        ],
+        "jobs": [
+          "position"
+        ],
+        "sources": [
+          0,
+          1
+        ],
+        "groups": [
+          {
+            "repeat": 1024,
+            "via": [
+              "WMZ_pattern_controller",
+              "WMZ_driver_bus"
+            ],
+            "loads": [
+              "WMZ_selector_{n:04d}"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wmz_cooling",
+        "label": "顶罩散热风扇",
+        "actuation": "electric",
+        "location": "提花头顶罩两处风扇开口",
+        "electric": "原厂照片可见两个风扇，内置电机规格与供电未公开；仅建风扇外部工作件。",
+        "action": "为电控/机构散热；不与锭钩或提刀扭矩链相连。",
+        "loadLabel": "两处散热风扇",
+        "status": "unassigned",
+        "filters": [
+          "unspecified"
+        ],
+        "jobs": [
+          "air"
+        ],
+        "sources": [
+          0,
+          1
+        ],
+        "groups": [
+          {
+            "motor": null,
+            "via": [],
+            "loads": [
+              "WMZ_cooling_fan_1",
+              "WMZ_cooling_fan_2"
+            ]
+          }
+        ]
+      }
+    ],
+    "driveSummary": "模型标出配套织机的一处主电机作为动力入口。五木图册确认竖轴、齿轮箱和链传动。电机安装位置按配套织机示意，顶罩两处风扇的电气配置另列。"
+  }
+]

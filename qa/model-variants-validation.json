@@ -1,7 +1,7 @@
 {
-  "classes": 27,
-  "models": 49,
-  "manufacturers": 20,
+  "classes": 28,
+  "models": 51,
+  "manufacturers": 22,
   "variants": [
     {
       "id": "jingwei_jwf1366pro",
@@ -98,6 +98,50 @@
         0.52
       ],
       "sha256": "a30322f96cae5b2824c82540016af8e42028bcc1468b21624d073ecb2c9d2dbc"
+    },
+    {
+      "id": "umutech_wmz1024l",
+      "stage": "jacquard",
+      "model": "WMZ1024L",
+      "scope": "machine",
+      "routes": 5,
+      "motors": 1,
+      "controlPositions": 1024,
+      "primaryMotor": "WMZ_loom_reference_motor",
+      "knifeBanks": 2,
+      "signalRoutes": 1,
+      "verifiedWeavePhases": 9,
+      "drawCalls": 130,
+      "meshes": 10902,
+      "bytes": 10972980,
+      "boundsMetres": [
+        2.76,
+        3.289,
+        1.482
+      ],
+      "sha256": "cfdccd79acd8d0e919f83a88ea456269a3f882c3b9e98d6666b90d0f3ff32716"
+    },
+    {
+      "id": "jiabao_nkc_2880_servo",
+      "stage": "jacquard",
+      "model": "NKC 2880（伺服直驱）",
+      "scope": "machine",
+      "routes": 6,
+      "motors": 1,
+      "controlPositions": 2880,
+      "primaryMotor": "JBNKC_main_servo",
+      "knifeBanks": 2,
+      "signalRoutes": 2,
+      "verifiedWeavePhases": 9,
+      "drawCalls": 117,
+      "meshes": 37831,
+      "bytes": 23118456,
+      "boundsMetres": [
+        2.96,
+        3.678,
+        1.45
+      ],
+      "sha256": "d9c52bed4c16160cc34a1178cb2c58deed166b339183766bdde21d547eef7646"
     },
     {
       "id": "jingwei_jwf1217",
@@ -397,7 +441,7 @@
       "sha256": "f0aefa348b2d3e67a9dcebec07bad655286a77b074b114d1dcf58c413687fb64"
     }
   ],
-  "projectionCases": 924,
-  "motorAssociations": 2028,
+  "projectionCases": 1008,
+  "motorAssociations": 2034,
   "status": "pass"
 }

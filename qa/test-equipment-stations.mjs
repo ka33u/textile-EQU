@@ -12,7 +12,7 @@ const refs=await json('dist/equipment-provenance.json'),chains=await json('dist/
 const equipment=await json('dist/process-data.json'),applications=await json('dist/motor-applications.json');
 const sources=refs.configurationFiles.filter(f=>f.startsWith('research/expansion-'));
 const records=(await Promise.all(sources.map(json))).flat();
-assert.equal(records.length,7);assert.equal(equipment.stages.length,27);
+assert.equal(records.length,7);assert.equal(equipment.stages.length,28);
 const summary=[];
 for(const rec of records){
   const bytes=await fs.readFile('dist/assets/models/'+rec.id+'.glb');
@@ -81,6 +81,6 @@ for(const rec of records){
     unassignedRoutes:routes.filter(r=>!r.motors.length).length,movingParts:motion.entries.length,bytes:asset.bytes,sha256:asset.sha256});
 }
 assert.deepEqual(new Set(equipment.coverageReview.modeled.map(s=>s.id)),new Set(records.map(s=>s.id)));
-const report={status:'pass',equipment:27,newModels:summary};
+const report={status:'pass',equipment:equipment.stages.length,newModels:summary};
 await fs.writeFile('qa/equipment-stations-validation.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));

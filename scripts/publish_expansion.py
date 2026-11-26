@@ -40,6 +40,8 @@ def drive_record(spec,nodes):
     groups=[dict(g,via=[part for part in g.get('via',[]) if not g.get('motor') or part!=g['motor']+'_out']) for g in groups]
     motors=unique(g['motor'] for g in groups if g.get('motor'))
     state=spec['status']
+    signal=spec.get('actuation') in ('electronic','electromagnetic')
+    if signal:assert not motors,spec['id']
     assert state in ('confirmed','inferred','unassigned')
     # A photographed external motor can be located even when the OEM never identifies its load.
     unknown_load=state=='unassigned' and bool(motors)
@@ -47,18 +49,21 @@ def drive_record(spec,nodes):
     if unknown_load:
         assert all(g.get('motor') and not g['loads'] and not g.get('via') for g in groups),spec['id']
     else:
-        assert all(g['loads'] for g in groups) and (motors or state=='unassigned' or spec.get('actuation')=='pneumatic'),spec['id']
+        assert all(g['loads'] for g in groups) and (motors or state=='unassigned' or spec.get('actuation')=='pneumatic' or signal),spec['id']
     # Each intermediate entry is a successive mechanism followed by the working loads.
     # Routes with several independent trains are assembled per motor, never by proximity.
     via_count=max((len(g.get('via',[])) for g in groups),default=0)
     columns=[('motor','动力源'),('transmission','电机外伸输出端')]
     for i in range(via_count):columns.append(('transmission','传动机构' if via_count==1 else f'传动机构 {i+1}'))
+    if signal:
+        assert via_count and all(len(g['via'])==via_count for g in groups),spec['id']
+        columns=[('control','信号源')]+[('control','控制接口')]*(via_count-1)
     columns.append(('load',spec['loadLabel']))
     steps=[{'role':role,'label':label,'match':[],'anchorIds':[],'motorScopes':{}} for role,label in columns]
     links=set()
     for g in groups:
         motor=g.get('motor');via=g.get('via',[])
-        levels=[[motor] if motor else [],[motor+'_out'] if motor else []]
+        levels=[] if signal else [[motor] if motor else [],[motor+'_out'] if motor else []]
         levels.extend([[via[i]] if i<len(via) else [] for i in range(via_count)])
         levels.append(g['loads'])
         for i,ids in enumerate(levels):
@@ -70,19 +75,28 @@ def drive_record(spec,nodes):
         step['anchorIds']=unique(step['anchorIds'])
         if motors:step['motorScopes']={motor:unique(ids) for motor,ids in step['motorScopes'].items()}
         else:step.pop('motorScopes')
+        if signal:
+            if step['role']=='control':step['label']='、'.join(unique(nodes[a].get('semanticLabel',nodes[a]['label']) for a in step['anchorIds']))[:160]
+            if i:step['connectionStatus']='public_confirmed' if state=='confirmed' else 'functional_inference'
+            continue
         if i==0:continue
         step['connectionStatus']='functional_inference' if i==1 or spec.get('transmissionKnown') else 'unmodeled'
         if step['role']=='transmission' and i>1 and step['anchorIds']:
             step['label']='、'.join(unique(nodes[a].get('semanticLabel',nodes[a]['label']) for a in step['anchorIds']))[:160]
     map_status={'confirmed':'public_confirmed','inferred':'functional_inference','unassigned':'not_modeled'}
+    conditional=spec.get('associationMode')=='conditional_alternative'
+    graph_note='实线或虚线均按所选工位关联，点选工作机构可检查具体部位。未公开的中间机械连接以虚线表示。'
+    if signal:graph_note='此线表示控制信号的传递方向。'
+    if conditional:graph_note='两组提刀按花纹和当前纬次交替接管工作钩。图中保留每个控制位的可选路径。'
     return dict(id=spec['id'],label=spec['label'],location=spec['location'],role=spec['action'],
         electric=spec['electric'],loadLabel=spec['loadLabel'],steps=steps,
         operation=spec.get('operation','production'),actuation=spec.get('actuation','pneumatic' if 'pneumatic' in spec.get('filters',[]) and not motors else 'electric' if motors else 'unspecified'),
         **({'loadUnassigned':True} if unknown_load else {}),
         evidence={'status':map_status[state],'note':spec['electric']},
-        graph={'kind':'functional_power_graph','association':'explicit_motor_groups',
+        graph={'kind':'control_signal' if signal else 'functional_power_graph','association':'explicit_motor_groups',
+               **({'conditionalAlternatives':True} if conditional else {}),
                'physicalConnectionClaim':False,'links':sorted(links,key=lambda p:(p[2],p[0],p[1])),
-               'note':'实线或虚线均按所选工位关联，点选工作机构可检查具体部位。未公开的中间机械连接以虚线表示。'})
+               'note':graph_note})
 
 def main():
     records={}; config_files={}

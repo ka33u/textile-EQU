@@ -9,9 +9,10 @@ export function parseMachineHash(hash, stages) {
   try { parts = decodeURIComponent(hash.replace(/^#/, '')).split('/'); }
   catch { return null; }
   const [current, view, model] = parts;
-  if (!stages.some(stage => stage.id === current)) return null;
+  const stage = stages.find(stage => stage.id === current);
+  if (!stage) return null;
   const mode = view === 'drive' || view === 'motor' ? 'drive' : 'machine';
-  const variant = parts.length > 2 && model !== current ? model : null;
+  const variant = model && model !== current ? model : stage.defaultModelId || null;
   return {current, mode, variant};
 }
 
@@ -23,7 +24,7 @@ export function filterModels(models, maker, stage, query = '') {
   const words = String(query).trim().split(/\s+/u).map(searchKey).filter(Boolean);
   return models.filter(item => {
     if ((maker && item.makerKey !== maker) || (stage && item.stageId !== stage)) return false;
-    const text = searchKey([item.model, item.maker, item.makerKey, item.makerLabel, item.stageName, item.equipment].join(' '));
+    const text = searchKey([item.model, item.maker, item.makerKey, item.makerLabel, item.stageName, item.equipment, item.configuration].join(' '));
     return words.every(word => text.includes(word));
   });
 }

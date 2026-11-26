@@ -12,12 +12,16 @@ const {fitPerspectiveBounds,boundsCorners}=await import('../dist/camera-fit.js')
 const {normalizeImportedModel,worldModelBounds}=await import('../dist/scene-geometry.js');
 const filenames=(await fs.readdir(path.join(directory,'dist/assets/models'))).filter(f=>f.endsWith('.glb')).sort();
 const processData=JSON.parse(await fs.readFile(path.join(directory,'dist/process-data.json'),'utf8'));
-const expectedFiles=[...processData.stages.map(stage=>`${stage.id}.glb`),'motor.glb'].sort();
-assert.deepEqual(filenames,expectedFiles,'Expected a separate model for every catalog equipment plus the archived motor');
+const expectedFiles=[...processData.stages.filter(stage=>!stage.defaultModelId).map(stage=>`${stage.id}.glb`),'motor.glb'].sort();
+assert.deepEqual(filenames,expectedFiles,'Each legacy stage still supplies its original model');
+const paths=new Map(filenames.map(file=>[file,path.join(directory,'dist/assets/models',file)]));
+for(const {defaultModelId} of processData.stages.filter(stage=>stage.defaultModelId)){
+  const file=defaultModelId+'.glb';filenames.push(file);paths.set(file,path.join(directory,'dist/assets/variants',file));
+}
 const sources=new Map(),report={testedAt:new Date().toISOString(),models:[],normalizationCases:0,projectionCases:0,groundClearanceCases:0,minimumDynamicGroundClearance:null,originalGroundConflicts:[],viewports:[[800,500],[390,380],[330,480],[1200,400]],azimuths:24,elevations:[-60,0,35,75,89.99],explode:[0,.5,1],animationPhases:[0,Math.PI/3,Math.PI*1.1],failures:[]};
 const loader=new GLTFLoader();
 for(const filename of filenames){
-  const bytes=await fs.readFile(path.join(directory,'dist/assets/models',filename));
+  const bytes=await fs.readFile(paths.get(filename));
   const gltf=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
   sources.set(filename,gltf.scene);
   report.models.push({file:filename,sha256:createHash('sha256').update(bytes).digest('hex'),meshes:0});

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-25",
+  "checkedAt": "2026-11-26",
   "makers": [
     {
       "id": "jingwei",
@@ -80,6 +80,14 @@
     {
       "id": "monfongs",
       "name": "立信门富士 Monfongs"
+    },
+    {
+      "id": "umutech",
+      "name": "五木科技 UMUTECH"
+    },
+    {
+      "id": "jiabao",
+      "name": "绍兴佳宝 Jiabao"
     }
   ],
   "models": [
@@ -580,6 +588,46 @@
       "sha256": "a30322f96cae5b2824c82540016af8e42028bcc1468b21624d073ecb2c9d2dbc",
       "bytes": 457964,
       "detailHash": "b444d7646ed85d038286213fd7ffef2c13e734c1264758f9d4ce30ca2a2ce208"
+    },
+    {
+      "id": "umutech_wmz1024l",
+      "stageId": "jacquard",
+      "stageName": "电子提花开口",
+      "makerKey": "umutech",
+      "maker": "五木 UMUTECH",
+      "makerLabel": "五木科技 UMUTECH",
+      "model": "WMZ1024L",
+      "equipment": "机械联动电子提花机",
+      "configuration": "WMZ1024L：选择竖轴/传动轴＋齿轮箱的机械输入方式，不选独立伺服或电机。完整1024名义控制位；演示装造按1控制位→1根通丝/眼综，共1024工作经位，配对钩按双动原理重建2048只。后两项不是厂家公开的内部数量或实际穿综订单。",
+      "dating": "厂家官网目前可下载的2023版中英文图册列有WMZ1024L；未查得内容一致的现行单机产品页、首发或在产证明。2026-11-26核查；英文详情页WMZ-L标题与WMF-Z参数错配，不据此补充新规格。",
+      "checkedAt": "2026-11-26",
+      "scope": "machine",
+      "scopeLabel": "全名义控制位与机械输入配置",
+      "routes": 5,
+      "motors": 1,
+      "sha256": "cfdccd79acd8d0e919f83a88ea456269a3f882c3b9e98d6666b90d0f3ff32716",
+      "bytes": 10972980,
+      "detailHash": "ee04ce2d75364fb86ddb6148d855a4f2515af5164075e3ffbd253f722c90a640"
+    },
+    {
+      "id": "jiabao_nkc_2880_servo",
+      "stageId": "jacquard",
+      "stageName": "电子提花开口",
+      "makerKey": "jiabao",
+      "maker": "佳宝 JIABAO",
+      "makerLabel": "绍兴佳宝 Jiabao",
+      "model": "NKC 2880（伺服直驱）",
+      "equipment": "NKC 2880 独立伺服直驱电子提花机",
+      "configuration": "按佳宝官网具体技术表选NKC 2880针、24列、整体凸轮组+双摆臂轴、机头独立伺服直接联接凸轮箱。完整保留2880个控制位；展示用24列×120位穿综、参考支架、目板、钢综与经纱窗口均为说明开口原理的模型配置。电机外形依据同系列原厂实拍，所有机内传动细节不宣称为OEM CAD。",
+      "dating": "官方页面标注2022-01-24；所用部分机头实拍文件于2023更新。2026-03-18展会参展资料再次推广伺服系列。2026-11-26官网仍列该系列；不将展会文章日期误称NKC首发时间。",
+      "checkedAt": "2026-11-26",
+      "scope": "machine",
+      "scopeLabel": "整机模型",
+      "routes": 6,
+      "motors": 1,
+      "sha256": "d9c52bed4c16160cc34a1178cb2c58deed166b339183766bdde21d547eef7646",
+      "bytes": 23118456,
+      "detailHash": "7133ff4a60f593c6b98ec23db9deba0d219ed76d72ad26dfc039adc15919e646"
     },
     {
       "id": "jingwei_jwf1217",

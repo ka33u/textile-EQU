@@ -5,7 +5,8 @@ import * as THREE from 'three';
 export const PICK_LAYER=1;
 const reflection=new THREE.Matrix4().makeScale(-1,1,1);
 const motorColor=new THREE.Color(0xd96827);
-const WIREFRAME=1,HIGHLIGHT=2,MOTOR_TINT=4,XRAY_SHELL=8;
+const signalColor=new THREE.Color(0x197e80);
+const WIREFRAME=1,HIGHLIGHT=2,MOTOR_TINT=4,XRAY_SHELL=8,SIGNAL_TINT=1024;
 const contextMaterials=new WeakSet();
 function supportsInstanceNormals(matrix){
   // Three's instance-normal transform supports nonuniform scale, but not shear.
@@ -37,16 +38,17 @@ export class ModelMaterials {
     const material=base.clone();
     if(style&WIREFRAME)material.wireframe=true;
     if(style&MOTOR_TINT)material.color?.lerp(motorColor,.85);
-    if((style&HIGHLIGHT)&&material.emissive){material.emissive.set(0xda643b);material.emissiveIntensity=.45}
-    const opacity=(style>>4)/100;
+    if(style&SIGNAL_TINT)material.color?.lerp(signalColor,.85);
+    if((style&HIGHLIGHT)&&material.emissive){material.emissive.set(style&SIGNAL_TINT?0x197e80:0xda643b);material.emissiveIntensity=.45}
+    const percent=(style>>4)&63,opacity=percent/100;
     if(opacity){material.transparent=true;material.depthWrite=false;material.opacity=style&XRAY_SHELL?opacity:Math.min(base.opacity,opacity)}
-    if([6,9,14,20].includes(style>>4)){
+    if([6,9,14,20].includes(percent)){
       // Context fades keep both faces of a two-sided surface in one submission.
       material.forceSinglePass=true;contextMaterials.add(material);
     }
     cache.set(style,material);return material;
   }
-  apply({wire,xray,motorTint,dimMotor,dimYarn,selected,highlighted,yarns,shells}){
+  apply({wire,xray,motorTint,signalTint,dimMotor,dimYarn,selected,highlighted,yarns,shells}){
     let changed=false;
     for(const mesh of this.meshes){
       let marked=false,onYarn=false;
@@ -61,10 +63,10 @@ export class ModelMaterials {
       if(dimMotor&&!marked)percent=shell?9:20;
       if(dimYarn&&!onYarn)percent=shell?6:14;
       if(xray&&shell&&marked)percent=60;
-      const orange=motorTint&&marked;
+      const tint=marked&&motorTint?(signalTint?SIGNAL_TINT:MOTOR_TINT):0;
       // There are only a handful of combinations per view. Each source material
       // gets one immutable variant per combination, shared across all stations.
-      const style=(wire?WIREFRAME:0)|(marked?HIGHLIGHT:0)|(orange?MOTOR_TINT:0)|(xray&&shell?XRAY_SHELL:0)|(percent<<4);
+      const style=(wire?WIREFRAME:0)|(marked?HIGHLIGHT:0)|tint|(xray&&shell?XRAY_SHELL:0)|(percent<<4);
       const next=this.material(this.original.get(mesh),style);
       if(mesh.material!==next){mesh.material=next;changed=true}
     }

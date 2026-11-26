@@ -17,10 +17,14 @@ MAKERS={'jingwei':'经纬纺机','titan':'浙江泰坦','yuejian':'越剑智能'
         'karl_mayer':'卡尔迈耶 KARL MAYER','staubli':'史陶比尔 Stäubli','benninger':'贝宁格 Benninger',
         'monforts':'门富士 Monforts','andritz':'安德里茨 ANDRITZ','uster':'乌斯特 Uster',
         'ssm':'SSM','swastik':'SWASTIK Textile Engineers','brueckner':'布鲁克纳 Brückner',
-        'yoantion':'远信工业 Yoantion','monfongs':'立信门富士 Monfongs'}
+        'yoantion':'远信工业 Yoantion','monfongs':'立信门富士 Monfongs',
+        'umutech':'五木科技 UMUTECH','jiabao':'绍兴佳宝 Jiabao'}
 DEFAULT_MAKERS={'Rieter':'rieter','KARL MAYER':'karl_mayer','Stäubli':'staubli','Stäubli 史陶比尔':'staubli',
                 'Picanol':'picanol','Benninger':'benninger','Monforts':'monforts','ANDRITZ':'andritz','Uster':'uster',
                 'Saurer / Volkmann':'saurer','Barmag':'barmag','SSM':'ssm','SWASTIK Textile Engineers':'swastik','Brückner':'brueckner'}
+VARIANT_TERMS={
+    'mechanical':dict(name='织机主传动机械取力',group='工位传动方式',note='织机主传动通过机械轴和传动箱向配套开口机构供给扭矩。配套电机的电磁类型可另行核对。'),
+    'control_signal':dict(name='电子同步与选针信号',group='控制与执行',note='控制器传递织机相位或花纹指令。提刀所需扭矩由该机型的动力路线提供。')}
 
 def save(path, value, compact=False):
     path.write_text(json.dumps(value,ensure_ascii=False,indent=None if compact else 2,
@@ -32,6 +36,7 @@ def main():
     provenance=read(DIST/'equipment-provenance.json')
     default_refs={item['id']:item for item in provenance['items']}
     apps=read(DIST/'motor-applications.json')
+    apps['motorIndex']=[term for term in apps['motorIndex'] if term['id'] not in VARIANT_TERMS]
     study_stages={item['id']:item for item in apps['stages']}
     # Replacing a manufacturer record must also retire its old rows and unused source URLs.
     for stage in study_stages.values():
@@ -40,6 +45,8 @@ def main():
     references={item['url']:name for name,item in sources.items()}
     models=[]
     for stage_id,stage in stages.items():
+        if stage.get('defaultModelId'):
+            continue
         d=default_refs[stage_id];key=DEFAULT_MAKERS[d['referenceManufacturer']]
         models.append(dict(id=stage_id,stageId=stage_id,stageName=stage['name'],makerKey=key,maker=d['referenceManufacturer'],
                            makerLabel=MAKERS[key],model=d['referenceModel'],equipment=stage.get('equipment',stage['name']),
@@ -69,7 +76,7 @@ def main():
             evidence=[rec['sources'][i] for i in spec['sources']]
             assert evidence
             route['evidence']['sources']=evidence;routes.append(route)
-            motors=route['steps'][0]['anchorIds']
+            motors=[a for step in route['steps'] if step['role']=='motor' for a in step['anchorIds']]
             if 'motorLabels' in spec:
                 labels=spec['motorLabels']
                 assert set(labels)==set(motors) and all(labels.values()),(mid,spec['id'])
@@ -85,10 +92,19 @@ def main():
                     references[url]=name;sources[name]=dict(title=s['title'],url=url,locator=s['supports'])
                 refs.append(references[url])
             filters=spec.get('filters') or ['unspecified'];jobs=spec.get('jobs') or ['process']
+            if route['graph']['kind']=='control_signal':
+                filters=['control_signal']
+            for term_id in filters:
+                if term_id not in VARIANT_TERMS:continue
+                term=next((entry for entry in apps['motorIndex'] if entry['id']==term_id),None)
+                if term is None:
+                    term=dict(id=term_id,**VARIANT_TERMS[term_id],refs=[])
+                    apps['motorIndex'].append(term)
+                term['refs']=unique(term['refs']+refs)
             study_stages[stage_id]['rows'].append(dict(modelAssetId=mid,routeId=spec['id'],maker=rec['maker'],model=rec['model'],
                 station=spec['location']+' · '+spec['label'],path=spec['action'],electric=spec['electric'],work=spec['loadLabel'],
                 refs=unique(refs),filters=filters,jobs=jobs,motorJobs={f:jobs for f in filters},
-                level={'confirmed':'厂家公开工位驱动','inferred':'按工作机构推定','unassigned':'动力归属或执行边界'}[spec['status']]))
+                level='电子控制' if route['graph']['kind']=='control_signal' else {'confirmed':'厂家公开工位驱动','inferred':'按工作机构推定','unassigned':'动力归属或执行边界'}[spec['status']]))
         motors={a for a,e in anchors.items() if e.get('driveRole')=='motor'}
         assert motors==known|inferred|unknown and len(motors)==roots[0]['modeledMotorCount'],mid
         counts=[]
@@ -96,7 +112,7 @@ def main():
         if inferred-known:counts.append(f'{len(inferred-known)} 处按机构功能推定')
         if unknown-known-inferred:counts.append(f'{len(unknown-known-inferred)} 处仅能确认电机外形，负载待核')
         summary=f'模型标出 {len(motors)} 处电机工位。'+'，'.join(counts)+'。'
-        drive=dict(id=mid,summary=summary,
+        drive=dict(id=mid,summary=rec.get('driveSummary',summary),
                    evidenceNote='各条路线列出安装工位、对应机构及原厂资料。精确安装位置与未披露的联接方式见型号说明。',routes=routes)
         scope=rec.get('scope','machine');assert scope in ('machine','station')
         new_count[scope]+=1
@@ -114,6 +130,8 @@ def main():
                   detailHash=sha256(path.read_bytes()).hexdigest()))
     apps['checkedAt']=max((r['checkedAt'] for r in variants),default=apps['checkedAt'])
     assert len({m['id'] for m in models})==len(models)
+    for stage in stages.values():
+        assert any(m['stageId']==stage['id'] and m['id']==stage.get('defaultModelId',stage['id']) for m in models),stage['id']
     makers=[dict(id=k,name=v) for k,v in MAKERS.items() if any(m['makerKey']==k for m in models)]
     save(DIST/'model-variants.json',dict(checkedAt=apps['checkedAt'],makers=makers,models=models))
     save(DIST/'motor-applications.json',apps)
